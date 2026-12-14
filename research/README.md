@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-For current selection start with the repository's root `README.md`. New primary evidence lives directly in `methods/` and `operation.md`. A search limited to this directory will miss it. The dated studies preserve historical findings, application advice and operational snapshots.
+For current selection start with the repository's root `README.md`. New primary evidence lives directly in `methods/`, `coordination.md` and `operation.md`. A search limited to this directory will miss it. The dated studies preserve historical findings, application advice and operational snapshots.
 
 ## Follow a claim to the original evidence
 
@@ -31,3 +31,19 @@ Reading order was self-reported. No underlying assignment ran. Without a compari
 Change the shortest relevant guide when new evidence changes a swarm decision. Pin the source, revision or dated run, what agents actually did, who evaluated them, the comparison and its limits. Distinguish instructions, enforced behavior, reported outcomes and our synthesis. Keep previous results attached to their original workloads and preserve negative evidence. When sources disagree, compare revisions, branches and task conditions before declaring a practice superseded.
 
 Revisit on changes to the controller, model, evaluator or integration policy, or when a fresh agent misapplies the guidance. Try a new read-only assignment without the author's context and require a source-backed choice against one agent. Retain only findings that change swarm selection or operation. Add a dated investigation only if the evidence needed to audit the decision would overwhelm its guide.
+
+## Deferred follow-up candidates
+
+These are options for a later pass. The retrieval check above predates the current coordination and adaptation guidance.
+
+### End-to-end swarm playbooks
+
+Consider Goempo's reference-driven implementation, Nanoevolve's competitive search, TempoLang's historical defects, the StateLens prototype and Bun's repeated transformations. Start where a lead still has to reconstruct the campaign from scattered passages. Trace the first assignments, returned evidence, reassignment, independent acceptance, integration and stopping decision inside the relevant method guide. Keep any reconstructed steps explicit.
+
+### Evidence attribution review
+
+Check consequential claims across the current guides against their cited revisions or reports. Distinguish team instructions, implemented behavior, measured outcomes, our synthesis and unresolved inferences. Prioritize paragraphs that mix these, especially where configuration might be mistaken for a completed campaign. Preserve contradictory results and their original conditions.
+
+### Adversarial retrieval and selection checks
+
+Give fresh read-only agents closely matched assignments that differ in one decisive fact, such as access to a reference, control of the evaluator, available review time or whether all contributions must survive. Check whether the changed fact alters the recommendation for a reason supported by the guides. Retain only actionable retrieval or selection failures. Leave the underlying engineering assignments unexecuted.
