@@ -7,17 +7,17 @@ Use this guide to decide whether several coding agents can do better than one on
 Name the next decision, what each additional agent could do **before** the others finish, and who or what can judge their contributions. Include the time to reconcile them.
 
 - **One dependent chain, one shared failure, or a small change?** Start with one agent. Try probing a reference or restarting with a concise handoff before adding workers. Reconsider when the evaluator can expose separate failures.
-- **Unclear intent or subjective acceptance?** Keep the decision with its owner. If independent evidence could resolve a specific uncertainty, investigate that alone. Without a judge, more implementations just create more decisions.
+- **Unclear intent?** Keep the decision with its owner. If independent evidence could resolve a specific uncertainty, investigate that alone. Without a judge, more implementations just create more decisions.
 - **Scarce compute or review?** Count how many results can actually be checked. Reserve capacity to confirm and integrate. If only one attempt can be judged, use one writer.
 
-Delegation can lose even on large tasks. On sampled repository builds, researchers report roughly 1–5 percentage points gained on hidden tests at up to 3.8× the cost. See `operation.md` under “Is the swarm helping?” for cheaper controls, counterexamples and limits.
+Delegation can lose even on large tasks. On sampled repository builds, teams gained roughly 1–5 percentage points on hidden tests at 2.6–3.8× the cost. At equal cost a solo agent matched or beat them. See `operation.md` under “Is the swarm helping?” for controls, harder cases and limits.
 
 ## Choose by what comes back
 
 Read **one** relevant guide first. These choices are a synthesis. Each guide separates published practice, implementation evidence and proposed adaptations.
 
-- **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers separate contexts, review, conflicting accounts and missing answers. Start here when writes would collide. Centaur and ProgramBench.
-- **Complementary changes that must work together.** `methods/parallel-implementation.md` covers feature ownership, self-claiming workers and recursive planners. For a rewrite with an executable reference or a serial debugging bottleneck, go straight to “Differential execution”. Goempo, Anthropic and Cursor.
+- **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers separate contexts, review, conflicting accounts and missing answers. Start here when writes would collide. Anthropic, Centaur and ProgramBench.
+- **Complementary changes that must work together.** `methods/parallel-implementation.md` covers feature ownership, self-claiming workers and recursive planners. For a rewrite with an executable reference or a serial debugging bottleneck, see “Differential execution”. For repeated changes or migrations, see “Repeating a change at scale”. Goempo, Anthropic, Cursor, Bun and Microsoft.
 - **Alternative implementations, at most one winner.** `methods/competitive-implementation.md` covers bounded trials and evolutionary search with a comparable evaluator. Nanoevolve, TempoLang and rejected Goempo trials.
 - **Reproducible counterexamples or stronger verification.** `methods/adversarial-verification.md` covers stateful failures, agent-generated scenarios, historical defects and continuous discovery. Commonware StateLens, TempoLang and Antithesis.
 
@@ -25,6 +25,6 @@ Combine only when the output changes the next assignment. A verified counterexam
 
 ## Return an execution strategy
 
-Use `operation.md` for shared ownership, recovery and measuring the swarm itself. Explain the choice against the strongest simpler alternative, cite the evidence and its limits, identify missing prerequisites, then give the first assignments, what each may see or change, who accepts what, how the next tasks arise and when to stop. A single-agent recommendation needs only the reason, evidence and condition for revisiting it.
+Use `operation.md` for task claims, durable execution, recovery and measuring the swarm itself. Explain the choice against the strongest simpler alternative, cite the evidence and its limits, identify missing prerequisites, then give the first assignments, what each may see or change, who accepts what, how the next tasks arise and when to stop. A single-agent recommendation needs only the reason, evidence and condition for revisiting it.
 
 The current guidance is here, in `methods/` and in `operation.md`. See `research/README.md` for the historical studies, corrections, optional ArtGod exercises and how to update the guidance. No installation required.

@@ -12,6 +12,16 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 https://www.anthropic.com/research/building-c-compiler
 
+**Two names can hide one task.** At `5dd334b2`, two claim files describe the same ARM Q-register encoding defect. A fix landed at `feb149df` and `0d17ad8a` removed one claim as already solved by another agent. Another commit removed three stale claims. Group pending work by failing witness and owner before dispatch, then recheck the shared revision before finishing. Even a perfect lock on a filename misses this overlap.
+
+https://github.com/anthropics/claudes-c-compiler/tree/5dd334b2216202b63a006ee8b10fc867a2ce01a6/current_tasks
+
+https://github.com/anthropics/claudes-c-compiler/commit/feb149dfab4e4dd45ea5aff102f14ac2c2b75e4f
+
+https://github.com/anthropics/claudes-c-compiler/commit/0d17ad8ac110ef7da801e096deb77a87ecc700a1
+
+https://github.com/anthropics/claudes-c-compiler/commit/002201a46270d25e40c6fe0d6a5df44e693c14cf
+
 **A growing task tree overwhelms one planner → recursive planners and workers.** Cursor subdivided planning by scope. Workers got narrow tasks, a private copy and one handoff back to the requesting planner. Planners absorbed findings and replanned against the new tree. Keep shared design decisions at the planner common to both branches. Workers in disjoint files can still invent incompatible concepts. Cursor used shared decision documents and reconciliation for disagreements between planners.
 
 - Their earlier single shared coordination file stalled on locks. Replacing the lock still left work without a clear owner. An overloaded executor later stopped delegating or declared victory too soon. A dedicated integrator also became a bottleneck at hundreds of workers. These are distinct iterations of the design.
@@ -50,3 +60,19 @@ Goempo's measured prefix advanced from 3,857 to 3,864 across nine commits. The i
 https://github.com/gakonst/goempo/commit/e84bda4f6665b95b429a03365e29e06df286eb12
 
 https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/internal/node/node.go#L105-L115
+
+## Repeating a change at scale
+
+Repeated work multiplies a bad instruction as quickly as a good one. Adapt the wave when many agents will apply the same rule or a single expensive evaluator must serve all of them.
+
+1. **Challenge the common instructions on a sample.** In Anthropic's migration kit trial, two translators took different approaches in separate locations and an inspector compared them. Of 14 material differences, both were wrong on one. Ten rule amendments followed. Use the reference to adjudicate differences before distributing the rule. Treat repeated failures as possible defects in the shared instructions. The kit's three trials are separate from Bun's original run.
+2. **Bound shared execution.** Bun's agents interfered with each other's uncommitted changes. The team settled on four worktrees with 16 agents apiece, restricted shared operations and later grouped compiler diagnostics by crate for parallel repairs. Each group had a fixer, two adversarial reviewers and an agent applying feedback. In the kit's third trial a centrally run survey build found two errors, then zero after repair. Workers used diagnostics from one build per round. Protect the shared evaluator from workers and refresh the evidence after each combined round. Discard assignments made obsolete by a shared fix.
+3. **Group repeated work for review, retain exceptions.** Microsoft CoreAI's Compose used a persistent session per target with non-overlapping write scopes. On 350 repositories the first iteration grouped 4,036 edit occurrences into 11 groups. Only 285 targets passed both checks, 64 failed corpus tests and one timed out. Expert feedback guided two further iterations. Review common decisions together, then inspect outliers and individual verdicts before acceptance. The reported first-round 4h45 excluded human review, preparation and follow-up. It establishes no saving over one agent.
+
+https://github.com/anthropics/code-migration-kit-with-claude-code/blob/cf91c9d5068d9aaf95a36164169f08c3e636c909/RUN-NOTES.md#L17-L51
+
+https://bun.com/blog/bun-in-rust (False starts and the compiler-error workflow)
+
+https://github.com/anthropics/code-migration-kit-with-claude-code/blob/cf91c9d5068d9aaf95a36164169f08c3e636c909/RUN-NOTES.md#L116-L161
+
+https://arxiv.org/html/2612.06202v1 (Compose §§2, 5.2–6)
