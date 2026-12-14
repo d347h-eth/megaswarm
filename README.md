@@ -4,11 +4,13 @@ This is a research notebook about using several coding agents on the same engine
 
 ## Start here
 
-The original guide lives in `research/2026-12-14-swarm-riding.md`. It records the evidence available on December 14, 2026. The ArtGod revisions and test results are historical.
+**Try the first exercise** in `playbooks/artgod-first-campaign.md`. It includes a ready-to-use assignment, an answer key from two recorded ArtGod runs, and a way to compare the result with a single agent.
 
-- For a complete example, read section 2 on Goempo. Follow one failed block from diagnosis to the next measurement in `research/2026-12-14-repository-evidence.md`.
-- For the local ArtGod evidence, read sections 11 and 12. They explain how to distinguish an improvement from a change in the test or workload.
-- For a first experiment, read sections 14 through 16 and try the read-only prompt in section 18. The other prompts are proposals for separately authorized work.
+**For the most recent evidence**, read `research/2026-12-14-git-history.md`. It follows the published TempoLang optimization target into Nanoevolve's code, examines CI runs and traces specific changes in Nanocode, Tempo, Goempo, Tempoflare and Centaur. Use this follow-up for the December 2 change in TempoLang's integration policy.
+
+**For the original guide**, read `research/2026-12-14-swarm-riding.md`. Section 2 explains Goempo's build process. Sections 11 and 12 cover the first ArtGod observations and scheduling experiment. Sections 14 through 18 cover candidate projects, development workflows and prompts. The branch state and test results are historical.
+
+**For an example of rejecting an apparent win**, read `research/2026-12-14-repository-evidence.md`. It reconstructs four optimization decisions from published timings.
 
 ## What to look for in a case study
 

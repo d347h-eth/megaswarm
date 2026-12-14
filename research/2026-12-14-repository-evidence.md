@@ -91,6 +91,8 @@ Both examples apply to ArtGod's 18 named scenarios. A stable scenario name can c
 
 ## Questions for a full Git history review
 
+The subsequent SSH and GitHub API review in `research/2026-12-14-git-history.md` follows these leads. The earlier observations above reflect the first source sample.
+
 - Which TempoLang changes introduced each historical bug, its protection and the test that reinstates it? Start with the missing-verdict case recorded as `056e1c9c`. Trace the runner and a failing case together.
 - What exact task, allowed edits and independent verifier live in the TempoLang optimization target under `evolve/xe-1m`? Establish whether its history shows use of Nanoevolve.
 - Which Tempoflare branches first exercised the complete host and production core together? Compare their test commands with the earlier toy-core checks.
