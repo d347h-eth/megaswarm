@@ -6,7 +6,9 @@ This is a research notebook about using several coding agents on the same engine
 
 **Try the first exercise** in `playbooks/artgod-first-campaign.md`. It includes a ready-to-use assignment, an answer key from two recorded ArtGod runs, and a way to compare the result with a single agent.
 
-**For the most recent evidence**, read `research/2026-12-14-git-history.md`. It follows the published TempoLang optimization target into Nanoevolve's code, examines CI runs and traces specific changes in Nanocode, Tempo, Goempo, Tempoflare and Centaur. Use this follow-up for the December 2 change in TempoLang's integration policy.
+**For Commonware's approach**, read `research/2026-12-14-commonware.md`. It separates merged practice from research prototypes, follows a false stall through its correction and checks what a real performance run measured. The follow-up exercise in `playbooks/artgod-validation-control.md` asks whether a second marketplace observation actually caused new work.
+
+**For the Paradigm and Tempo repositories**, read `research/2026-12-14-git-history.md`. It follows the published TempoLang optimization target into Nanoevolve's code, examines CI runs and traces specific changes in Nanocode, Tempo, Goempo, Tempoflare and Centaur. Use this follow-up for the December 2 change in TempoLang's integration policy.
 
 **For the original guide**, read `research/2026-12-14-swarm-riding.md`. Section 2 explains Goempo's build process. Sections 11 and 12 cover the first ArtGod observations and scheduling experiment. Sections 14 through 18 cover candidate projects, development workflows and prompts. The branch state and test results are historical.
 
