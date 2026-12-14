@@ -4,7 +4,7 @@ Start with the work that can proceed independently. Then choose who distributes 
 
 ## Decompose the assignment
 
-Take two proposed assignments. If one worker paused, what could the other still return that a judge could check? If either worker's first decision could invalidate both assignments, give that decision to one owner first. Separate files can still encode incompatible answers. Conversely, two agents can study the same file independently.
+Take two proposed assignments. If one worker paused, what could the other still return that a judge could check? If both depend on an unsettled decision, give that decision to one owner first. Separate files can still encode incompatible answers. Two agents can study the same file independently.
 
 - **Unknown behavior.** Split observable questions. One worker can probe an executable while another derives expectations independently. Give the reconciled findings to a single writer if the edits are coupled. See `methods/parallel-investigation.md` under “What supports this division?” for the ProgramBench comparison.
 - **Known behavior, several contributions.** Split by responsibility where each owner can demonstrate part of the result. Name the combined observation that individual owners cannot establish. If all workers need one new interface, settle it once, then release the dependent work. See “Run a wave” in `methods/parallel-implementation.md`.
@@ -15,9 +15,13 @@ Take two proposed assignments. If one worker paused, what could the other still 
 
 **One failure masks the rest.** Preserve the strict result. If a reference can substitute for a faulty component or restore state in a diagnostic copy, use it to expose later disagreements. Group those by likely cause before assigning writers. Goempo found eight mismatching blocks in just two unimplemented precompiles. If you cannot isolate another failure, keep one owner on the first. See “Differential execution” in `methods/parallel-implementation.md`.
 
-**One check serves many workers.** Decide what can run separately. TempoLang distributes independent mutation cases, yet its optimization target serializes measurements sharing a run directory. Bun distributed diagnostics from a shared build. Where cases can run independently, enumerate them first and reconcile every verdict. Where concurrent checks interfere, share a result from one revision or schedule comparisons in turn. Cap new assignments at what can be judged. See `research/2026-12-14-git-history.md` §§1–2 and “Repeating a change at scale” in `methods/parallel-implementation.md`.
+**One check serves many workers.** Allocate model sessions, builds, scarce evaluation slots and reviewer time separately. TempoLang distributes independent mutation cases, yet its optimization target serializes measurements sharing a run directory. Bun distributed diagnostics from a shared build. Where cases can run independently, enumerate them first and reconcile every verdict. Where concurrent checks interfere, share a result from one revision or schedule comparisons in turn. Cap new assignments at what can be judged. See `research/2026-12-14-git-history.md` §§1–2 and “Repeating a change at scale” in `methods/parallel-implementation.md`.
+
+**A verdict creates the next assignment.** Give the responsible worker the smallest distinguishing observation and the revision that produced it. A missing verdict calls for recovering the attempt. An unreached prerequisite calls for changing the setup. An observed violation calls for a repair. Keep the original case with the independent judge so a worker cannot gain credit by weakening it. See “Turn evidence into assignments” in `methods/adversarial-verification.md`.
 
 ## Choose a topology
+
+Choose how work gets assigned at the level where the decision arises. A planner can give one area to a designated owner, who can in turn distribute independent failures for workers to claim. Add a layer only if it removes a specific bottleneck. Keep one authority for the combined result.
 
 ### Lead and designated owners
 
@@ -63,7 +67,7 @@ https://cursor.com/blog/agent-swarm-model-economics
 
 ### Implementer, independent reviewers and fixer
 
-Use this within a batch when an error in a shared instruction could spread. An implementer proposes a change, reviewers challenge it in separate contexts, and one fixer reconciles the findings. A common owner decides whether the rule itself must change. Reserve review capacity for other batches affected by that decision. This group can work inside a larger swarm of designated owners or pull one case at a time from a pool.
+Use this within a batch when an error in a shared instruction could spread. An implementer proposes a change, reviewers challenge it in separate contexts, and one fixer reconciles the findings. A common owner decides whether the rule itself must change. Reserve review capacity for other batches affected by that decision.
 
 Bun used one agent proposing a repair, two adversarial reviewers and one applying feedback per group of diagnostics. The separate reviews still cost time and require combined verification. For a single artifact that needs repeated critique, the writer can revise it directly. See `methods/generator-evaluator.md`.
 
@@ -74,3 +78,15 @@ https://bun.com/blog/bun-in-rust (compiler-error workflow)
 Use this when a judge can rank alternatives repeatedly and earlier results can inform later attempts. The controller picks parents and allocates experiments. Each writer owns one candidate. The evaluator scores it, and requested audits should finish before the controller distributes a new leader. Reserve capacity for losing entries and confirmation. For one comparison, a lead can assign alternatives directly.
 
 Nanoevolve implements populations, migration between them and optimizer rotation. Shared ancestry limits the independence of later ideas. See “When agents should build on each other” in `methods/competitive-implementation.md` for the distinct selection paths and the audit handoff.
+
+## What each agent sees
+
+Share the objective, applicable constraints, exact starting revision, allowed inputs and edits, how the result will be judged, the decision owner and the budget. Then choose what else to reveal according to the decision. Separate sessions can still read one another's work through files, prompts and shared histories.
+
+**Independent discovery.** Give readers the original evidence and a question. Withhold the suspected answer, the author's defense and peers' conclusions until each returns an observation. For a later validation pass, deliberately reveal the specific claim and ask a fresh reader to disprove it. Compare Bun's reviewers with Anthropic's validation step in `methods/parallel-investigation.md` under “Discovery and validation need different context”.
+
+**Complementary work.** Share confirmed facts, interface decisions and coverage boundaries. Alert a worker immediately if a change invalidates its assignment. Goempo's owners made direct requests. In a hierarchy like Cursor's, route decisions affecting multiple groups to their common planner and send the resolution to affected workers. Others can continue without absorbing the entire discussion.
+
+**Competing ideas.** To obtain independent starts, give each writer the same baseline and criteria without sibling solutions. To build on progress, disclose an audited parent, its measured limitations and selected prior attempts. Record the common ancestry. Check the actual starting tree and prompt before claiming independence. Nanoevolve's rewrite can omit the list of attempts while retaining earlier lessons. See “When agents should build on each other” in `methods/competitive-implementation.md`.
+
+**Critique and repair.** Give the critic the artifact, criteria and direct observations. Return the failed criterion and a witness to the writer. A scenario author may need the last stage reached to repair a setup. Keep the verdict logic outside the author's control and reserve any final withheld cases. Once a case informs a repair, count it as known. See “Adapt the loop” in `methods/generator-evaluator.md` and “Did the agent produce the intended state?” in `methods/adversarial-verification.md`.

@@ -18,7 +18,7 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 ## When agents should build on each other
 
-Nanoevolve implements repeated coding sessions as mutations. Keep exploration independent when you need different starting ideas. Deliberately share a parent and selected inspirations when the goal is to combine or refine earlier wins. Record the lineage. Different sessions extending one parent are correlated.
+Nanoevolve uses a coding session for each mutation. Decide whether the next round needs independent ideas or refinement of prior winners before choosing parents. See “What each agent sees” in `coordination.md`.
 
 **Population selection.** In the ordinary planner, independent seeds can start from the baseline. MAP-Elites keeps a high scorer for each combination of features in each population (island). The default features are the best-scoring scenario and change-size band. Parents can come from those elites, the island leaders or the global best. Migration shares island winners. This preserves alternatives a single leaderboard might discard.
 

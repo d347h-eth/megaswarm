@@ -7,7 +7,7 @@ Choose this when **learning** can be split even if editing cannot. Multiple agen
 Synthesis from the review workflows and planning experiments below.
 
 1. **Define what could change the decision.** For a black-box reference, split probes by independently observable behavior. For a disputed result, one reader can derive the obligation from the contract, another reconstruct the observed execution and another challenge the evaluator. Omit roles that cannot reveal distinct evidence.
-2. **Give each reader its own session and the same pinned scope.** For an independent judgment, withhold the other readers' conclusions and the proposed answer until the first reports arrive. For complementary probes, share confirmed inputs and coverage boundaries immediately to avoid duplicate work. A separate session can still see shared files. Keep writes with one owner.
+2. **Give each reader its own session and the same pinned scope.** Decide whether readers should discover an answer independently or cover different inputs together. See “What each agent sees” in `coordination.md`. Keep writes with one owner.
 3. **Require a witness.** Return the claim, exact source or observation, strongest counterexample, what remains unknown and what would distinguish competing explanations. The lead checks the decisive evidence, groups duplicates by cause and preserves dissent. A vote cannot repair missing evidence.
 4. **Account for every assignment.** Keep usable results if another worker fails. Retry only the missing question if it matters and budget remains. When two answers conflict, send one narrow discriminating probe. When intent is the only unknown, return that decision to its owner. Stop at an actionable answer, a named blocker or the review limit.
 
@@ -15,7 +15,7 @@ A useful pass can end with one writer implementing the result. Switch to paralle
 
 ## Discovery and validation need different context
 
-**Discovery.** Bun's reviewers saw the proposed change without the implementer's reasoning and looked for discrepancies against shared rules. The author checked the reviewers' work and sampled the code directly. The synthesis here is to share the obligation and original evidence, but withhold persuasive explanations until independent observations are recorded.
+**Discovery.** Bun's reviewers saw the proposed change without the implementer's reasoning and looked for discrepancies against shared rules. The author checked the reviewers' work and sampled the code directly.
 
 **Validation.** Once a reviewer names a defect, give a fresh reader that precise claim to challenge. Anthropic's public Claude plugin instructs four reviewers to search in parallel, then requests separate checks of bug findings and filters unvalidated reports. The hosted Code Review team separately reports parallel inspection, verification, severity ranking and human approval. Its March report describes an increase in PRs receiving substantive comments from 16% to 54%. That measures comment coverage. Neither the production agent count nor a causal defect reduction follows from the public prompt.
 

@@ -1,14 +1,44 @@
 # Operating a swarm
 
-Use these controls across methods when an assignment outlives a session, workers share resources or a lead has to decide whether to keep delegating. The recommendations are synthesis. The examples identify what upstream actually implemented or measured.
+Use `coordination.md` to split the assignment, choose a topology and decide what each agent sees. Use this guide to supervise the resulting work. The operating recommendations are our synthesis.
 
 ## Assignments and handoffs
 
-A lead can assign a few questions directly. Give each session the objective, exact base, decision it owns, allowed inputs and writes, dependencies, judge and budget. Ask for the result, artifact or witness, deviations, failures, uncertainty and next blocked decision. Keep large logs accessible by reference. Cursor's workers return one handoff to the requesting planner. Goempo's agents also contacted owners of needed interfaces directly. Pick the path that reaches the decision owner.
+Give each worker one decision it can advance, the evidence to return and a stopping condition. On return, ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and the next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check what the other results have already resolved or invalidated.
 
-https://cursor.com/blog/self-driving-codebases
+For example, Goempo's replay exposed a fee discrepancy after block 3,662. The precompile worker received that problem. After the next recorded improvement the first mismatch concerned token creation at 3,858. The next assignment followed from the new measurement. See `research/2026-12-14-repository-evidence.md` under “Goempo turned a disagreement into a handoff”.
 
-https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/docs/HOW-IT-WAS-BUILT.md
+## Adapt a running swarm
+
+Use the last round's evidence to decide which assignments to pause, which can continue and what would justify restarting. The responses below are adaptations of the cited cases.
+
+### Workers keep fixing the same failure
+
+Compare the first failing observations behind the claims. If two names describe one defect, keep one writer, collect any distinct evidence and retire duplicate claims. Anthropic's compiler history shows two claims for one defect. If one failure hides all later ones, preserve the strict run and try a separate diagnostic survey. Redistribute work only when owners can reproduce distinct problems. See “Self-assignment from a pool of ready work” in `coordination.md` and “Differential execution” in `methods/parallel-implementation.md`.
+
+### Reviewers keep finding the same mistake
+
+Pause work using the suspect instruction. Have an independent reader check one disputed example against the reference. If the shared rule was wrong, correct it once and verify the correction on a sample before resuming. Recheck earlier results that relied on the rule. See the translation trial in “Repeating a change at scale” in `methods/parallel-implementation.md`.
+
+### The swarm agrees on an unsupported interpretation
+
+Trace the agreement back to its source. Repeating a shared assumption adds no independent support. Give a fresh reader the original obligation and observations without the proposed answer. If the judge accepts a known violation, suspend affected decisions until it can reject that case. If the obligation itself is ambiguous, seek a ruling from its owner. See “Discovery and validation need different context” in `methods/parallel-investigation.md` and “Would the protection reject the wrong behavior?” in `methods/adversarial-verification.md`.
+
+### Planners reverse one another or the lead falls behind
+
+For contradictory decisions, pause the affected work and have the common planner settle the question once. Send the ruling to both groups and check the first combined change. For a backlog of unrelated decisions, give a planner an area it can resolve independently. If completed patches are waiting for one integrator, let owners reconcile local changes where permitted and reserve shared review for interactions. Cursor encountered all three problems in different experiments. See “Recursive planners and workers” in `coordination.md`.
+
+### The evaluator or reviewer cannot keep up
+
+Pause new assignments. Reserve time to confirm the strongest outstanding result. Serialize measurements that interfere, as in TempoLang. For repeated changes, group common edits for review while retaining exceptions and per-target verdicts, as in Compose. Resume only when results can be judged within the remaining budget. If verdicts are missing or misleading, suspend acceptance and follow “Protect the decision” below. See “When the evaluator determines the split” in `coordination.md` and “Repeating a change at scale” in `methods/parallel-implementation.md`.
+
+### Competing candidates plateau
+
+Check whether the evaluator still distinguishes candidates from the incumbent. If it cannot, stop ranking. Otherwise inspect actual ancestry and prompts. When every worker inherited the same failed idea, try an independent start. When distinct attempts stall, a different strategy or model may merit a bounded trial. Honor the controller's stop decision. Keep the incumbent if confirmation is unaffordable or gains disappear. See Nanoevolve's rotation and Goempo's rejected gain in `methods/competitive-implementation.md`.
+
+### Spending rises while accepted progress stalls
+
+Identify which workers supplied distinct evidence that changed a decision. Drop redundant roles first. For example, retain parallel probes with one writer if only discovery helped, or use one final critique if repeated rounds added little. Compare the smaller arrangement with solo work under the same constraint before expanding again. See “What supports this division?” in `methods/parallel-investigation.md` and “What teams tried” in `methods/generator-evaluator.md`.
 
 ## Claims, interruptions and recovery
 
@@ -17,7 +47,7 @@ When workers pull from a changing pool, separate **who may work** from **what pa
 1. Make only dependency-ready assignments claimable. Nanocode's `nc-board run` claims before launching inference, renews at one-third intervals and stops the child on renewal failure. It checks ownership again before closing. A hard-killed launcher can leave work waiting for lease expiry.
 2. Choose completion semantics deliberately. The default launcher treats exit zero as done. The published agent example releases unresolved work on exit. Set bounded attempts and backoff for transient failures. A finished investigation with a rejected candidate is a legitimate result. Releasing it for endless retries hides that result.
 3. Persist the claim, attempted revision, job identity and output location outside the conversation. On takeover, check whether execution survived, reconcile partial effects and retrieve results before retrying. If the outcome is uncertain, report it and pause dependent actions. Keep outputs separate by attempt. At acceptance check the current claim and tested revision together.
-4. Allocate model sessions, builds, scarce evaluation slots and reviewer time separately. Stop starting workers when results pile up unchecked. A lease on a task does not protect shared files. Nanocode's history includes a reverted stale overwrite, with the actor unproven.
+4. Check the returned patch against the current base. A lease on a task does not protect shared files. Nanocode's history includes a reverted stale overwrite, with the actor unproven.
 
 **Expiry allows takeover.** In Nanocode's board, a lapsed claim is eligible for replacement. It can also still finish under its current ID, subject to the other checks. Once a new claim takes over, the old ID fails the holder check. This protects board completion. A detached job can still write elsewhere. Checking its actual output at acceptance is our recommendation.
 
@@ -47,7 +77,7 @@ https://github.com/tempoxyz/tempolang/commit/056e1c9cc71c5904eb423fd118ae22a22e8
 
 **Compare against a capable single agent.** Give fresh sessions comparable tasks, the same evidence, tools, evaluator and acceptance authority. Try the strongest cheap intervention, such as asking one agent to probe the reference first. Compare at a fixed total spend and, separately, at a fixed deadline. Charge planning, workers, failed attempts, waiting, confirmation and integration to the swarm. Record actual models and harness revisions. Keep incomplete attempts visible and compare the same assigned cases.
 
-Count distinct accepted outcomes, missed obligations and later reversals. Report time to a defensible result, total spend and reviewer minutes alongside them. If nothing qualified, report the spend and zero wins. Distinguish a faster submission from a faster accepted result. Expand only if another independent contribution can be judged and the gain matters under the binding constraint. Reduce or stop for duplication, contention, stalled acceptance, exhausted capacity or a broken judge.
+Count distinct accepted outcomes, missed obligations and later reversals. Report time to a defensible result, total spend and reviewer minutes alongside them. If nothing qualified, report the spend and zero wins. Distinguish a faster submission from a faster accepted result. Expand only if another independent contribution can be judged and the gain matters under the binding constraint.
 
 - **Repository construction.** On random NL2Repo and ProgramBench tasks, solo matched or led at equal spend. In 10 of 30 ProgramBench cases the sign of the gain changed on a repeat with GPT-5.6 Sol. Probing the reference recovered much of that model's advantage from delegation. On three selected hard tasks with extended budgets, fresh solo contexts helped early and teams could pull ahead late. Try repeat runs before buying more workers.
   https://arxiv.org/html/2611.33893v1 (findings 1–3)
