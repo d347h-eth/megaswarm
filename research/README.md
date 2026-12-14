@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-For current selection start with the repository's root `README.md`. The dated studies preserve what was known at review. Their application advice and operational snapshots are historical.
+For current selection start with the repository's root `README.md`. New primary evidence lives directly in `methods/` and `operation.md`. A search limited to this directory will miss it. The dated studies preserve historical findings, application advice and operational snapshots.
 
 ## Follow a claim to the original evidence
 
@@ -16,6 +16,15 @@ For current selection start with the repository's root `README.md`. The dated st
 The original study from §11 onward concerns ArtGod. `playbooks/artgod-first-campaign.md` contains a proposed comparison and an answer key from retained executions. `playbooks/artgod-validation-control.md` distinguishes a recorded observation from a proposed control. Neither exercise is a measured win for a swarm.
 
 The portable study substitutes `$HOME` for local paths and omits the chat client's memory footer. The verbatim response remains locally in the Git-ignored `archive/2026-12-14-swarm-riding.md`.
+
+## Retrieval check on December 14, 2026
+
+Eighteen fresh read-only sessions each received a different hypothetical assignment and access to the repository without the author's conversation. They were asked for a choice, support, qualifications and their reading order. The review checked the cited passages against the decisions.
+
+- **First nine at `33c1125`.** Agents distinguished complementary work from competing solutions and identified cases for solo work or waiting for a decision. They used specific evidence, including the exclusion of corrected replay state and the difference between reaching a state and detecting an error. One had to search the archive for surviving jobs. Subjective evaluation had little support beyond deferring to the owner.
+- **Nine after expansion.** Fresh agents used the added evidence to separate calibrated critique from unresolved intent, notice that pairwise ranking can hide outright rejection, distinguish lease lapse from takeover and challenge what a promotion script transfers. Some looked for the newer sources in the dated archive, prompting the clarification above.
+
+Reading order was self-reported. No underlying assignment ran. Without a comparison group working from prior knowledge alone, these checks establish retrieval and application of named evidence. They cannot isolate the guide's contribution or establish productivity gains.
 
 ## Updating a recommendation
 

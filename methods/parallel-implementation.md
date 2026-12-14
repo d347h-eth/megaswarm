@@ -4,11 +4,15 @@ Use several writers when **different changes must survive together** and each ow
 
 ## Choose how agents get work
 
-**Known boundaries → lead and owners.** Goempo's lead established the milestones and checks, gave workers disjoint packages and reassigned them as capabilities came online. Agents worked in separate checkouts, shared large inputs and sent interface requests directly to the responsible worker. Shared files were exceptions requiring reconciliation. Workers integrated small verified changes into a local shared origin. Only the lead published externally.
+### Lead and owners for known boundaries
+
+Goempo's lead established the milestones and checks, gave workers disjoint packages and reassigned them as capabilities came online. Agents worked in separate checkouts, shared large inputs and sent interface requests directly to the responsible worker. Shared files were exceptions requiring reconciliation. Workers integrated small verified changes into a local shared origin. Only the lead published externally.
 
 https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/docs/HOW-IT-WAS-BUILT.md
 
-**Many independent failures → workers claim their own tasks.** Anthropic's compiler agents chose work without a central allocator, claimed individual tasks through files synchronized by Git and merged other workers' changes. This worked when there were many failing tests. Sixteen agents converged on the same Linux build failure once it became the only obstacle. The nearly 2,000 sessions and just under $20,000 reported for the project give scale, without a solo control.
+### Self-assignment for many independent failures
+
+Anthropic's compiler agents chose work without a central allocator, claimed individual tasks through files synchronized by Git and merged other workers' changes. This worked when there were many failing tests. Sixteen agents converged on the same Linux build failure once it became the only obstacle. The nearly 2,000 sessions and just under $20,000 reported for the project give scale, without a solo control.
 
 https://www.anthropic.com/research/building-c-compiler
 
@@ -22,7 +26,9 @@ https://github.com/anthropics/claudes-c-compiler/commit/0d17ad8ac110ef7da801e096
 
 https://github.com/anthropics/claudes-c-compiler/commit/002201a46270d25e40c6fe0d6a5df44e693c14cf
 
-**A growing task tree overwhelms one planner → recursive planners and workers.** Cursor subdivided planning by scope. Workers got narrow tasks, a private copy and one handoff back to the requesting planner. Planners absorbed findings and replanned against the new tree. Keep shared design decisions at the planner common to both branches. Workers in disjoint files can still invent incompatible concepts. Cursor used shared decision documents and reconciliation for disagreements between planners.
+### Recursive planners and workers when one planner falls behind
+
+Cursor subdivided planning by scope. Workers got narrow tasks, a private copy and one handoff back to the requesting planner. Planners absorbed findings and replanned against the new tree. Keep shared design decisions at the planner common to both branches. Workers in disjoint files can still invent incompatible concepts. Cursor used shared decision documents and reconciliation for disagreements between planners.
 
 - Their earlier single shared coordination file stalled on locks. Replacing the lock still left work without a clear owner. An overloaded executor later stopped delegating or declared victory too soon. A dedicated integrator also became a bottleneck at hundreds of workers. These are distinct iterations of the design.
 - In Cursor's SQLite experiment an old Grok run accumulated over 70,000 merge conflicts before being paused early. The replacement saw under 1,000 over four hours. Multiple mechanisms changed together. The withheld query suite measures a subset of compatibility. The comparison isolates neither a single mechanism nor a benefit over one agent.

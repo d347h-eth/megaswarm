@@ -2,9 +2,9 @@
 
 Use these controls across methods when an assignment outlives a session, workers share resources or a lead has to decide whether to keep delegating. The recommendations are synthesis. The examples identify what upstream actually implemented or measured.
 
-## Give out work that can come back
+## Assignments and handoffs
 
-A lead can assign a few questions directly. Give each session the shared objective and exact base, the decision it owns, permitted inputs and writes, dependencies, who will judge the result, a time or spend limit and the evidence to return. Ask for the result, artifact or witness, deviations, failed attempts, remaining uncertainty and the next blocked decision. Keep large logs accessible by reference. Cursor's workers return a single handoff to the requesting planner. Goempo's agents also talked directly to owners of needed interfaces. Pick the path that reaches the decision owner.
+A lead can assign a few questions directly. Give each session the objective, exact base, decision it owns, allowed inputs and writes, dependencies, judge and budget. Ask for the result, artifact or witness, deviations, failures, uncertainty and next blocked decision. Keep large logs accessible by reference. Cursor's workers return one handoff to the requesting planner. Goempo's agents also contacted owners of needed interfaces directly. Pick the path that reaches the decision owner.
 
 https://cursor.com/blog/self-driving-codebases
 
@@ -27,7 +27,9 @@ https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/lib.rs#L629-L700
 
-**Session recovery and job recovery differ.** Goempo's “The agents and how they coordinated” records background replays surviving a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode keeps the model loop and journal on the controller and dispatches calls to remote machines. Its “Crash Semantics” describes an interrupted command returning an unknown outcome. Resuming the conversation cannot decide whether that command took effect. For the separate board, incident diffs and compute controls see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
+**Session recovery and job recovery differ.** Goempo recorded background replays surviving a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode's delegation guide describes a concurrency cap and, with durability enabled, resuming children from checkpoints while retaining accepted replies. For remote execution its controller keeps the model loop and journal. A disconnect mid-command can leave the outcome unknown. Resuming the conversation cannot decide whether that command took effect. For the separate board and incident diffs see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
+
+https://nanocode.xyz/docs/guides/subagents
 
 https://nanocode.xyz/experiments/hands
 
@@ -53,5 +55,5 @@ Count distinct accepted outcomes, missed obligations and later reversals. Report
   https://nanocode.xyz/experiments/measuring-the-harness
   https://github.com/nanocodexyz/nanocode-eval-results/blob/69c8a2938515cecd828bb4acededd970a3b6958d/data/nanoeval/runs/731a3429-nanocode-gpt-6.2-sol/attempts.jsonl
 - **Leave time to combine results.** In Konstantopoulos's recursive harness calibration, even 30 of 31 workers returning could earn zero when the lead ran out of time. Three cases exhausted its budget. An unchanged binary was attributed to changing source trees. This was a failed long-context calibration, with no held-out coding result. Budget for the slowest necessary reply and reconciliation.
-  https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/THREAD_NOTES.md#L336-L376
+  https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/THREAD_NOTES.md#L336-L444
 - **Misleading scale.** Commonware's four nearly simultaneous PRs formed a dependency chain. Sixteen PR descriptions shared one session reference. Neither PR count nor co-author trailers measure parallel agents. See `research/2026-12-14-commonware.md` under “Assistant use, parallel work and organizational practice” and its linked Git evidence.

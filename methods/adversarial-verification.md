@@ -17,7 +17,7 @@ This division of labor is synthesis. A runner can perform the independent check.
 
 For a controllable history, have the controller withhold one earlier event in a matched run. Require evidence of the preceding stages in the control and that the target still holds at the ordinary handoff. If both reach the state, the proposed cause is unproven. If the control never reached the prerequisite, the comparison is inconclusive. The prototype has a narrow exception when there is no earlier controllable event and stronger witness requirements hold. Missing output and partial histories cannot earn full coverage.
 
-The merged deterministic runtime can make repeated, isolated attempts affordable. Its storage test reused prepared state across 358 interruptions. That is evidence of execution capacity. It does not establish deployment of StateLens or a measured swarm speedup.
+**Execution capacity.** Commonware's merged storage test reused prepared state across 358 interruption attempts. For a swarm, share expensive preparation only if each explorer gets an independent copy and a repeatable starting point. This optimization gives no evidence of StateLens deployment or swarm speedup.
 
 https://github.com/commonwarexyz/monorepo/pull/4997
 
@@ -29,17 +29,27 @@ https://github.com/commonwarexyz/monorepo/pull/6237
 
 ## Would the protection reject the wrong behavior?
 
-**TempoLang's bugrev** turns old mistakes into repeatable challenges. Its catalog groups historical defects by cause. Workers can investigate separate unprotected classes. Keep planted examples distinct from restored defects. The reviewed tree's 320 mutation descriptions include both and can overlap.
+**TempoLang's bugrev** turns old mistakes into repeatable challenges. Its catalog groups defects by cause and names a worker for classes still missing a rule. For example, the records worker owns stale reads. A class marked “enforced” needs at least one real historical defect rejected at compile time. That leaves room for other instances to escape. The catalog separately identifies test-only and planted-only evidence. The reviewed tree's 320 mutation descriptions include overlapping cases.
 
 - Establish the normal result, reinstate the specific error in isolation and demand its expected rejection at the relevant boundary. Restore the original and recheck. In one sampled run a compiler budget error prevented an intended root mismatch. That is missing evidence for the property.
 - If a mutation survives, distinguish an unreached path, invisible effect, weak rule, equivalent change or a different protection intercepting it. Give the next worker that question. Withholding an event probes the **setup**. Injecting the wrong behavior probes the **detector**.
 - Check the campaign itself. TempoLang records selected cases before dispatch, demands one named verdict per case and clears inherited sharding for the inner check. A lost worker or omitted test could otherwise mimic successful coverage.
 
-https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/BUGS.md
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/BUGS.md#L47-L67
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/run.sh#L283-L300
 
-`research/2026-12-14-git-history.md` §2 traces the historical change, mutation, intended verdict and failed job. It establishes the mechanism. Detailed worker assignments above are an adaptation.
+## Keep generating useful work
+
+TempoLang gives each line of work its own measurement file and ratchet, a limit that future contributions must preserve. The non-blocking push workflow runs the mutation cases across six shards. A separate nightly execution workflow can open a failure issue. These are sources of assignments. The evidence stops short of automatic dispatch and resolution by agents.
+
+**Synthesis.** Give the class owner the surviving example and the specific protection that should catch it. Ask a different worker to find another occurrence the new rule still misses. Tighten the recorded limit only after a confirmed improvement. If the check itself failed, restore trustworthy verdicts before distributing product fixes. See `research/2026-12-14-git-history.md` §2 for the sampled failures and issue.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/TYPES_LEDGER.md#L30-L49
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/light-gate.yml#L80-L103
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/xe-nightly.yml#L41-L59
 
 **Separate agent experiment.** Antithesis reports 19 injections across 46 runs, falsifying 11 of 13 inferred properties on deliberately defective variants. Two remained unresolved. This supports the feedback loop. It supplies no comparison of parallel versus solo investigators.
 

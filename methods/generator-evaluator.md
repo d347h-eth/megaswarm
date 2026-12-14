@@ -1,6 +1,6 @@
 # Generator and evaluator
 
-Choose this when one agent can revise an artifact, but judging it independently is valuable. The work can be **sequential**. The reason for another context is that a generator can rationalize its own choices. Unlike parallel review, the critic's observations drive successive attempts. Unlike a competition, each round can refine a single candidate.
+Choose this when one agent can revise an artifact but tends to rationalize its own choices. The work can be **sequential**. A critic in a separate context observes the result and feeds its objections back to the writer. Each round can refine a single candidate.
 
 ## First establish who can judge
 
@@ -14,11 +14,11 @@ For a longer build, a planner expanded the brief. Generator and evaluator agreed
 
 https://www.anthropic.com/research/harness-design-long-running-apps (frontend experiment and updated harness)
 
-**Limits.** In Anthropic's separate 12-hour game-building simulations, changing prompts from self-organization to prescribed roles or a lead hierarchy did little for the poor results. Even high merge rates could coexist with a poor product. In a four-project frontend study, Rizk and colleagues report more tokens consumed by judges than by generators under all three architectures. Some model pairings also lost visual evaluations. These experiments leave open whether a team beats a strong solo agent at equal spend on real user preferences.
+**Limits.** In Anthropic's separate 12-hour game-building simulations, changing prompts from self-organization to prescribed roles or a lead hierarchy did little for the poor results. Even high merge rates could coexist with a poor product. In a four-project frontend study, Rizk and colleagues report that judging consumed more tokens than generation. Budget for the critic explicitly. These experiments leave open whether a team beats a strong solo agent at equal spend on real user preferences.
 
 https://www.anthropic.com/research/multiagent-systems (Measuring coordination)
 
-https://das.encs.concordia.ca/pdf/rizk_MSR2026.pdf (RQ2, tables 3–6)
+https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto
 
 ## Adapt the loop
 
