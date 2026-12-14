@@ -1,25 +1,30 @@
 # Megaswarm
 
-This is a research notebook about using several coding agents on the same engineering problem. ArtGod is the first case study.
+Use this guide to decide whether several coding agents can do better than one on **this assignment** and to design their work. Get the domain rules, permissions and acceptance authority from the target project. Consulting this guide grants no execution authority.
 
-## Start here
+## Should you swarm?
 
-**Try the first exercise** in `playbooks/artgod-first-campaign.md`. It includes a ready-to-use assignment, an answer key from two recorded ArtGod runs, and a way to compare the result with a single agent.
+Name the next decision, what each additional agent could do **before** the others finish, and who or what can judge their contributions. Include the time to reconcile them.
 
-**For Commonware's approach**, read `research/2026-12-14-commonware.md`. It separates merged practice from research prototypes, follows a false stall through its correction and checks what a real performance run measured. The follow-up exercise in `playbooks/artgod-validation-control.md` asks whether a second marketplace observation actually caused new work.
+- **One dependent chain, one shared failure, or a small change?** Start with one agent. Try probing a reference or restarting with a concise handoff before adding workers. Reconsider when the evaluator can expose separate failures.
+- **Unclear intent or subjective acceptance?** Keep the decision with its owner. If independent evidence could resolve a specific uncertainty, investigate that alone. Without a judge, more implementations just create more decisions.
+- **Scarce compute or review?** Count how many results can actually be checked. Reserve capacity to confirm and integrate. If only one attempt can be judged, use one writer.
 
-**For the Paradigm and Tempo repositories**, read `research/2026-12-14-git-history.md`. It follows the published TempoLang optimization target into Nanoevolve's code, examines CI runs and traces specific changes in Nanocode, Tempo, Goempo, Tempoflare and Centaur. Use this follow-up for the December 2 change in TempoLang's integration policy.
+Delegation can lose even on large tasks. On sampled repository builds, researchers report roughly 1–5 percentage points gained on hidden tests at up to 3.8× the cost. See `operation.md` under “Is the swarm helping?” for cheaper controls, counterexamples and limits.
 
-**For the original guide**, read `research/2026-12-14-swarm-riding.md`. Section 2 explains Goempo's build process. Sections 11 and 12 cover the first ArtGod observations and scheduling experiment. Sections 14 through 18 cover candidate projects, development workflows and prompts. The branch state and test results are historical.
+## Choose by what comes back
 
-**For an example of rejecting an apparent win**, read `research/2026-12-14-repository-evidence.md`. It reconstructs four optimization decisions from published timings.
+Read **one** relevant guide first. These choices are a synthesis. Each guide separates published practice, implementation evidence and proposed adaptations.
 
-## What to look for in a case study
+- **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers separate contexts, review, conflicting accounts and missing answers. Start here when writes would collide. Centaur and ProgramBench.
+- **Complementary changes that must work together.** `methods/parallel-implementation.md` covers feature ownership, self-claiming workers and recursive planners. For a rewrite with an executable reference or a serial debugging bottleneck, go straight to “Differential execution”. Goempo, Anthropic and Cursor.
+- **Alternative implementations, at most one winner.** `methods/competitive-implementation.md` covers bounded trials and evolutionary search with a comparable evaluator. Nanoevolve, TempoLang and rejected Goempo trials.
+- **Reproducible counterexamples or stronger verification.** `methods/adversarial-verification.md` covers stateful failures, agent-generated scenarios, historical defects and continuous discovery. Commonware StateLens, TempoLang and Antithesis.
 
-Start with a specific failure or measurement. Identify who set the goal, how workers divided the work, which check distinguished success from failure, and what the team did with the result. Keep unsuccessful experiments when they help explain a decision.
+Combine only when the output changes the next assignment. A verified counterexample can go to one implementation owner. A rewrite can open competition on a measured bottleneck once equivalence holds. Keep the evaluator independent throughout.
 
-When the evaluator changes, record what the old check could miss. Keep the original result attached to its original workload and record a fresh result for the new one.
+## Return an execution strategy
 
-## Source history
+Use `operation.md` for shared ownership, recovery and measuring the swarm itself. Explain the choice against the strongest simpler alternative, cite the evidence and its limits, identify missing prerequisites, then give the first assignments, what each may see or change, who accepts what, how the next tasks arise and when to stop. A single-agent recommendation needs only the reason, evidence and condition for revisiting it.
 
-The portable guide uses `$HOME` for local paths and omits the chat client's memory citation footer. The byte-for-byte original is in the local archive at `archive/2026-12-14-swarm-riding.md`. The archive is excluded from Git. New evidence and corrections belong in dated notes so the original findings remain identifiable.
+The current guidance is here, in `methods/` and in `operation.md`. See `research/README.md` for the historical studies, corrections, optional ArtGod exercises and how to update the guidance. No installation required.
