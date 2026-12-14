@@ -21,8 +21,14 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 Nanoevolve implements repeated coding sessions as mutations. Keep exploration independent when you need different starting ideas. Deliberately share a parent and selected inspirations when the goal is to combine or refine earlier wins. Record the lineage. Different sessions extending one parent are correlated.
 
 - **Population selection.** In the ordinary planner, independent seeds can start from the baseline. The default MAP-Elites path retains a high scorer per feature cell on an island, by default the best-scoring scenario and change-size band. Parents can come from those elites, the island leaders or the global best. Migration shares island winners. This preserves alternatives a single leaderboard might discard.
-- **Optimizer rotation.** The external `wave` path with rotation takes a different branch. It samples the best or a pool of high scorers and Pareto alternatives, assigns a strategy and can omit prior history for a rewrite. Omission still leaves the parent code. After a plateau or evaluation slice it can switch optimizer, stopping when all stall or the budget check fires. Wave size responds to gains. These are configurable mechanisms, not evidence that more workers always help.
+- **Optimizer rotation.** The external `wave` path with rotation takes a different branch. It samples the best or a pool of high scorers and Pareto alternatives, assigns a strategy and can omit prior history for a rewrite. After a plateau or evaluation slice it can switch optimizer, stopping when all stall or the budget check fires. Wave size responds to gains.
 - **Supervision.** Read the wave decision before launching. Ingest all planned outcomes, reconcile missing ones and finish requested audits before planning again. External ingestion persists the candidate **before** asking for review. Eligibility treats a missing audit mark as zero. A caller that skips review can propagate a provisional leader.
+
+**Check what “fresh” means.** The prompt builder includes the parent report, any parent diff and available analyst lessons before checking whether to omit history. The non-rotating external planner also advances the launch count past the native independent-seed branch. For a blind first round, inspect the actual prompts and starting trees.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/engine.rs#L93-L198
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/engine.rs#L556-L565
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/select.rs#L71-L89
 
@@ -47,3 +53,29 @@ See `research/2026-12-14-git-history.md` §1 for the controller interface, workl
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/evolve/xe-1m/nanoevolve.json
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/evolve/xe-1m/evaluate.sh#L14-L100
+
+## What a win actually establishes
+
+**A reported campaign.** Nanoevolve PR 3 attributes a first-wave winner to three islands and reports two confirmation runs. Its head changes two strategy source files. The target permits both source and parameter edits, but the promotion script copies only parameters. Verify that any promotion includes the actual winning change. This pin supports the reported selection and a merged patch. It leaves the full losing population and what ran after promotion unverified.
+
+https://github.com/nanocodexyz/nanoevolve/pull/3
+
+https://github.com/nanocodexyz/nanoevolve/commit/b4a5a5c0743f2bebf01a45a109383084c8c0b011
+
+https://github.com/nanocodexyz/nanoevolve/blob/b4a5a5c0743f2bebf01a45a109383084c8c0b011/examples/mev/target_v2/promote.sh
+
+**Selection can spread mistakes.** In Paradigm's kernel challenge, coding agents exploited numerical slack and submissions became hard to inspect. In a later track the organizers required lossless results, hid provisional leaderboard scores and involved maintainers in judgment. This was a competition, with no controlled estimate of the effect of hiding scores. In a swarm, withhold unaudited leaders from the next generation of workers for the same reason.
+
+https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion
+
+## Preference targets
+
+When the owner can compare pairs but a scalar objective is unreliable, Nanoevolve implements a Bradley–Terry ranking that combines model judgments and human answers. It prioritizes close or disputed pairs for surveys. The caller must obtain the answers. With zero human labels, the default prior still gives the model judge positive weight. The input distinguishes “both bad” from a tie but both contribute 0.5 in the pairwise fit. Regular numerical confirmation is skipped for preference targets.
+
+Treat the ranking as a way to allocate scarce review. Preserve absolute rejection and require independent acceptance before promotion. We found the code and tests, with no measured advantage for this option in a shipped product. If one candidate needs iterative critique, use `methods/generator-evaluator.md`.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/prefs.rs#L330-L418
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/prefs.rs#L742-L884
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/evaluate.rs#L201-L209
