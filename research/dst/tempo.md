@@ -2,7 +2,13 @@
 
 ## DST-12 — Executor, marshal and restart recovery
 
-**Check what survived before peers can fill the gap.** A node can have a signed finalization for block 2 while block 1 is still missing. If marshal takes 2 as the height to resume from, it skips 1 just as the executor needs 1 for startup.
+**Which parts of recovery must run for real?** Our synthesis is to keep the production code that decides what has survived. A small test with a prepared gap can check that decision in isolation. If agents need to discover whether normal execution can create the gap, split the events a substitute might combine, such as announcing a result, storing its prerequisites and making progress durable. Use the real component when the substitute would have to reproduce the very decision under investigation.
+
+**Let the project's guarantee determine where the verifier looks.** For acknowledged work that must survive, preserve the last confirmed obligation outside the restart and inspect reopened state before retries. If rebuilding from peers is allowed, specify what may be missing and when recovery must finish. When both guarantees apply, judge each separately. A [checkpoint that preserves time](commonware.md#what-crosses-a-restart) matters for an outstanding deadline. A fresh clock can suffice for independent experiments starting from the same stored data.
+
+### What Tempo's harness can expose
+
+A node can have a signed finalization for block 2 while block 1 is still missing. If marshal takes 2 as the height to resume from, it skips 1 just as the executor needs 1 for startup.
 
 **Author's report.** PR 9917 targeted main and reported 140 failures in 480 restart schedules before the repair and zero afterward. PR 9918 included the same repair. PRs 9917–9920 were open at the December 14 review (Megaswarm `research/2026-12-14-swarm-riding.md:461–473`, `research/2026-12-14-git-history.md:218–233`). I found one relevant regression input but no campaign corpus or per-schedule logs. The counts say nothing about production frequency or agent participation.
 
@@ -49,4 +55,4 @@ https://github.com/tempoxyz/tempo/blob/220f9b5859bf74f02090004d5828613ca43a5513/
 
 **Proposed division of work.** Where fetch order matters, give searchers disjoint scheduler suffixes under the fixed two commands. Keep cases that reach the gap. Save revision, lockfile, toolchain and raw bytes. Replay twice with `cargo run --locked --release -p tempo-consensus-dst-harness --features dst -- restart.bin`. Violations give a failing exit code. Compare the full reports and audit digests on unchanged code. Several errors share `EXEC-MARSHAL` and return an empty digest, so preserve details and operation counts too (`dst/executor.rs:121–124,315–360`, harness `README.md:194–202`, `src/main.rs:10–25`).
 
-Give the implementer the smallest reproducing case. Have an independent reviewer hold the harness fixed and require the old floor choice to fail and the repair to pass through production initialization. Record the last confirmed durable cursor outside both actors, compare immediately on reopen before peer repair, then check convergence. Confirm disk durability separately with a real storage restart.
+Give the implementer the smallest reproducing case. Have an independent reviewer hold the harness fixed and confirm that the same commands reach the gap. To accept the production repair, require the old floor choice to fail and the repair to pass through production initialization. Until then, limit the claim to the shared predicate and simulated startup. Confirm disk durability separately with a real storage restart.
