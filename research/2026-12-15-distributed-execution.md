@@ -2,7 +2,7 @@
 
 December 15, 2026 · SW-05 · Supports “Claims, interruptions and recovery” in `operation.md`.
 
-**Our recommendation.** Recover an expensive replay under one writer. Consider a second copy of a slow, isolated check only if you can account for both attempts. We inspected the pinned trees below without running upstream code.
+**Our synthesis.** The deciding question is what two attempts could do to each other. Keep one writer when either attempt could overwrite the other's checkpoint. Independent checks can overlap when the time saved justifies the cost and the lead can reconcile both results. A timing comparison can need exclusive capacity even with separate outputs. We inspected the pinned trees below without running upstream code.
 
 ## Goempo's surviving replays and a later rollback
 
@@ -40,6 +40,8 @@ The host then tries to claim the task. It can submit the holder's output on comp
 **Who can stop what?** To cancel a board task, the caller must see it and either have management rights or be able to act as the poster of that task or an ancestor. The registry lets the root interrupt a subtree and limits child agents to their descendants (`crates/core/board-fold/src/access.rs:133-139,352-357,495-513`, `crates/core/board-fold/src/watch.rs:382-390`, `crates/runtime/subagents/src/task_tree.rs:95-109`, `crates/runtime/subagents/src/runtime.rs:3160-3169,9186-9206`).
 
 The separate `nc-board run` launcher claims work before starting a command and renews every third of the lease. On renewal failure it signals its direct child and waits for exit. Detached jobs can survive. The build CLI tells operators to stop only jobs under their own lease. Giving back a lease removes its record. Stopping processes depends on the supervisor (`bin/nc-board/SKILL.md:22-55`, `bin/nc-board/src/cli.rs:1275-1339,1371-1465`, `bin/nc-build/src/cli.rs:39-41`, `crates/runtime/build-opt/src/slots.rs:960-969`).
+
+Expiry permits takeover. Until another claim replaces it, the old ID can still pass the holder check. The launcher's default treats exit zero as done if the claim still holds. Its agent example releases unresolved claims instead. These rules govern the board. They cannot establish that a patch is current or that the requested work finished. See the claim checks above and the [earlier incident history](2026-12-14-git-history.md#two-integration-failures-visible-in-git), which leaves the actor unknown.
 
 ## What a restored session can tell you
 

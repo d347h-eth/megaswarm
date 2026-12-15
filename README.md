@@ -36,11 +36,13 @@ Use `coordination.md` to split work, compare Goempo's designated owners with Cur
 
 For recurring work, [choose the next assignment from measurements](operation.md#choose-the-next-assignment-from-measurements) and [check the evaluator before dispatch](operation.md#protect-the-decision).
 
-**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. See “Claims, interruptions and recovery” for lost workers and late results.
+**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
 
 ## Return an execution strategy
 
-Compare with the strongest simpler alternative and cite evidence and limits. Identify missing prerequisites. Combine roles where judgment stays independent. Specify the first assignments, what each worker may see or edit, who verifies each result and when to reassign or stop within the time, spend and review limits. For solo work, give the reason, evidence and condition for reconsidering.
+Explain which project constraint drives the choice. Cite the evidence, its limits and missing prerequisites. For solo work, say what would make another agent useful. For a swarm, explain what it adds over the strongest simpler alternative.
+
+Specify the first assignments, what each worker may see or edit and who can accept the combined result. Name the observation that would disqualify it and how acceptance is blocked if evidence is missing. Combine roles where judgment stays independent. Say when to reassign, shrink or stop within the time, spend and review limits.
 
 See [evidence and corrections](research/README.md) for the original studies, historical application exercises and how to update the guidance.
 
