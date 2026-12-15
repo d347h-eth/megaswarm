@@ -358,6 +358,8 @@ https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
 
 ### DST-29 — Antithesis as an external execution environment
 
+**Complete.** [Check which judge caught the planted defect](comparisons.md#dst-29--antithesis-as-an-external-execution-environment). The report shows 39 distinct run IDs for 46 reported runs. No raw histories or parallel comparison were available.
+
 Compare the published rqlite experiment with DST-14 and DST-15. What does the platform control and what must application authors or agents still supply? The authors report 19 injections over 46 runs, with 11 of 13 inferred properties falsified on deliberately faulty variants. Account for changes to the workload and judge during the campaign. Keep inaccessible platform internals and any benefit from parallel agents explicitly unresolved.
 
 https://antithesis.com/blog/2026/mutation-testing/

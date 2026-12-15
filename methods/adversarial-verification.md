@@ -100,6 +100,6 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/xe-nightly.yml#L41-L59
 
-**Separate agent experiment.** Antithesis reports one agent adapting mutations, workloads and checks on deliberately faulty rqlite variants. Across 19 injections and 46 runs, it exposed violations of 11 of 13 inferred properties. Two remained unresolved. This measures an iterative campaign. It gives neither a fixed suite's detection rate nor a comparison of parallel versus solo investigators.
+**Separate agent experiment.** An Antithesis agent varied the workload and checks on deliberately faulty rqlite builds. The authors count 11 of 13 inferred properties falsified across 19 injections and 46 runs. In one case a new internal check failed while both original external checks kept passing. [Credit the check that caught the defect](../research/dst/comparisons.md#dst-29--antithesis-as-an-external-execution-environment) and reserve a second case for independent review. The original suite's detection rate and any benefit from parallel agents remain unknown.
 
 https://antithesis.com/blog/2026/mutation-testing/
