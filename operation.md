@@ -4,20 +4,20 @@ Use `coordination.md` to split the assignment, choose a topology and decide what
 
 ## Assignments and handoffs
 
-Give each worker one decision it can advance, the evidence to return and a stopping condition. On return, ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and the next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check what the other results have already resolved or invalidated.
+Work backward from what the swarm must demonstrate. For each independent contribution, decide who can change it, who will judge it and what another worker could do with a rejection. Reserve enough verification capacity to judge the combined result. When all writers need the same unanswered question settled, give that question to one owner first.
 
-Goempo's progress notes record sending a fee discrepancy at block 3,663 to agent 5. After a correction the next reported mismatch concerned token creation at 3,858. The new measurement identified a concrete next task. See `research/2026-12-14-repository-evidence.md` under “Goempo turned a disagreement into a handoff”.
+Give each worker one decision, evidence to return and a stopping condition. Ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check whether another result already resolved or invalidated it. See [Goempo's handoff between owners](research/2026-12-14-repository-evidence.md#goempo-turned-a-disagreement-into-a-handoff).
 
 https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db0
 
 ## Choose the next assignment from measurements
 
-1. **Resolve blockers first.** Compare the report with the raw observation. Nanocode's memory adapter can misread a passing simulator result as a failure. Send that disagreement to the measurement owner. Send a reproducible failure of a required case to the component owner.
-2. **Choose one experiment.** When required cases pass, use repeated target misses or regressions to find work. Uphill ranks potential category points. One entry can group several cases. Have the lead pick a case that limits the whole operation, name the suspected cause and budget, and record who takes it.
-3. **Set the acceptance rule before dispatch.** Require complete results and enforce each mandatory check and resource limit. For an optimization, also require an agreed end-to-end gain beyond noise. TempoLang kept pipelining off by default after a faster block builder lost throughput under load.
+1. **Resolve blockers first.** Compare the report with the raw observation. Send a disagreement between them to the measurement owner. Send a reproducible failure of a required case to the component owner.
+2. **Turn a signal into a bounded experiment.** When required cases pass, look for repeated target misses or regressions. Several misses can share one cause. Have the lead pick a case that limits the whole operation, name the suspected cause and budget, and record who takes it.
+3. **Set the acceptance rule before dispatch.** Require complete results and enforce each mandatory check and resource limit. For an optimization, require an agreed end-to-end gain beyond noise. A higher local score may simply move the bottleneck.
 4. **Measure again on the accepted revision.** Once a target holds, retire the assignment and keep the regression check. Drop stale proposals when the bottleneck moves. After a rejection, keep the incumbent and record what new evidence could justify another attempt.
 
-See `research/2026-12-15-recurring-assignments.md` for Goempo's reported handoff, a worked Uphill ranking and the Nanocode adapter check.
+See [the measurement study](research/2026-12-15-recurring-assignments.md) for a possible reporting error in Nanocode, Uphill's grouped proposals, Goempo's reported dispatch and TempoLang's rejected local gain.
 
 ## Adapt a running swarm
 
@@ -53,36 +53,26 @@ Identify which workers supplied distinct evidence that changed a decision. Drop 
 
 ## Claims, interruptions and recovery
 
-When workers pull from a changing pool, separate **who may work** from **what passed**.
+**Who owns the task, what is still running and what has passed?** Each question can have a different answer. For a short, isolated investigation, a finding and its source may suffice. For work that can outlive an agent, record the claim, revision, inputs, target, host, job ID, cancellation authority and per-attempt outputs outside the conversation.
 
-1. Make only dependency-ready assignments claimable. Nanocode's `nc-board run` claims before launching the command and renews every third of the lease. On renewal failure it signals the direct child and waits for exit. Detached jobs can survive. A hard-killed launcher can leave work waiting for lease expiry.
-2. Choose completion semantics deliberately. If it still holds the claim when the command exits, the launcher defaults to marking exit zero as done. The published agent example selects release on exit for unresolved claims. Bound retries for transient failures. A completed investigation can legitimately reject its candidate.
-3. Persist the claim, attempted revision, job identity and output location outside the conversation. On takeover, check whether execution survived, reconcile partial effects and retrieve results before retrying. If the outcome is uncertain, report it and pause dependent actions. Keep outputs separate by attempt. At acceptance check the current claim and tested revision together.
-4. Check the returned patch against the current base. A lease on a task does not protect shared files. Nanocode's history includes a reverted stale overwrite, with the actor unproven.
+**Choose recovery by the consequence of running twice.** Make work available when its dependencies pass. On interruption, locate the original attempt and check ownership at the point where the worker can affect shared state.
 
-**Expiry allows takeover.** Nanocode's board permits a lapsed claim to finish under its current ID, subject to the other checks, until another claim takes over. Then the old ID fails the holder check. This protects board completion. Checking the actual output at acceptance remains the caller's responsibility.
+- **Shared effects.** Monitor a surviving job or retrieve its result. Before resuming from a checkpoint, confirm the old writer can no longer change it and validate the saved state. If a write's outcome is unknown, pause dependent actions until a receipt or independent observation resolves it. A new assignment alone cannot stop an old process.
+- **Isolated attempts.** A bounded retry can save time if it cannot affect the original or distort its measurement. Keep both costs and results. Before accepting a verdict, account for outstanding attempts and investigate conflicting observations. If the two runs compete for the resource being measured, run them in turn.
 
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/SKILL.md#L22-L64
+**Decide what a late result can change.** Check the current claim and tested revision before applying a worker's output. If the task system cannot enforce ownership, have one authorized owner apply results from isolated attempts. Keep useful evidence from superseded workers. A late counterexample that reproduces on the current revision can reopen a decision even after the original author lost the claim.
 
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L1370-L1465
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/stage.rs#L76-L81
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/lib.rs#L629-L700
-
-**Session recovery and job recovery differ.** Goempo reports that background replays survived a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode's delegation guide describes an optional concurrency cap and, with durability enabled, resuming children from checkpoints while retaining accepted replies. Its remote execution report describes recording an unknown outcome on mid-command disconnect. Resuming the conversation cannot decide whether that command took effect. For the separate board and incident diffs see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
-
-https://nanocode.xyz/docs/guides/subagents
-
-https://nanocode.xyz/experiments/hands
+**Separate completion from acceptance.** Compare the observed effects and coverage with the assigned target. A successful exit can leave required work unfinished. A completed investigation can reject its candidate. See [Goempo and Nanocode](research/2026-12-15-distributed-execution.md) for surviving jobs, separate launch and work claims, and the limits of cancellation.
 
 ## Protect the decision
 
 **Before dispatch, test the judge.** For automated selection, have an independent verifier freeze the cases, expected effects and thresholds. Run a known solution and a plausible shortcut through the same submission and reporting path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the comparison still declares a winner, assign the verifier to repair it before funding a search.
 
-Tempo's batch task illustrates why. A successful transaction can request payment to the right address yet deliver it elsewhere. The verifier checks both the request and the receipt for each recipient. If the recipient setting disappears, both checks can run over an empty list. Compare the cases actually checked with the frozen list. See `research/2026-12-15-independent-evaluation.md` for the test fixture, scoring and limits.
+**Give the verifier control over acceptance.** Where the project permits automation, make advancement depend on a verifier's verdict for the submitted revision. Compare required cases with those actually exercised. A missing verdict leaves that contribution open. Check whether the writer or its code can change the reference, cases, scoring or recorded observations. Where that is possible, withhold automatic acceptance and have a reviewer reproduce the result against independently retained checks.
 
-**Keep control through scoring.** Check that neither the writer nor its code can alter the cases, reference, scoring rules or collected evidence. Match each planned attempt to its revision, raw observations and verdict. Distinguish wrong results from timeouts and missing evidence. Count every attempt and its cost. Use selective retries for diagnosis. To replace a score, repeat the full set on one build. If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh.
+If quality depends on judgment, [calibrate a critic with the decision owner](methods/generator-evaluator.md#adapt-the-loop) and reserve disputed choices for that owner. A worker can propose a change to the criteria. Only the authorized owner can adopt it.
+
+**Keep control through scoring.** Match each planned attempt to its revision, raw observations and verdict. Distinguish wrong results from timeouts and missing evidence. Count every attempt and its cost. Use selective retries for diagnosis. To replace a score, repeat the full set on one build. If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh. See [how omitted work and selective retries change a score](research/2026-12-15-independent-evaluation.md).
 
 Nanocode's agent instructions require counting failed attempts and separate review of scoring changes. Check compliance in the actual run. TempoLang fixed a runner that silently lost expected results. These precedents matter when the same swarm can propose both code and a more permissive definition of success.
 

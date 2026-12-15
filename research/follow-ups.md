@@ -10,12 +10,14 @@ Use the prompt for an open study. Substitute the desired ID from the [root backl
 
 ```text
 Read research/follow-ups.md in Megaswarm. Take SW-03 only. Read the
-relevant current guidance and follow the named evidence. Identify the
-decision a swarm operator could make differently. Trace an actual
-example, look for a failure or counterexample and distinguish team
-practice, code capability, reported results and your own synthesis.
-Apply supported changes in the owning guide and record the outcome
-beside the item. Stop after that item, including if evidence runs out.
+relevant current guidance and follow the named evidence. Lead with a
+decision another swarm operator could make. Explain which constraint
+favors one approach, what enforces quality and what change would favor
+a simpler alternative. Trace an example and look for counterevidence.
+Separate team practice, code capability, reported results and synthesis.
+Keep local events in the supporting evidence. Change the owning guide
+only where a decision improves. Record the outcome beside the item and
+stop, including if evidence runs out.
 ```
 
 - Work on Megaswarm's `main`. Reuse the shallow clones in `sources/` as read-only inputs. The project sections in `research/dst/README.md` give their origins and pinned revisions. Paths starting with `sources/` are local leads. Centaur, Uphill and the evaluation and proof repositories are cited in the archive but absent from the initial nine clones.
@@ -69,6 +71,8 @@ https://nanocode.xyz/experiments/code-mode-is-necessary
 
 ### SW-05 — Launching and recovering distributed work
 
+**Closed December 15, 2026.** “Claims, interruptions and recovery” in `operation.md` covers when to monitor, resume or repeat a job. `research/2026-12-15-distributed-execution.md` compares Goempo's reported recovery with Nanocode's separate launch and task claims. The simulator example assumes a supplied task list. We inspected source without running upstream code or verifying Tempo's private workflow.
+
 The guides cover leases and interrupted jobs. Can a lead trace one assignment from ready work through admission, remote execution, interruption and accepted output?
 
 Start with `sources/nanocode/docs/board.md`, `sources/nanocode/crates/runtime/subagents/src/capacity.rs`, `sources/nanocode/crates/runtime/hands/src/router.rs` and `sources/nanocode/scripts/check`. Compare the surviving Goempo jobs in `sources/goempo/docs/HOW-IT-WAS-BUILT.md`. Trace where model, build and measurement capacity are allocated, who can cancel a job and what a replacement can recover. Flag missing connections. Public components alone cannot establish Tempo's private Pyramid workflow. Apply the result to “Claims, interruptions and recovery” in `operation.md`.
@@ -86,6 +90,8 @@ We explain how workers share context during a round. How can an overnight campai
 Follow a failure or reviewer correction into a later prompt. Compare the history and analyst lessons in `sources/nanoevolve/src/engine.rs` with the commit records required by `sources/nanocode/AGENTS.md` and the negative results in `sources/goempo/FRONTIER.md`. For “What each agent sees” in `coordination.md`, determine who validates a lesson, when new evidence invalidates it and which attempts should start independently.
 
 ### SW-08 — Integrating concurrent changes without losing evidence
+
+**Closed December 15, 2026.** “When the base moves” in `methods/parallel-implementation.md` keeps findings where their assumptions hold, checks the entire batch and pauses affected writers during repeated conflicts. `research/2026-12-15-concurrent-integration.md` traces TempoLang's repair and a possible gap in Nanocode's check selection. The Nanocode and Bun incident histories come from earlier comparisons. Cursor's results cannot isolate one change.
 
 The guides distinguish a common decision owner from a universal merger. What happens to the evidence for a worker's patch when the shared base changes repeatedly?
 

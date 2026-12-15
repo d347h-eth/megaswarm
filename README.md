@@ -20,6 +20,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 
 - **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
 - **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration.
+  - If several writers change the shared base, [decide which evidence still holds](methods/parallel-implementation.md#when-the-base-moves).
   - For a rewrite or serial debugging with a trusted reference, use “Differential execution” (Goempo and Anthropic).
   - For many targets sharing a transformation rule, use “Repeating a change at scale” (Bun, Anthropic and Microsoft).
 - **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.
@@ -37,11 +38,13 @@ Use `coordination.md` to split work, compare Goempo's designated owners with Cur
 
 For recurring work, [choose the next assignment from measurements](operation.md#choose-the-next-assignment-from-measurements) and [check the evaluator before dispatch](operation.md#protect-the-decision).
 
-**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. See “Claims, interruptions and recovery” for lost workers and late results.
+**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
 
 ## Return an execution strategy
 
-Compare with the strongest simpler alternative and cite evidence and limits. Identify missing prerequisites. Combine roles where judgment stays independent. Specify the first assignments, what each worker may see or edit, who verifies each result and when to reassign or stop within the time, spend and review limits. For solo work, give the reason, evidence and condition for reconsidering.
+Explain which project constraint drives the choice. Cite the evidence, its limits and missing prerequisites. For solo work, say what would make another agent useful. For a swarm, explain what it adds over the strongest simpler alternative.
+
+Specify the first assignments, what each worker may see or edit and who can accept the combined result. Name the observation that would disqualify it and how acceptance is blocked if evidence is missing. Combine roles where judgment stays independent. Say when to reassign, shrink or stop within the time, spend and review limits.
 
 See [evidence and corrections](research/README.md) for the original studies, historical application exercises and how to update the guidance.
 
@@ -55,10 +58,8 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 - [SW-03 Proofs and compiler guarantees](research/follow-ups.md#sw-03--proofs-and-compiler-enforced-guarantees)
 - [SW-04 Reducing evidence for the lead](research/follow-ups.md#sw-04--reducing-evidence-before-it-reaches-the-lead)
-- [SW-05 Distributed execution and recovery](research/follow-ups.md#sw-05--launching-and-recovering-distributed-work)
 - [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-07 What later agents inherit](research/follow-ups.md#sw-07--what-later-agents-should-inherit)
-- [SW-08 Concurrent integration and stale evidence](research/follow-ups.md#sw-08--integrating-concurrent-changes-without-losing-evidence)
 - [SW-09 Human supervision and intervention](research/follow-ups.md#sw-09--human-supervision-and-intervention)
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
 - [SW-11 Enforcing shared rules across writers](research/follow-ups.md#sw-11--enforcing-shared-rules-across-independent-writers)
