@@ -169,7 +169,17 @@ Findings go in `research/dst/goempo.md`.
 
 ### DST-16 — A small Go event simulator as an acceptance gate
 
+**Complete.** [Goempo's acceptance gate](goempo.md#dst-16--a-small-go-event-simulator-as-an-acceptance-gate) traces seed 7 and separates the three fixed tests from the mixed-client failure. The snapshot lacks a per-event trace of the reported simulation runs.
+
 Read `AGENTS.md`, `internal/sim/sim.go`, `internal/sim/sim_test.go`, `internal/sim/verify.go` and `scripts/verify.sh`. Trace the fixed seeds 1, 7 and 11 for four, five and seven validators. Where does the simulator control message order, loss, time and outages? What can the independent verifier establish? Use `docs/HOW-IT-WAS-BUILT.md` to distinguish the R6 simulation milestone from historical differential replay and subsequent mixed-client runs.
+
+### DST-33 — Delayed certification in the voter
+
+Trace `TestVoterCertifyGatesFinalize` in `internal/consensus/voter_test.go` through `internal/consensus/voter.go`. How can a reviewer tell whether the worker's test reached a pending certification, caught a premature vote and still allowed progress once the application accepted?
+
+### DST-34 — Reproducing a mixed-client stall in the validator engine
+
+Start with the halt at height 3,590 in `docs/DEVNET.md` and `TestEngineBuildsOnNotarizedUnfinalizedParent` in `internal/validator/engine_test.go`. Which observations let an agent reproduce the failure with the in-memory cluster, and which parts of the repair still require execution against Rust peers?
 
 ## Tempoflare
 
