@@ -57,6 +57,8 @@ Findings go in `research/dst/nanocode.md`.
 
 ### DST-01 — Virtual execution and durable agent sessions
 
+**Complete** — `research/dst/nanocode.md` traces an interrupted prompt through restart and judgment. The seed example is source-derived. No matching runtime failure trace was found.
+
 Start with `TIGER_STYLE.md`, `bin/nanocode-sim/src/executor.rs`, `bin/nanocode-sim/src/whole.rs` and `bin/nanocode-sim/src/durable.rs`. Trace one interrupted turn through the seeded choice of runnable tasks, virtual clock, simulated dependencies and recovery. What survives a restart? What can remain unknown about a dispatched operation? Identify the seams a different agent runtime would need.
 
 ### DST-02 — Worker claims, takeover and child agents
