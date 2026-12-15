@@ -57,6 +57,8 @@ Findings go in `research/dst/nanocode.md`.
 
 ### DST-01 — Virtual execution and durable agent sessions
 
+**Complete** — `research/dst/nanocode.md` traces an interrupted prompt through restart and judgment. The seed example is source-derived. No matching runtime failure trace was found.
+
 Start with `TIGER_STYLE.md`, `bin/nanocode-sim/src/executor.rs`, `bin/nanocode-sim/src/whole.rs` and `bin/nanocode-sim/src/durable.rs`. Trace one interrupted turn through the seeded choice of runnable tasks, virtual clock, simulated dependencies and recovery. What survives a restart? What can remain unknown about a dispatched operation? Identify the seams a different agent runtime would need.
 
 ### DST-02 — Worker claims, takeover and child agents
@@ -81,6 +83,8 @@ Follow `src-tl/dst/main.tl`, `src-tl/dst/modes.tl`, `scripts/dst-host.sh`, `src-
 
 ### DST-05 — A custom VOPR and enforced determinism
 
+**Complete.** `research/dst/tempolang.md` traces a lost vote record through restart and replay. The original campaign traces and any agent handoff remain unverified.
+
 Start with `docs/HILLCLIMB.md` under “VOPR”, `src-tl/tl0c/det.tl`, `src-tl/world/sim.tl`, `src-tl/drivers/vopr.tl` and `src-tl/tests/vopr.run`. Separate compiler restrictions from replay checks. Trace a four-validator run from faults to recovery and bounded progress. Investigate the reported 20,000 seeds, planted failures and two simulator bugs. The driver's `swarm` command sweeps seeds. Look separately for evidence of agents acting on those results. Explain which parts of the real voter run and what the simplified blocks and missing signatures leave untested.
 
 ### DST-06 — Complementary protocol simulations
@@ -100,6 +104,8 @@ https://github.com/commonwarexyz/monorepo
 Findings go in `research/dst/commonware.md`. Also see `research/2026-12-14-commonware.md` §§1–4 and the separate research revisions below.
 
 ### DST-08 — A reusable deterministic runtime
+
+**Complete, December 15, 2026.** See `research/dst/commonware.md` under DST-08 for an interrupted deletion, checkpoint recovery and external timing. No per-seed run trace was available.
 
 Read `AGENTS.md`, `runtime/TESTING.md`, `runtime/src/deterministic.rs` and `docs/blogs/commonware-runtime.html`. Trace `deterministic::Runner` through scheduling, virtual time and the audit digest. Contrast recovering from a checkpoint with opening a fresh runner on copied durable contents. What must production code delegate to the runtime? Which guarantees change with external operations enabled?
 
