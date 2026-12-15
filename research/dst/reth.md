@@ -48,3 +48,43 @@ Have the verifier retain the assertion and record the revision, lockfile, toolch
 In a disposable simulated build, withhold only the error for slot 128. Require a deadlock with the consumer blocked there and the sender still alive. A timeout alone is inconclusive. In a separate native build, remove the notifier’s lock and witness a missed notification between the flag check and the wait. If that order remains unobserved, leave detection open.
 
 Give one repair owner a reproduced failure on unmodified code. Expand simulation to another path when the verifier can repeat the clean pass and the planted failure on the integrated build. If the next question requires two wakeup orders, demonstrate both before dividing exploration among agents. Keep the native race with the native test.
+
+## DST-25 — Assertions for Bedrock
+
+**Do agents need to see what happens after a mismatch?** When later events matter, we recommend letting the workload continue and budgeting for a verifier to collect the comparisons and check for gaps. For a fixed case, one test can decide directly. Reth’s executor test mines two transfers, requires two intermediate roots from the node and compares the last with the committed block’s state root (`crates/ethereum/node/tests/e2e/executor_replay.rs:64–72,126–129`).
+
+### Where the Reth example stops
+
+Static review, December 15, 2026. Reth’s workspace includes `reth-dst`, which depends on Bedrock’s assertion library. No other locked package depends on `reth-dst` (`Cargo.toml:27,498`, `Cargo.lock:8507–8514`). Searching both pinned trees for `reth-dst`, its macros and the output setting turned up calls only in Reth’s README examples. I found no Reth workload using them, campaign verdict, matching run log or agent handoff. No upstream code ran.
+
+https://github.com/paradigmxyz/reth/blob/1d336e6c29b35a765b8c63960be1855b10689157/Cargo.lock#L1695-L1701
+
+1. **Compare.** Suppose the roots differ in the README’s `always!` example. The macro evaluates the condition and any details once. Bedrock constructs an `Always` record with `Bool(false)`, result `false`, the constant message and source location. The example omits the block identity and both roots, so a verifier cannot repeat the comparison from this record.
+2. **Report.** The first call caches the output choice for the process. Without `BEDROCK_ASSERTIONS_PATH` the arguments still evaluate, but the reporter skips serialization and writing. Setting it later has no effect. With a file, Reth adds `timestamp_unix_nano` from `SystemTime` before taking the writer lock, includes non-null details and appends one JSON line. The macro returns `()` even for a false result. Reporting errors panic with the assertion name. The 16 KiB limit includes the newline.
+3. **Decide.** Bedrock’s `holds()` reads one stored result. One false observation violates `Always`. The `Sometimes` check “recovery exercised” needs at least one true result, which can come later. A collector must decide which evaluations count together and when to stop waiting. I found no such aggregation for these examples. [Shuttle](#dst-24--introducing-shuttle-into-existing-concurrency-code) schedules adapted tasks. It controls neither this clock nor the file writes.
+
+https://github.com/paradigmxyz/reth/blob/1d336e6c29b35a765b8c63960be1855b10689157/crates/dst/README.md#L3-L22
+
+https://github.com/paradigmxyz/reth/blob/1d336e6c29b35a765b8c63960be1855b10689157/crates/dst/src/lib.rs#L22-L111
+
+https://github.com/oss-garage/bedrock/blob/1d75d79122a6204efb61cbf1026513e655f38586/crates/bedrock-assertions/src/assertion.rs#L30-L85
+
+### When a false record makes a test pass
+
+Bedrock tests its own monitor. Two tests request `exit 0` and `exit 42` in the idle container on separate forks of a ready virtual machine. Each checks the returned code. The monitor independently observes the exit through Podman and writes an `Always` comparison with zero.
+
+**A populated log can lack every application check.** The monitor defaults to `/bedrock/assertions.jsonl` even when the variable is unset. Bedrock mounts this file into containers and forwards its lines to the serial console under the `assertions` tag. Mounting it alone leaves Reth reporting disabled (`guest/workload-monitor/src/main.rs:21–24,90–103`, `nix/podman-initrd.nix:321–341`, `guest/init:127–156,196–213`).
+
+Each test polls its branch’s log in 200 ms steps for up to 20 virtual seconds. It matches the kind, message and both operands. Exit 0 requires a true result. Exit 42 requires **false**. A missing match fails. Without the VM device or required environment variables, the tests can print `SKIP` and return successfully. Bedrock’s CI requests the suite (`.github/workflows/nix.yml:39–59`). I found no execution record.
+
+https://github.com/oss-garage/bedrock/blob/1d75d79122a6204efb61cbf1026513e655f38586/guest/workload-monitor/src/main.rs#L120-L158
+
+https://github.com/oss-garage/bedrock/blob/1d75d79122a6204efb61cbf1026513e655f38586/tests/integration/workload_monitor.rs#L23-L123
+
+https://github.com/oss-garage/bedrock/blob/1d75d79122a6204efb61cbf1026513e655f38586/tests/integration/common.rs#L136-L183
+
+### Proposed handoff
+
+Have the verifier name the required checks before dispatch, collect both roots independently for the same block and use a fresh log per attempt. Require agreement to pass and a substituted wrong root to fail. Withhold a report and require an incomplete verdict. If each follower must recover, a true result from a different follower leaves that obligation open.
+
+Ask the explorer for the build, starting state, inputs, fault order and first differing block. Replay on the same build and compare events by block and participant. Route the first replay divergence to the harness owner. Give one writer the reproduced mismatch. Keep the checks with the verifier and replay the case and controls on the integrated build.

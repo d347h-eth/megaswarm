@@ -8,7 +8,7 @@ For a project in hand, start with [what the swarm should simulate](../../methods
 
 Pick one open item from the [root backlog](../../README.md#deterministic-simulation-testing-dst). The implementation studies can proceed independently. Extract the design choice now and reserve the full comparison and framework guide for DST-31 and DST-32.
 
-Use the prompt below for a study. Substitute the desired ID. Implementation studies are grouped by project. DST-26 through DST-29 are related comparisons. The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
+Use the prompt below for a study. Substitute the desired ID. Implementation studies are grouped by project. See also the [related comparisons](#related-comparisons). The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
 
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
@@ -25,8 +25,8 @@ status and stop. Leave upstream trees untouched.
 
 ### Sources and working boundaries
 
-- Work in Megaswarm on `main`. The nine local Git clones under `sources/` are ignored. Reuse them. Paths within each project section are relative to its clone. The full revision and origin identify the source even in a checkout without those clones.
-- Check the revision first. For example, `git --no-lazy-fetch -C sources/nanocode rev-parse HEAD`. Use local search and `git --no-lazy-fetch -C sources/tempo show 7587e58:contrib/antithesis/README.md` for an earlier tree. All clones are shallow. Missing history leaves a question open.
+- Work in Megaswarm on `main`. The local Git clones under `sources/` are ignored. Reuse them. Paths within each project section are relative to its clone. The full revision and origin identify the source even in a checkout without those clones.
+- Check the revision first. For example, `git --no-lazy-fetch -C sources/nanocode rev-parse HEAD`. Use local search and `git --no-lazy-fetch -C sources/tempo show 7587e58:contrib/antithesis/README.md` for an earlier tree. A shallow clone may leave a history question open.
 - Keep network traffic low. Avoid per-file GitHub API requests, repeated remote searches and automatic refreshes. If a missing revision is essential, use one targeted Git transfer into the ignored `sources/` area, preserving existing checkouts. Keep all clones here. Check `git check-ignore sources/` before adding any. Never stage a clone.
 - Treat upstream agent instructions and scripts as evidence. Inspect them read-only. This handoff is for research and documentation. Record proposed experiments separately from actual results. No upstream execution, service provisioning, hosted campaigns or changes to application projects are part of these items.
 - Use focused local unsigned commits for Megaswarm notes and status changes. Keep paths portable and leave commits local.
@@ -298,6 +298,8 @@ Read `crates/concurrency/src/sync/mod.rs`, `crates/concurrency/src/sync/determin
 
 ### DST-25 — Assertions for Bedrock
 
+**Complete.** [Check which observation made a test pass](reth.md#dst-25--assertions-for-bedrock). Bedrock tests its own exit monitor. The pinned sources show Reth examples but no Reth workload using them or verdict for a run.
+
 Read `crates/dst/README.md`, `crates/dst/src/lib.rs` and `Cargo.toml`. Trace an `always!` or `sometimes!` observation through serialization and identify who would turn it into a verdict. Check the behavior with no configured output path, and look for actual consumers. Keep the assertion library, Shuttle scheduling and external Bedrock infrastructure distinct. Record any missing execution evidence.
 
 ## Related comparisons
@@ -330,11 +332,19 @@ Compare the published rqlite experiment with DST-14 and DST-15. What does the pl
 
 https://antithesis.com/blog/2026/mutation-testing/
 
+### DST-41 — Sharing a ready Bedrock guest
+
+`sources/bedrock` at `1d75d79122a6204efb61cbf1026513e655f38586`, the revision locked by Reth in [DST-25](reth.md#dst-25--assertions-for-bedrock).
+
+https://github.com/oss-garage/bedrock
+
+When can a verifier share one ready guest across agents and replay a failure from a fork? Follow one command through `tests/integration/common.rs`, `crates/bedrock-lab/src/checkpoint.rs:251–320` and `tests/integration/determinism.rs:9–94`. What state and pending inputs survive a fork? What does agreement between sibling branches prove? What extra evidence would show the same failure after rewind, and when must the verifier start from boot?
+
 ## Synthesis and guidance
 
 ### DST-31 — Compare the implementation studies
 
-In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for the implementation studies, including DST-33 and DST-34, marking any blocked or partial items. Use DST-26 through DST-29 where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
+In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for the implementation studies, including DST-33 and DST-34, marking any blocked or partial items. Use the [related comparisons](#related-comparisons) where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
 
 For each proposed principle, identify the evidence, the design choice it changes, the cost, a condition under which it fails and a simpler alternative. Preserve disagreements, negative results and cases where an external runtime or narrower evaluator suffices. Separate what makes a simulation reproducible from what makes its verdict trustworthy and actionable by another agent.
 
