@@ -8,9 +8,9 @@ Choose who distributes work in `coordination.md` under “Choose a topology”. 
 
 Synthesis for adapting these topologies to an existing project.
 
-1. Have the lead name the shared behavior, who can change each interface, and the first combined observation that could disprove compatibility. Settle a prerequisite decision once. Delay dependent writers until they can target an agreed revision. A stack of dependent changes offers little concurrent work.
+1. Have the lead name the shared behavior, who can change each interface and what would disprove compatibility. For each shared prerequisite, choose a check that can run before the batch is complete. If the check needs a consumer, have one owner build the smallest slice that exercises it. Start dependent writers on the exact revision that passed.
 2. Assign independent slices to separate writers. Give each its adjacent consumers, allowed scope, base, local evidence and handoff target.
-3. Have writers return small changes, the tested revision and unresolved assumptions. Give the verifier the shared behavior and the actual combination. Hold dependent assignments until that combination passes the agreed checks.
+3. Have writers return small changes, the tested revision and unresolved assumptions. The verifier checks how the changes interact. Accept the combined revision only when it passes all required checks and has the necessary approvals.
 4. Reassign freed agents to the next independent gaps. Collapse to one owner when everyone is waiting on the same check, shared decisions churn or review cannot keep up. See `operation.md` for interrupted claims and accounting.
 
 Let authorized owners integrate routine changes when they can reconcile their own scopes. Where the project requires central approval, give that owner the evidence for each batch and limit simultaneous writers to what the owner can judge. [TempoLang](../research/2026-12-14-git-history.md#which-integration-policy-is-current) required local checks before direct pushes and ran further checks afterward. [Commonware](../research/2026-12-14-commonware.md#6-review-and-measurement-under-frequent-integration) required checks on a protected branch. Neither policy alone establishes a quality advantage.
@@ -21,7 +21,9 @@ Let authorized owners integrate routine changes when they can reconcile their ow
 
 **Verify the interaction.** Select checks from all changes since the last accepted revision. A default comparison with the last commit can omit another worker entirely. If one writer supplied a substitute for a dependency another writer changed, exercise the real pair together. When a substitute remains necessary, state which interaction is still unverified. See Tempoflare's [partial integration checks](../research/2026-12-14-git-history.md#5-tempoflare-exercised-several-different-meanings-of-end-to-end).
 
-**Control what advances.** Tie the verifier's verdict to the combined revision. If writers can keep working independently, judge one fixed snapshot while they prepare the next. Later edits need their own assessment before acceptance. If changes continually invalidate the check, pause writers sharing that dependency. A neutral reviewer can reconcile conflicting patches against an agreed behavior. Reissue only obsolete assignments once the combination passes. Collapse to one writer if coordinated edits keep costing more than the independent work saves.
+**When can writers resume?** If a change invalidates a shared assumption, pause only the work that relies on it. A neutral reviewer can reconcile conflicting patches against the agreed behavior. Once the revised prerequisite passes its check, resume affected work on that revision. Reissue only obsolete assignments and recheck earlier results that depended on the old assumption.
+
+If writers can keep working independently, judge one fixed snapshot while they prepare the next. Later edits need their own assessment before acceptance. Collapse to one writer if coordinated edits keep costing more than the independent work saves.
 
 See [the integration study](../research/2026-12-15-concurrent-integration.md) for evidence on lost edits, checks that miss a writer and the difference between reviewing every merge and intervening on exceptions.
 

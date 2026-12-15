@@ -10,7 +10,7 @@ Can another agent make independent progress or judge something the writer may mi
 
 - **One dependent chain, one shared failure or a small change?** Start solo. Try probing a reference or restarting with a concise handoff. Reconsider when a check exposes separate failures.
 - **Unclear intent?** Return the decision to its owner. Investigate only uncertainties independent evidence can resolve.
-- **Scarce compute or review?** Reserve capacity to confirm and integrate. If only one attempt can be judged, use one writer.
+- **Scarce compute or review?** Reserve capacity to integrate and verify. If you can judge only one competing implementation, use one writer. Independently checkable contributions from several writers can [share one final review](coordination.md#when-the-evaluator-determines-the-split).
 
 In one repository-building study, teams using the same model throughout gained 1.2–4.7 percentage points on hidden tests at 2.6–3.8× the estimated inference cost when allowed to finish. Solo agents led at the study's $3 checkpoint. See “Is the swarm helping?” in `operation.md` for the comparison and limits.
 
@@ -66,7 +66,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 ### Follow-up checks
 
 - [SW-14 Real assignment with a solo comparison](research/follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) when separately authorized
-- [SW-15 Independent editorial review](research/follow-ups.md#sw-15--independent-editorial-review)
 - [SW-16 Further adversarial retrieval and selection checks](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks)
 
 ### Deterministic simulation testing (DST)

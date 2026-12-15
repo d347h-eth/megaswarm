@@ -1,10 +1,10 @@
 # Operating a swarm
 
-Use `coordination.md` to split the assignment, choose a topology and decide what each agent sees. Use this guide to supervise the resulting work. The operating recommendations are our synthesis.
+Use the coordination guide to [split the assignment](coordination.md#decompose-the-assignment), choose a topology and decide what each agent sees. Use this guide to supervise the resulting work. The operating recommendations are our synthesis.
 
 ## Assignments and handoffs
 
-Work backward from what the swarm must demonstrate. For each independent contribution, decide who can change it, who will judge it and what another worker could do with a rejection. Reserve enough verification capacity to judge the combined result. When all writers need the same unanswered question settled, give that question to one owner first.
+Work backward from what the swarm must demonstrate. For each independent contribution, decide who can change it, who will judge it and what another worker could do with a rejection. Reserve enough verification capacity to judge the combined result.
 
 Give each worker one decision, evidence to return and a stopping condition. Ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check whether another result already resolved or invalidated it. See [Goempo's handoff between owners](research/2026-12-14-repository-evidence.md#goempo-turned-a-disagreement-into-a-handoff).
 
@@ -84,7 +84,9 @@ Identify which workers supplied distinct evidence that changed a decision. Drop 
 
 **What may the swarm accept automatically?** Within the project's approval rules, limit automation to claims the verifier can establish independently. Derive required cases, expected effects and thresholds from the assignment. Freeze them before dispatch. If a check covers only part of a claim, let workers use it for feedback and reserve the decision for a reviewer.
 
-**Could skipping work improve the result?** Run a known solution and a plausible shortcut through the same submission, scoring and selection path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the affected candidate can still win, assign the verifier to repair the check before funding a search.
+**Could skipping work improve the result?** Where the evaluation is repeatable, run a known solution and a plausible shortcut through the same submission, scoring and selection path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the affected candidate can still win, assign the verifier to repair the check before funding a search.
+
+**What if the full check is expensive or can run only once?** For costly checks, try the controls on [one representative case](research/2026-12-15-independent-evaluation.md) first. If only one run is available, apply the controls to the repeatable stages. Tell the decision owner what remains unverified and what the final run must show. Reserve it for a frozen combined revision that has passed local checks. If it fails or leaves a required claim unresolved, withhold acceptance.
 
 **Who can change the verdict?** If the writer or its code can alter the reference, cases, scoring or recorded observations, withhold automatic acceptance. Have a reviewer reproduce the result with independently retained checks. At selection, match the cases actually exercised against the frozen list. Require a passing verdict for each mandatory case on the submitted revision. Keep incomplete candidates out of selection, including [selection as parents for later agents](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
 
@@ -92,7 +94,7 @@ If quality depends on judgment, [calibrate a critic with the decision owner](met
 
 **What does a retry establish?** Match each planned attempt to its revision, observations and verdict. Separate wrong results, timeouts and missing evidence. Use retries to diagnose failures and decide what still needs work. To compare strategies, keep first attempts visible and count all costs. If retries are part of the strategy, compare under the same budget and declared retry rules. To replace a run's score, repeat the full set on one build. See [how omitted work and selective retries change a score](research/2026-12-15-independent-evaluation.md).
 
-If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh. Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results.
+If the evaluator changes, suspend selection and review the change separately. Repeat the controls on the affected stages before relying on them again. Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L41-L49
 

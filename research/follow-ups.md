@@ -141,6 +141,8 @@ The pilots in `research/README.md` measured recommendations. For a separately au
 
 ### SW-15 — Independent editorial review
 
+**Closed December 15, 2026.** A fresh reader used the guides at `418d0fe` to staff a hypothetical assignment and adapt to a revised requirement. The follow-up clarified [staffing with limited review capacity](../README.md#should-you-swarm), [when dependent writers can resume](../methods/parallel-implementation.md#when-the-base-moves) and [how to reserve a single final check](../operation.md#protect-the-decision). The handoff guidance now links to [decomposition](../coordination.md#decompose-the-assignment).
+
 In a fresh session, try following the root guide to one defensible staffing decision and one mid-campaign correction. Identify missing or contradictory instructions, evidence available only in the archive, and duplicate passages that could be removed without weakening a decision. Return a short ranked list with exact locations. Keep this pass read-only.
 
 ### SW-16 — Further adversarial retrieval and selection checks
