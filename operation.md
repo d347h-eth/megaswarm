@@ -53,28 +53,16 @@ Identify which workers supplied distinct evidence that changed a decision. Drop 
 
 ## Claims, interruptions and recovery
 
-When workers pull from a changing pool, separate **who may work** from **what passed**.
+**Ask the replacement to locate the original run before launching another.** Goempo reports that a server restart dropped agents while background replays continued. A second writer could put the same checkpoint at risk.
 
-1. Make only dependency-ready assignments claimable. Nanocode's `nc-board run` claims before launching the command and renews every third of the lease. On renewal failure it signals the direct child and waits for exit. Detached jobs can survive. A hard-killed launcher can leave work waiting for lease expiry.
-2. Choose completion semantics deliberately. If it still holds the claim when the command exits, the launcher defaults to marking exit zero as done. The published agent example selects release on exit for unresolved claims. Bound retries for transient failures. A completed investigation can legitimately reject its candidate.
-3. Persist the claim, attempted revision, job identity and output location outside the conversation. On takeover, check whether execution survived, reconcile partial effects and retrieve results before retrying. If the outcome is uncertain, report it and pause dependent actions. Keep outputs separate by attempt. At acceptance check the current claim and tested revision together.
-4. Check the returned patch against the current base. A lease on a task does not protect shared files. Nanocode's history includes a reverted stale overwrite, with the actor unproven.
+1. **Prepare for takeover.** Make tasks claimable once their dependencies pass. Budget model turns, build cores and measurement time separately. Record the claim, revision, inputs and target outside the session. Include the host, job ID, who can stop it and where each attempt saves logs, checkpoints and results.
+2. **Confirm ownership before shared writes.** Nanocode's hosted dispatcher can launch a child before securing the task. Check the task's current claim ID. Expiry permits takeover. Until a new claim replaces it, the old ID can still pass the board's holder check. After takeover it fails.
+3. **Check execution at the host.** Monitor a surviving job or retrieve its result. Even after cancellation, confirm the old writer stopped and validate its checkpoint before resuming. If a write's outcome remains unknown after a disconnect, report it and pause dependent work. A restored session alone cannot resolve it.
+4. **Repeat only when safe.** A second copy of a slow, isolated check may save time at extra cost. Bound retries, keep attempts separate and resolve conflicting verdicts before acceptance. Nanocode's distributed simulator runner can stop collecting after one result per task, even with another reply pending.
 
-**Expiry allows takeover.** Nanocode's board permits a lapsed claim to finish under its current ID, subject to the other checks, until another claim takes over. Then the old ID fails the holder check. This protects board completion. Checking the actual output at acceptance remains the caller's responsibility.
+**Separate completion from acceptance.** Nanocode's `nc-board run` defaults to marking exit zero as done if it still holds the claim. Its agent example releases unresolved tasks. Goempo's replay can exit zero after an early stop. Check the achieved height against the target and inspect mismatches. A completed investigation can reject its candidate. Before accepting a patch, confirm the current claim, identify the tested revision and check the patch against the current base.
 
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/SKILL.md#L22-L64
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L1370-L1465
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/stage.rs#L76-L81
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/lib.rs#L629-L700
-
-**Session recovery and job recovery differ.** Goempo reports that background replays survived a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode's delegation guide describes an optional concurrency cap and, with durability enabled, resuming children from checkpoints while retaining accepted replies. Its remote execution report describes recording an unknown outcome on mid-command disconnect. Resuming the conversation cannot decide whether that command took effect. For the separate board and incident diffs see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
-
-https://nanocode.xyz/docs/guides/subagents
-
-https://nanocode.xyz/experiments/hands
+See `research/2026-12-15-distributed-execution.md` for Nanocode's cancellation controls, the limits of automatic takeover and Goempo's checkpoint rollback. For Nanocode's reverted stale overwrite and the uncertainty about its author, see `research/2026-12-14-git-history.md` §3.
 
 ## Protect the decision
 

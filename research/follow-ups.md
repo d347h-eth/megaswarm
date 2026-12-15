@@ -69,6 +69,8 @@ https://nanocode.xyz/experiments/code-mode-is-necessary
 
 ### SW-05 — Launching and recovering distributed work
 
+**Closed December 15, 2026.** “Claims, interruptions and recovery” in `operation.md` covers when to monitor, resume or repeat a job. `research/2026-12-15-distributed-execution.md` compares Goempo's reported recovery with Nanocode's separate launch and task claims. The simulator example assumes a supplied task list. We inspected source without running upstream code or verifying Tempo's private workflow.
+
 The guides cover leases and interrupted jobs. Can a lead trace one assignment from ready work through admission, remote execution, interruption and accepted output?
 
 Start with `sources/nanocode/docs/board.md`, `sources/nanocode/crates/runtime/subagents/src/capacity.rs`, `sources/nanocode/crates/runtime/hands/src/router.rs` and `sources/nanocode/scripts/check`. Compare the surviving Goempo jobs in `sources/goempo/docs/HOW-IT-WAS-BUILT.md`. Trace where model, build and measurement capacity are allocated, who can cancel a job and what a replacement can recover. Flag missing connections. Public components alone cannot establish Tempo's private Pyramid workflow. Apply the result to “Claims, interruptions and recovery” in `operation.md`.
