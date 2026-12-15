@@ -68,3 +68,41 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 Have a worker return the revision, Go 1.26.10 and vendor snapshot, complete configuration, first failing check and affected height or node. Replay with `go test -count=1 -v ./internal/sim -run '^TestFaultyNetworkStaysSafeAndLive$'`. Record events through the first failure. The built-in summaries follow successful run and verification checks and provide no schedule digest. Compare time, sequence, recipient and payload on unchanged code. A changed send order shifts later random draws.
 
 Give one owner the failing transition. Have the verifier retain the original test, confirm the fault is still injected after repair, check that removing certificate 9 still fails and rerun the gate on the integrated revision. For a claim about compatibility with another client, exercise both clients where progress depends on the behavior under review.
+
+## DST-34 — Reproducing a mixed-client stall in the validator engine
+
+**What must survive a smaller reproducer?** Give one repair owner the last committed state, the input already usable, the confirmation still missing and the next decision that failed. If only the order matters, withhold that confirmation in a test. When all simulated peers share the defect, a stall can move one step earlier. Keep a working producer so a reviewer can tell whether the receiver mishandled an input or never saw it.
+
+**Goempo's incident.** On the private devnet, Rust leaders built on block 3,591. It was notarized, so it could serve as a parent while finality stood at 3,590. Both Goempo validators returned `Undecided` on the children, leaving two votes where three were required.
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/docs/DEVNET.md#L159-L191
+
+**History check, December 15, 2026.** On `92b8df1`, a parent ahead of the committed head blocked proposals and left verification undecided (`internal/validator/app.go:17–29,77–104`). Four old Goempo engines could therefore stall before anyone supplied a child. Commit `3c791cf` added the regression, packet filter and repair together. All seven changed files match the reported rerun revision `e3ac1c6`. The team reports a stall at height 4 on old code. I found no trace of that run. Copying the whole test file back to `92b8df1` would require adapting it to the earlier `Chain` interface. No upstream code ran here.
+
+https://github.com/gakonst/goempo/commit/3c791cf1ef5d773b472ede9a2f611d4e641d1565
+
+### What the regression actually checks
+
+Bare Go filenames refer to `internal/validator` at `1e6bc8b`.
+
+1. **Withhold delivery.** Seed 7 drives keys and distributed key generation (DKG). Four Goempo engines process encoded packets in send order. Time advances by 25 ms only when the queue empties. The filter drops finalize votes and certificates before peer delivery, leaving notarizations and local votes intact. It targets view 5 of epoch 0 until all heads reach 10, then view 5 of epoch 1 until all reach 30. Epochs span 20 blocks (`engine_test.go:17–29,120–122,182–213,224–279,346–366`).
+2. **Extend the branch.** After application approval, the voter can use a notarized parent before finalization. The engine walks stored parents back to its committed head, reverses the path and supplies it to the builder and verifier. Finalizing a descendant lets each engine commit pending ancestors in order (`internal/consensus/voter.go:132–140,300–343,387–414,425–454`, `app.go:17–49,79–111`, `engine.go:562–589,612–703`).
+3. **Judge progress.** Each phase checks engine errors and allows 400,000 steps. The test compares hashes from genesis through 30 against node 0 and requires node 0 to reach epoch 1. **A filter that drops nothing could pass.** The ordinary test already demands matching chains through 62. The regression never checks for a drop or a pending parent at the child vote (`engine_test.go:255–293,360–375`).
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/internal/validator/engine_test.go#L346-L375
+
+**How much execution is needed?** `memChain` checks links, copies the parent's state root and supplies fixed players. A companion test withholds finalization at heights 11–18 and checks that the DKG outcome at 19 names three dealers (`engine_test.go:50–106,383–437`). For branch execution alone, `TestLocalExecutesOnPendingBranch` uses the real builder and temporary storage. It requires the same child to execute with its pending parent and fail directly on genesis. Building must leave the head unchanged (`cmd/goempo/validator.go:139–181`, `internal/node/local.go:285–357,390–403`).
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/internal/node/local_test.go#L80-L116
+
+### How to credit the repair
+
+**Proposed comparison.** Have an independent reviewer keep the filter and assertions fixed. Replay `go test -count=1 ./internal/validator -run '^TestEngineBuildsOnNotarizedUnfinalizedParent$'` with Go 1.26.10 and the pinned vendor tree (`AGENTS.md:50–61`). Record packets, drops and head hashes. Flag the first difference on repeated runs of the same build. Confirm dropped votes in both targeted rounds on the integrated build.
+
+In disposable copies, restore the two old checks one at a time. The old proposal check should prevent a leader from building on the pending parent. The repaired leader should succeed. Then supply that same valid child to both receiver versions while the parent is still pending. Require `Undecided` with the old verification check and a notarize vote followed by matching commits after repair.
+
+**When is a mixed run worth it?** Goempo must propose and vote alongside Rust validators (`GOAL.md:13`). Verify the running binaries first. A failed replacement reproduced the halt at 2,529. With Goempo `e3ac1c6` and Rust `c8b89f9b6d`, stopping one Rust signer made both Goempo votes necessary for new certificates. The devnet agent reports 120 blocks of progress and a separate hour without forks or stalls over 30 seconds. The team describes separate validator and devnet assignments. I found no record of who wrote or independently accepted this regression (`docs/HOW-IT-WAS-BUILT.md:188–197,217–218`).
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/FRONTIER.md#L169
+
+The harness infers participation from progress. Its monitor can skip a lagging peer at a height without revisiting it. Require per-peer hashes and Goempo's vote on a Rust child while its parent is pending to credit that exact path. The private run leaves that timing unconfirmed and says nothing about deployed validators (`scripts/devnet/devnet.sh:239–270`, `scripts/devnet/monitor.py:69–110`, `scripts/devnet/votes.py:4–11`).
