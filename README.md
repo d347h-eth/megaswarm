@@ -38,7 +38,7 @@ Use `coordination.md` to split work, compare Goempo's designated owners with Cur
 
 [Check what the evaluator can accept](operation.md#protect-the-decision) before dispatch. For recurring work, [decide whether a measurement warrants another assignment](operation.md#choose-the-next-assignment-from-measurements).
 
-**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
+**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. [Check when to interrupt the rider](operation.md#when-should-the-lead-interrupt-the-rider). If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
 
 ## Return an execution strategy
 
@@ -60,7 +60,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 - [SW-04 Reducing evidence for the lead](research/follow-ups.md#sw-04--reducing-evidence-before-it-reaches-the-lead)
 - [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-07 What later agents inherit](research/follow-ups.md#sw-07--what-later-agents-should-inherit)
-- [SW-09 Human supervision and intervention](research/follow-ups.md#sw-09--human-supervision-and-intervention)
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
 - [SW-11 Enforcing shared rules across writers](research/follow-ups.md#sw-11--enforcing-shared-rules-across-independent-writers)
 - [SW-12 Product decisions with weak checks](research/follow-ups.md#sw-12--product-decisions-under-weak-automated-checks)
