@@ -72,7 +72,7 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 - **Tempo** — [DST-11 Existing actors](research/dst/README.md#dst-11--applying-commonware-to-existing-actors), [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)
 - **Tempoflare** — [DST-18 Storage](research/dst/README.md#dst-18--storage-device-and-reopen-checks)
 - **Nanoevolve** — [DST-22 Cross-chain simulation](research/dst/README.md#dst-22--cross-chain-simulation-in-the-hl-mev-example)
-- **Nanorust** — [DST-36 Startup and forwarding](research/dst/README.md#dst-36--startup-and-forwarding), [DST-37 Cache isolation](research/dst/README.md#dst-37--cache-isolation-for-concurrent-clients)
+- **Nanorust** — [DST-37 Cache isolation](research/dst/README.md#dst-37--cache-isolation-for-concurrent-clients)
 - **Related comparisons** — [DST-26 StateLens](research/dst/README.md#dst-26--commonwares-experimental-statelens-workflow), [DST-27 False and planted stalls](research/dst/README.md#dst-27--commonwares-false-stall-and-planted-stall), [DST-28 TigerBeetle](research/dst/README.md#dst-28--tigerbeetles-vopr-as-a-design-reference), [DST-29 Antithesis](research/dst/README.md#dst-29--antithesis-as-an-external-execution-environment), [DST-41 Bedrock guest replay](research/dst/README.md#dst-41--sharing-a-ready-bedrock-guest)
 - **After the studies** — [DST-31 Compare implementations](research/dst/README.md#dst-31--compare-the-implementation-studies), then [DST-32 Write the framework guide](research/dst/README.md#dst-32--write-guidance-for-building-a-project-specific-dst-framework)
 

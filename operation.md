@@ -75,6 +75,8 @@ Check whether the evaluator still distinguishes candidates from the incumbent. I
 
 **Who owns the task, what is still running and what has passed?** Each question can have a different answer. For a short, isolated investigation, a finding and its source may suffice. For work that can outlive an agent, record the claim, revision, inputs, target, host, job ID, cancellation authority and per-attempt outputs outside the conversation.
 
+**Did the request reach its destination?** If a helper forwards work, [trace the same attempt from startup to receipt](research/dst/nanorust.md#dst-36--startup-and-forwarding) before retrying. An empty queue can also follow a failed send.
+
 **Choose recovery by the consequence of running twice.** Make work available when its dependencies pass. On interruption, locate the original attempt and check ownership at the point where the worker can affect shared state.
 
 - **Shared effects.** Monitor a surviving job or retrieve its result. Even after a lease is released, [check that the replacement can retrieve the expected artifact](research/dst/nanorust.md#dst-35--shared-work-across-machines). Before resuming from a checkpoint, confirm the old writer can no longer change it and validate the saved state. If a write's outcome is unknown, pause dependent actions until a receipt or independent observation resolves it. A new assignment alone cannot stop an old process.

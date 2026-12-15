@@ -82,3 +82,33 @@ https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c
 **Suggested handoff.** Require a clean `nanorust-sim --seed 2 --check keys` on the pinned revision and toolchain. Repeat with `--canary meet-serializes-misses`. Expect `MeetSerializesMisses` for unit 0 after 112 polls. For seed 157, compare the clean run with `--canary flight-recompiles-coalesced`. Expect `FlightRecompiledCoalesced` for unit 4. The automated canary sweep tries up to 128 seeds from zero and credits a failed process reporting any `StoreKeys` violation across eleven checks (`main.rs:33–36,485–497,517–540,817–845`, `crates/sim-core/src/canary.rs:545,561–566,711–717,732–737`).
 
 Have the explorer retain the event order, table, holder, pair, lookup and first violation. The report omits the history (`meetsim.rs:28–35`). If replay diverges or the control misses, investigate the harness first. Assign one writer a reproduced violation such as compiling after a confirmed match. Have an independent verifier keep that case, control the checks and repeat the comparisons after integration. For a disputed upload, track the publishing attempt and verify the bytes from the waiting machine before expanding the seed sweep.
+
+## DST-36 — Startup and forwarding
+
+**Which part of a handoff should the swarm simulate?** Nanorust shares remote connections across builds. Slow startup allows a direct connection. An idle daemon must stay alive while clients or forwards remain (`docs/DESIGN.md:49–52`).
+
+**Our synthesis.** To test the exit rule alone, give `node::watch` a retired daemon past its grace period with no clients and one pending forward. Expect `Stay`, then `Exit` with zero pending. Simulate when agents need to discover which orders of arrival, departure and forwarding reach that decision. To establish delivery after a crash, track the individual upload through the real queue to its destination.
+
+**Static review, December 15, 2026.** We calculated each seed's first arrival and subsequent events from source. We ran no upstream code and found no matching trace or agent handoff. Driver paths are under `bin/nanorust/src/`, simulator paths under `bin/nanorust-sim/src/`.
+
+### What did the daemon owe at exit?
+
+The simulator drives production `Starter::next` and `node::watch` with simulated probes, locks and process events ordered by virtual millisecond, then insertion. The seed selects fault rates, 6–32 starters (the design says up to 24) and an idle limit of 1–15 seconds. Production defaults to 600 seconds. The simulator draws probe and upload delays as events unfold (`crates/sim-core/src/prng.rs:7–54`, `nodesim.rs:9–25,123–157,249–309,455–536`).
+
+**Slow start, seed 35.** Starter 17 spawns at 4,634 ms. Readiness is due at 6,473. A silent probe at 5,634 ends the one-second wait. The starter kills the child and goes direct before submitting anything. `node-ensure-slow` requires elapsed or counted time above 3,200 ms at decision. With `--canary node-no-fallback`, the same probe triggers `node-uses-unusable` (`node.rs:8–17,219–267`, `nodesim.rs:181–246,321–348`).
+
+**Orderly exit, seed 45.** Starter 6 arrives at 23,203 ms and uses daemon 0 at 23,369. Four uploads increment its pending count. The client leaves at 40,102. Two forwards finish by 44,861. With `--canary node-exit-drops-forwards`, the watcher ignores pending work. Polling every 500 ms, it first sees 8,622 ms or more of idle time at 48,851 and retires the daemon. After two seconds' grace, expect **`node-forwards-lost` at 50,851 with two pending and zero open**. Either positive count triggers the check. Normally the final forward completes at 65,167, allowing retirement at 65,351 and exit at 67,351 (`node.rs:17–19,325–351`, `nodesim.rs:214–224,367–399,411–451`).
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust/src/node.rs#L325-L351
+
+**Crash, seed 329.** Starter 12 uploads at 6,745 ms and leaves at 7,135. A fault kills daemon 0 at 8,811. The watcher and the scheduled forward at 35,436 skip dead daemons. The final check looks for undecided starters. This stranded forward alone raises no violation (`nodesim.rs:342–385,411–414,512–519`).
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust-sim/src/nodesim.rs#L360-L450
+
+### What would justify a repair?
+
+**Check actual receipt.** The simulator opens a client immediately on `Use`. Real wrappers probe again after startup. The model misses socket replacement between the driver and wrapper probes (`driver.rs:1160–1163`, `daemon.rs:60–87,140–203`, `wrapper.rs:3022–3025`, driver `mirror.rs:71–78`). A simulated forward carries only a daemon number (`nodesim.rs:82–95,368–385`). A real batch can return 200 when a full queue drops the forward. Failed sends also reduce the pending count. Despite the design's description, the stats response omits forward counters (`serve.rs:301–326,1385–1469,1609–1621,1854–1859`). For disputed delivery, match the upload to a receiver record.
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust/src/serve.rs#L1385-L1469
+
+**Suggested handoff.** Before a sweep, replay `nanorust-sim --seed 45 --check keys` on the pinned revision and toolchain (`rust-toolchain.toml:1–3`). Require a clean baseline and the predicted violation with the exit canary. The sweep credits any `StoreKeys` violation from a failed process across eleven checks (`main.rs:485–497,817–845`, `crates/sim-core/src/canary.rs:570–571,727–737`). Have the explorer save event order, probes, daemon, counts and exit cause. The report omits the history, and edits can shift later draws (`nodesim.rs:27–35`, `main.rs:517–540`). Investigate replay divergence first. Assign one writer a reproduced premature exit. Have an independent verifier retain the case and repeat both checks after integration.

@@ -284,6 +284,8 @@ Compare `flightsim.rs:375` and `meetsim.rs:469`. When a build owner disappears, 
 
 ### DST-36 — Startup and forwarding
 
+**Complete.** [Distinguish a delayed start from an exit with work pending](nanorust.md#dst-36--startup-and-forwarding). The three histories are calculated from source. No matching run trace or agent handoff was found.
+
 In `nodesim.rs:455`, which observations distinguish a slow startup from a lost request when a process exits during forwarding?
 
 ### DST-37 — Cache isolation for concurrent clients
