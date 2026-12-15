@@ -308,6 +308,8 @@ In `nodesim.rs:455`, which observations distinguish a slow startup from a lost r
 
 ### DST-37 — Cache isolation for concurrent clients
 
+**Complete.** [Check what each reader received and whether the evicted object was in memory](nanorust.md#dst-37--cache-isolation-for-concurrent-clients). The schedules are calculated from source. No matching run trace or agent handoff was found.
+
 In `cas_sim.rs:953` and `swarm.rs:844`, how can a verifier tell that concurrent clients sharing a cache each received the right result after an edit or eviction?
 
 ## Reth
