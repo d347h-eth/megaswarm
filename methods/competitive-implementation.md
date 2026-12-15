@@ -23,6 +23,8 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 Nanoevolve models each mutation as a coding session. Decide whether the next round needs independent ideas or refinement of earlier winners before choosing parents. See “What each agent sees” in `coordination.md`. The following paths describe code at `008d6df3`. An individual campaign may use only some of them.
 
+**Can a timed-out writer supply the next parent?** Decide before launch. [Script a timeout after a valid edit](../research/dst/nanoevolve.md#dst-20--simulating-the-search-controller) and inspect the next plan. Count the timeout even if the patch qualifies for reuse.
+
 **Population selection.** The native runner can start independent seeds from the baseline. MAP-Elites keeps a high scorer for each combination of features in each population (island). The default features are the best-scoring scenario and change-size band. Parents can come from those elites, the island leaders or the global best. The native loop can periodically share winners across islands.
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/select.rs#L71-L89
