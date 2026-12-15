@@ -172,6 +172,8 @@ https://github.com/tempoxyz/tempo/pull/9919
 
 ### DST-13 — Four validators in the proposed harness
 
+**Complete.** [Keep finished peers voting while a laggard catches up](tempo.md#dst-13--four-validators-in-the-proposed-harness). The retained test counts hints across the network. No trace establishes whether the isolated validator used a hint.
+
 At the local PR head, follow the `SMPL` input mode from `crates/consensus-dst-harness/README.md` through `crates/consensus/src/dst/executor/marshal/cluster.rs` and `crates/consensus-dst-harness/src/tests.rs`. Identify what adding four real consensus engines, signatures and simulated links reveals. Keep the in-memory execution layer, empty blocks, fixed membership and selected engine restart explicit. Which agent findings still need a broader run?
 
 https://github.com/tempoxyz/tempo/pull/9920
