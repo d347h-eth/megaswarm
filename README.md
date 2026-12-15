@@ -20,6 +20,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 
 - **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
 - **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration.
+  - If several writers change the shared base, [decide which evidence still holds](methods/parallel-implementation.md#when-the-base-moves).
   - For a rewrite or serial debugging with a trusted reference, use “Differential execution” (Goempo and Anthropic).
   - For many targets sharing a transformation rule, use “Repeating a change at scale” (Bun, Anthropic and Microsoft).
 - **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.

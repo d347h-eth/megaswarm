@@ -10,22 +10,20 @@ Synthesis for adapting these topologies to an existing project.
 
 1. Have the lead name the shared behavior, who can change each interface, and the first combined observation that could disprove compatibility. Settle a prerequisite decision once. Delay dependent writers until they can target an agreed revision. A stack of dependent changes offers little concurrent work.
 2. Assign independent slices to separate writers. Give each its adjacent consumers, allowed scope, base, local evidence and handoff target.
-3. Return small reviewable changes with the tested revision and unresolved assumptions. Qualify the combination independently. Tempoflare's scripts pair the real host with a toy core in one test and replay the combined core under Node in another. Neither alone establishes deployed behavior.
+3. Have writers return small changes, the tested revision and unresolved assumptions. Give the verifier the shared behavior and the actual combination. Hold dependent assignments until that combination passes the agreed checks.
 4. Reassign freed agents to the next independent gaps. Collapse to one owner when everyone is waiting on the same check, shared decisions churn or review cannot keep up. See `operation.md` for interrupted claims and accounting.
 
-A decision owner need not personally merge every patch. Keep the target project's publication rules. TempoLang's December 2 instructions retired its PR queue despite the older README. Its push run at `2bf936ba` still ran checks and 12 of 20 jobs failed. Commonware had protected main and required checks at the December 14 review. These observations establish neither the cause of the failures nor the fastest safe policy for another swarm.
-
-See `research/2026-12-14-git-history.md` §§2, 3 and 5 for policy history, overwritten changes and integration coverage, and `research/2026-12-14-commonware.md` §6 for the protected branch.
+Let authorized owners integrate routine changes when they can reconcile their own scopes. Where the project requires central approval, give that owner the evidence for each batch and limit simultaneous writers to what the owner can judge. [TempoLang](../research/2026-12-14-git-history.md#which-integration-policy-is-current) required local checks before direct pushes and ran further checks afterward. [Commonware](../research/2026-12-14-commonware.md#6-review-and-measurement-under-frequent-integration) required checks on a protected branch. Neither policy alone establishes a quality advantage.
 
 ### When the base moves
 
-**Preserve both edits.** Compare the writer's original diff with what the patch adds to the current base. Look for a lost fix even after a clean merge. Keep the reproducer. Reuse a review finding if the relevant code and assumptions are unchanged. Test results and timings stay with the tested tree, build and inputs.
+**Identify what the evidence depends on.** Compare what each writer intended to preserve with what the combined patch does. Keep reproducers. Reuse a review finding while its code and assumptions still hold. Test results and timings describe only the tested tree, build and inputs. When two writers make incompatible assumptions, have their common decision owner settle the disputed behavior before they resume affected edits.
 
-**Check the whole batch.** Select checks from all changes since the last accepted revision. A tool that defaults to the last commit can miss earlier writers. Include affected callers and build modes. TempoLang reports that after a rebase two modes linked a required file only for a substitute driver. Checking both with that driver would miss the broken default. Have the verifier run affected checks and required gates on one combined revision. If the base moves again, reassess the diff and check the new combination before accepting it.
+**Verify the interaction.** Select checks from all changes since the last accepted revision. A default comparison with the last commit can omit another worker entirely. If one writer supplied a substitute for a dependency another writer changed, exercise the real pair together. When a substitute remains necessary, state which interaction is still unverified. See Tempoflare's [partial integration checks](../research/2026-12-14-git-history.md#5-tempoflare-exercised-several-different-meanings-of-end-to-end).
 
-**Pause only affected writers.** Let owners handle routine updates where permitted. If writers keep undoing each other's work or the combination changes faster than it can be checked, pause edits to that area. Give one neutral reviewer the patches and expected results to reconcile. Have the common owner settle any design dispute. Resume from the checked combination and reissue only obsolete assignments.
+**Control what advances.** Tie the verifier's verdict to the combined revision. If writers can keep working independently, judge one fixed snapshot while they prepare the next. Later edits need their own assessment before acceptance. If changes continually invalidate the check, pause writers sharing that dependency. A neutral reviewer can reconcile conflicting patches against an agreed behavior. Reissue only obsolete assignments once the combination passes. Collapse to one writer if coordinated edits keep costing more than the independent work saves.
 
-See `research/2026-12-15-concurrent-integration.md` for the repair, how a check can miss an earlier patch and where Cursor intervened.
+See [the integration study](../research/2026-12-15-concurrent-integration.md) for evidence on lost edits, checks that miss a writer and the difference between reviewing every merge and intervening on exceptions.
 
 ## Differential execution
 

@@ -10,12 +10,14 @@ Use the prompt for an open study. Substitute the desired ID from the [root backl
 
 ```text
 Read research/follow-ups.md in Megaswarm. Take SW-03 only. Read the
-relevant current guidance and follow the named evidence. Identify the
-decision a swarm operator could make differently. Trace an actual
-example, look for a failure or counterexample and distinguish team
-practice, code capability, reported results and your own synthesis.
-Apply supported changes in the owning guide and record the outcome
-beside the item. Stop after that item, including if evidence runs out.
+relevant current guidance and follow the named evidence. Lead with a
+decision another swarm operator could make. Explain which constraint
+favors one approach, what enforces quality and what change would favor
+a simpler alternative. Trace an example and look for counterevidence.
+Separate team practice, code capability, reported results and synthesis.
+Keep local events in the supporting evidence. Change the owning guide
+only where a decision improves. Record the outcome beside the item and
+stop, including if evidence runs out.
 ```
 
 - Work on Megaswarm's `main`. Reuse the shallow clones in `sources/` as read-only inputs. The project sections in `research/dst/README.md` give their origins and pinned revisions. Paths starting with `sources/` are local leads. Centaur, Uphill and the evaluation and proof repositories are cited in the archive but absent from the initial nine clones.

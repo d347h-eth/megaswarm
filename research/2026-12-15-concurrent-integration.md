@@ -2,6 +2,8 @@
 
 December 15, 2026 · SW-08 · Supports “When the base moves” in `methods/parallel-implementation.md`.
 
+**Which evidence survives another writer's change?** Our synthesis is to test whether the new combination changes what the evidence depended on. A finding about unchanged logic may still apply. A measurement of the previous combination cannot settle the performance of the new one. These examples show where to look for that distinction. They do not establish a universally preferable merge policy.
+
 ## A dependency lost during a rebase
 
 TempoLang's bug log traces a build failure to a rebase conflict. From `93a993e6` the default test driver used `sys_argv`. After the conflict the build included `sys.tl` only when a caller overrode the driver. The team reports error 65 in both `full` and `disk3`, discovered when the disk test failed to build. It credits `d14cc23d` with restoring the dependency in both modes.
