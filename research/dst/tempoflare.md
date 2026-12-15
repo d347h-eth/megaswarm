@@ -58,6 +58,44 @@ Have the verifier retain the case and assertions. Require the same lost write, t
 
 https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/README.md#L598-L624
 
+## DST-18 — Storage device and reopen checks
+
+**What must the verifier read after reopening?** Tempoflare saves its state root separately from the rows execution reads. A correct root can survive a missing row. We suggest committing one value, clearing the caches and reading it back. When checkpoints, evictions or interruptions change the outcome, keep the real store and let explorers vary those histories over a simulated device (`README.md:240–246,261–272`).
+
+### Did the interruption cause the loss?
+
+Source prediction, December 15, 2026. I calculated the draws for `cf_store_dst 2 7 1` from `src-tl/drivers/cf_store_dst.tl` (driver). This pairs seed 7 with a planted defect outside the script's canary seeds 1–3. No upstream code ran. Bare store filenames are under `src-tl/cf/`.
+
+1. **Commit.** The first of seven operations writes a nonzero value to account index 8, slot 7 in both store and model. The driver draws 44 and commits. Canary 1 skips the slot row. The incremental trie, cache and exported change record still reflect the value. Stopping here (`cf_store_dst 1 7 1`) should pass with the default cache still warm (`driver:90–104,221–244,562–580,642–650,691–739`, `store.tl:836–846,889–927,2064–2141,2210–2223,2510–2524`).
+2. **Interrupt.** After 52 more operations including a root calculation and a revert, the driver draws 88 and arms `ps_die_after(9)`. The device accepts eight more puts or deletes, drops **the ninth and all later writes**, then fails `pg_sync`. Account rows alone suffice to reach nine. With fewer writes the same fault setting could let the commit succeed (`driver:620–641,662–675`, `pg_sim.tl:575–622`).
+3. **Reopen.** The device discards everything since the last marker. The store clears its caches. The driver's previous committed model should still match the saved root. Draws 3 and 7 skip both optional scans. The driver increments `d_blk` to 2 before the final scan. Now the missing slot returns zero. Expect `M 8 2 51` for a slot mismatch. Operation 51 was merely the last operation generated (`pg_sim.tl:394–405`, `store.tl:440–477,861–886`, `driver:137–148,418–466,685–687,773–779`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/src-tl/drivers/cf_store_dst.tl#L641-L688
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/src-tl/cf/store.tl#L2150-L2208
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/src-tl/cf/pg_sim.tl#L394-L425
+
+**How independent is the check?** TempoLang's `mpt_root` sorts the model entries and builds a fresh trie. Both paths hash slot keys with the same `st_keccak256`, so a shared hash error could pass (`driver:267–359`, `store.tl:793–801`, `tests/cf_store/build.sh:9–12`, TempoLang `src-tl/store/mpt.tl:92–148`).
+
+https://github.com/tempoxyz/tempolang/blob/b534ce3d375c576fd8757ce16e614f3b70d1d10b/src-tl/store/mpt.tl#L1008-L1088
+
+For ordinary commits the driver also applies exported account and slot changes to the previous model. Neither calculation reads the saved slot. On interruption it trusts the commit return code to decide which model survives. Full scans cover 48 accounts × 24 slots at start, finish and on a one-in-eight draw per attempt, despite the report describing every reopen (`driver:33–44,480–542,662–687,773–779`).
+
+### What does killing the process add?
+
+Both modes assume ordered writes and atomic sync. A fresh process truncates the file at the last complete marker and prints only height and root. Clean seed 7 must match its last printed commit. At seed 8 the script attempts `SIGKILL` after 300, 800 or 1,500 ms, ignores kill errors and accepts the empty head or **any** printed commit. A stale head could pass. A kill between flushing a marker and printing its commit could reject a valid head (`pg_sim.tl:8–29,285–354,610–622`, `driver:545–557,756–767`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/tests/cf_store/run.sh#L25-L64
+
+**Reported results.** Tempoflare reports 26 passes, all six canaries caught and two bugs involving reused account incarnations and journal overflow. The pinned script adds WebAssembly cache sizes to default and tiny, giving 34 checks across 24 seeded x86 runs of 300 blocks, four file checks and six canary verdicts. Any nonzero exit in six attempts earns detection per canary. The team includes this script in its tests before landing on main (`scripts/test.sh:35–43`, `README.md:39–50`). I found no matching trace or agent handoff.
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/README.md#L747-L770
+
+**Proposed handoff.** Keep the revision, TempoLang pin `b534ce3d375c576fd8757ce16e614f3b70d1d10b`, build hash, cache sizes, arguments and initial device. Trim trailing attempts first. Compare operations through the first dropped write, failed sync and differing value. Flag failures exposed only by moving the final scan. Have the verifier retain the model, require `cf_store_dst 2 7 0` to pass and reject canary 1 on that slot. A cold read after commit one should expose the omission even without the interruption. Send only reproduced product defects to a writer. Recheck both histories and controls after repair.
+
+**Where to stop.** Kill timing varies. Neither mode tests power loss or Cloudflare SQLite. When several blocks share one host sync, use the full core's Node SQLite replay to check which blocks execute again after restart (`pg_defer.tl:1–18`, `tests/cf/full_host.mjs:257–275`).
+
 ## DST-19 — Recorded inputs plus simulated adversity
 
 **What should stay fixed?** Our synthesis is to start with a direct comparison on recorded inputs when checking a port's calculations. If recovery can change the next request, hold the expected result fixed and let production code choose how to batch and retry. The recording must cover the requests those choices generate. If the service can change its answer between attempts, model that change or observe it live.

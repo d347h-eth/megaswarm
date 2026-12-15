@@ -226,6 +226,8 @@ Start with `src-tl/cf/sim.tl`, `src-tl/cf/dst.tl`, `src-tl/cf/toy.tl` and `tests
 
 ### DST-18 — Storage device and reopen checks
 
+**Complete.** [Read the committed value with empty caches](tempoflare.md#dst-18--storage-device-and-reopen-checks) even when the saved root agrees. The seed 7 failure is calculated from source. No matching trace was found.
+
 Trace `src-tl/cf/pg_sim.tl`, `src-tl/cf/store.tl`, `src-tl/drivers/cf_store_dst.tl` and `tests/cf_store/run.sh`. Compare a simulated partial commit with an interrupted file-backed run. Identify which independently computed state is trusted, where device assumptions enter and how a worker can reduce a failure while retaining the critical interruption.
 
 ### DST-19 — Recorded inputs plus simulated adversity
