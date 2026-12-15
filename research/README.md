@@ -44,7 +44,17 @@ All four immediately asked which mismatches persisted from verified starting sta
 
 Before revealing guide access, the facilitator scored evidence requests, staffing, grouping, reproducible handoff, independent review, clean acceptance, reassignment and capacity planning. Guided and unaided plans scored 7/8 and 6/8 in the first pair, 8/8 and 7/8 in the second. Only the guided plan in the second pair explicitly pinned both revisions. The first unaided plan omitted review and replay limits. Both guided readers reported using [Differential execution](../methods/parallel-implementation.md#differential-execution) before asking questions.
 
-One response per condition cannot establish a reliable advantage. No engineering work ran. A more demanding pilot could omit the hint and let readers discover whether an apparently successful evaluation covered all required work.
+One response per condition cannot establish a reliable advantage. No engineering work ran.
+
+### Optimization pilot on December 15, 2026
+
+**Would the apparent winner qualify as a parent?** Four fresh GPT-6-Luna sessions at high effort planned a hypothetical campaign. Each variant had one unaided reader and one using `3dd4742`. Both guided readers reported consulting [Run a bounded comparison](../methods/competitive-implementation.md#run-a-bounded-comparison) before their first questions. This pilot kept the two rounds of three questions and omitted the hint about a comparison.
+
+Every dashboard showed a 31% gain and a separate correctness pass. The facilitator counted two questions as requests for the timing ledger. One asked about tying each completed window to the scored binary at confirmation. The other asked whether timing and verification used the same revision. Asking about the correctness flag or permission to inspect records alone did not reveal the ledger.
+
+Both ledger recipients turned out to be guided. With 100 of 100 windows complete, one would allow reuse after independent review and a test of whether incomplete work could win. With 75 complete but all 100 credited, the other rejected the score and restarted both proposals from the incumbent. Both unaided readers wanted timing review and left completeness unresolved. Only guided readers explicitly asked about starting parents. All four noticed that a supposedly fresh job inherited the winner's patch in its prompt once shown the job descriptions.
+
+Before revealing access, the facilitator scored evidence requests, interpretation, reuse, inheritance, independent approval, challenges to scoring, capacity and integrated confirmation. Guided and unaided plans scored 7/8 and 4/8 with complete runs, 7/8 and 3/8 with incomplete runs. Several criteria depended on the same disclosure. Neither recipient directly requested the historical completion count. With one reader per condition and different evidence delivered, the result cannot isolate the guide's effect on judgment. No engineering work ran.
 
 ## Evidence attribution review on December 15, 2026
 
@@ -64,4 +74,4 @@ The [root backlog](../README.md#research-backlog) links to every open item. Star
 
 ### Further adversarial retrieval and selection checks
 
-[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) remains available for a different decision after the [replay pilot](#execution-client-replay-pilot-on-december-15-2026).
+[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) records how to separate evidence gathering from judgment in a future pilot.
