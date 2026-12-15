@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-For current selection start with the repository's root `README.md`. New primary evidence lives directly in `methods/`, `coordination.md` and `operation.md`. A search limited to this directory will miss it. The dated studies preserve historical findings, application advice and operational snapshots.
+For current selection and end-to-end playbooks start with the repository's root `README.md`. Each playbook in `methods/` presents an adaptation alongside its supporting evidence. New evidence also lives in `coordination.md` and `operation.md`. The dated studies preserve historical findings, application advice and operational snapshots.
 
 ## Follow a claim to the original evidence
 
@@ -43,12 +43,6 @@ Change the shortest relevant guide when new evidence changes a swarm decision. P
 Revisit on changes to the controller, model, evaluator or integration policy, or when a fresh agent misapplies the guidance. Try a new read-only assignment without the author's context and require a source-backed choice against one agent. Retain only findings that change swarm selection or operation. Add a dated investigation only if the evidence needed to audit the decision would overwhelm its guide.
 
 ## Deferred follow-up candidates
-
-These are options for a later pass.
-
-### End-to-end swarm playbooks
-
-Consider Goempo's reference-driven implementation, Nanoevolve's competitive search, TempoLang's historical defects, the StateLens prototype and Bun's repeated transformations. Start where a lead still has to reconstruct the campaign from scattered passages. Trace the first assignments, returned evidence, reassignment, independent acceptance, integration and stopping decision inside the relevant method guide. Keep any reconstructed steps explicit.
 
 ### Further adversarial retrieval and selection checks
 

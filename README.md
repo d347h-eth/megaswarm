@@ -14,17 +14,21 @@ In one repository-building study, teams using the same model throughout gained 1
 
 ## Choose by what comes back
 
-Read **one** guide for the next result. The advice on selecting and combining methods is our synthesis. Each guide identifies the reports, code or measurements behind it.
+Read **one** guide for the next result. The five end-to-end playbooks are Megaswarm's synthesis. Each distinguishes our procedure from what teams reported or implemented.
 
 - **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
-- **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration. For rewrites or serial debugging with a trusted reference see “Differential execution”. For migrations see “Repeating a change at scale”. Goempo, Anthropic, Bun and Microsoft.
-- **Competing alternatives, at most one winner.** `methods/competitive-implementation.md` covers optimization and evolutionary search. For pairwise judgments see “Preference targets”. Nanoevolve, TempoLang and Goempo.
-- **One artifact to revise.** `methods/generator-evaluator.md` covers independent critique when automated checks are weak and an owner can calibrate subjective judgment. Anthropic's application experiments.
-- **Counterexamples or stronger verification.** `methods/adversarial-verification.md` covers stateful failures, agent-generated scenarios, historical defects and continuous discovery. Commonware StateLens, TempoLang and Antithesis.
+- **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration.
+  - For a rewrite or serial debugging with a trusted reference, use “Differential execution” (Goempo and Anthropic).
+  - For many targets sharing a transformation rule, use “Repeating a change at scale” (Bun, Anthropic and Microsoft).
+- **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.
+- **One artifact to revise.** `methods/generator-evaluator.md` covers Anthropic's experiments with independent critique when automated checks are weak and an owner can calibrate judgment.
+- **Counterexamples or stronger verification.** In `methods/adversarial-verification.md` pick the question blocking acceptance.
+  - “Did the agent produce the intended state?” covers agent-generated scenarios (Commonware's StateLens prototype).
+  - “Would the protection reject the wrong behavior?” turns historical defects into continuing assignments (TempoLang).
 
 ## Organize the agents
 
-The topology determines who assigns work, shares information and resolves conflicts. Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other arrangements, and decide what each agent sees.
+Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other topologies, and decide what each agent sees.
 
 **Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
 
@@ -32,6 +36,6 @@ The topology determines who assigns work, shares information and resolves confli
 
 ## Return an execution strategy
 
-Compare with the strongest simpler alternative and cite evidence and limits. Identify missing prerequisites. Explain who gets which assignment, what they may see or edit, who verifies it, how results generate new work and when to scale back or stop within budget. For solo work, give the reason, evidence and condition for reconsidering.
+Compare with the strongest simpler alternative and cite evidence and limits. Identify missing prerequisites. Combine roles where judgment stays independent. Specify the first assignments, what each worker may see or edit, who verifies each result and when to reassign or stop within the time, spend and review limits. For solo work, give the reason, evidence and condition for reconsidering.
 
 These guides are current. See `research/README.md` for historical studies, corrections, optional ArtGod exercises and how to update the guidance.
