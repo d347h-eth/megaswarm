@@ -101,6 +101,8 @@ Findings go in `research/dst/commonware.md`. Also see `research/2026-12-14-commo
 
 ### DST-08 — A reusable deterministic runtime
 
+**Complete, December 15, 2026.** See `research/dst/commonware.md` under DST-08 for an interrupted deletion, checkpoint recovery and external timing. No per-seed run trace was available.
+
 Read `AGENTS.md`, `runtime/TESTING.md`, `runtime/src/deterministic.rs` and `docs/blogs/commonware-runtime.html`. Trace `deterministic::Runner` through scheduling, virtual time and the audit digest. Contrast recovering from a checkpoint with opening a fresh runner on copied durable contents. What must production code delegate to the runtime? Which guarantees change with external operations enabled?
 
 ### DST-09 — Simulated networks and consensus
