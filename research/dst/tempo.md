@@ -56,3 +56,52 @@ https://github.com/tempoxyz/tempo/blob/220f9b5859bf74f02090004d5828613ca43a5513/
 **Proposed division of work.** Where fetch order matters, give searchers disjoint scheduler suffixes under the fixed two commands. Keep cases that reach the gap. Save revision, lockfile, toolchain and raw bytes. Replay twice with `cargo run --locked --release -p tempo-consensus-dst-harness --features dst -- restart.bin`. Violations give a failing exit code. Compare the full reports and audit digests on unchanged code. Several errors share `EXEC-MARSHAL` and return an empty digest, so preserve details and operation counts too (`dst/executor.rs:121–124,315–360`, harness `README.md:194–202`, `src/main.rs:10–25`).
 
 Give the implementer the smallest reproducing case. Have an independent reviewer hold the harness fixed and confirm that the same commands reach the gap. To accept the production repair, require the old floor choice to fail and the repair to pass through production initialization. Until then, limit the claim to the shared predicate and simulated startup. Confirm disk durability separately with a real storage restart.
+
+## DST-14 — Antithesis and Reth state-root checks
+
+**When would a hosted run earn its cost?** Our synthesis is to give one agent a fixed local case first. Does deleting a value produce the expected state root and a proof that the value is absent? If the answer depends on a read racing a database save, keep the real workers and storage. Try an external scheduler when the local runner cannot vary that timing and a reviewer can recover the order, request and verdict. The project still has to generate the disputed state and specify the right answer.
+
+**Static review, December 15, 2026.** This example follows Tempo's pre-series source. No upstream code ran. Under `contrib/antithesis`, server files are in `reth-state-root/src`, drivers in `trie-shapes/src` and commands in its `bin/reth-state-root-commands`.
+
+https://github.com/tempoxyz/tempo/tree/7587e586b0bd22341b9ef7b1409e34cca6d210d3/contrib/antithesis
+
+### Did the reader actually check block 5?
+
+1. **Generate.** Random keys rarely form deep branches. Tempo's driver uses `AntithesisRng` to generate groups with shared hash prefixes and revisit them. Suppose block 4 sets two such storage slots and block 5 clears them, with no further writes to either slot. The server mixes queued writes, random padding and prewarm hints, then syncs the operations to `blocks.jsonl` before production (driver `lib.rs:1–21,208–224,281–305`, `harness.rs:242–272`, server `main.rs:353–383`, `input.rs:29–73`, `journal.rs:51–62`).
+2. **Judge the write.** Zero removes the slot from the model but leaves it on the list to check. Alloy's `HashBuilder` rebuilds the expected root from sorted maps. Reth's sparse trie task must match it. A mismatch reports an SDK assertion and returns a local error. The same model supplies the execution output and hashed updates, so a shared mistake translating writes can escape. No transactions execute here (`model.rs:34–74,158–249`, `main.rs:11–20,404–425`, `engine.rs:317–330,365–436`).
+3. **Separate two heights.** With defaults and no earlier flush, the first save starts just before building block 7. The head of 6 exceeds the threshold of 5. A two-block lag leaves block data saved through 6 and state through 4. On acknowledgment the server replays model updates through 6, checks both heights and reads back even deleted slots through the combined view of memory and disk. It checks full hashed tables, root and stored trie nodes once the heights agree (`engine.rs:218–289`, `persistence.rs:19–36`, `main.rs:113–127,341–355,546–634`).
+4. **Race the read.** After that acknowledgment, suppose a driver asks for the cleared slots at block 5. Proof reads can overlap a flush. Block 5 lies between the two heights, so “Proof served from masked blocks” evaluates true **before** the server consults the provider. A pause here could let persistence advance. The label alone establishes neither the actual source nor a returned proof (`main.rs:148–156,479–508`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/contrib/antithesis/reth-state-root/src/main.rs#L481-L542
+
+**Two outcomes.** The command verifies returned proofs and proofs reconstructed from the execution witness against the model root for block 5. A mismatch fails the command. If the provider hits a specific known error anchoring the overlay, the server logs `proof_overlay_gap` and rejects the request. The proof driver can then exit successfully without checking it. Whether this timing triggers that error is unknown (commands `check.rs:14–30,60–103`, `main.rs:35–82`).
+
+**A different sample can pass.** `eventually_persisted` asks for a flush, a tip check and eight proof requests at randomly selected blocks. It discards a false completion flag. `finally_recovered` retries incomplete checks within a 600-second retry window. A fresh sample can omit block 5. Neither command forces a restart (driver `harness.rs:32–36,274–318`, commands `main.rs:84–110`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/contrib/antithesis/trie-shapes/src/bin/reth-state-root-commands/main.rs#L35-L110
+
+### What the host can add
+
+**Intended launch.** Tempo delegates command timing and faults to Antithesis. Commands use a local Unix socket. The Dockerfile instruments the server alone for coverage and thread pauses. Tempo recommends `--fault-tolerance legacy`, allowing network faults and thread pauses but excluding container kills (driver `harness.rs:1–7,201–231`, `reth-state-root/Dockerfile:37–67`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/contrib/antithesis/README.md#L14-L39
+
+**Publication.** The workflow is configured to publish two images. It pins the workload by digest in the configuration image and records both digests. There is no campaign step. I found no matching publication record, hosted trace or agent handoff in this snapshot.
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/.github/workflows/antithesis-reth-state-root.yml#L70-L120
+
+**For recovery alone, reopen an active round locally.** The server recomputes roots from journaled updates through Reth's recovered `Finish` height, compares each with its header and checks persisted state at a nonzero head. Later block requests reuse journaled operations above it. Preserve the last acknowledged heights separately to detect rollback before replay hides it. Reopening draws a fresh round ID, so repeat the proof request with the new ID after matching the block and root (`engine.rs:125–164`, `main.rs:265–302,353–360,481–484`).
+
+**Reth comparison.** Tempo locks Reth at `5895e5ed`, absent from the comparison clone (Tempo `Cargo.lock:10483–10485`). At `1d336e6c`, [Shuttle](reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code) controls adapted primitives in fixed order and excludes OS I/O. Reth's [Bedrock macros](README.md#dst-25--assertions-for-bedrock) record observations when configured. False observations alone leave execution running. Neither supplies this read check.
+
+https://github.com/paradigmxyz/reth/blob/1d336e6c29b35a765b8c63960be1855b10689157/crates/dst/README.md#L12-L20
+
+### Proposed handoff
+
+Tempo checks which trie shapes the model actually reached. It bounds each default round at 64 blocks and resets the database after retirement. I found no retained failing case or planted defect for the proof check (driver `shape.rs:44–73,112–118`, server `main.rs:113–127,175–198,417–425`).
+
+Have a verifier freeze the model and proof checks. First require a valid answer to pass and a substituted block 4 proof for the same slots to fail against block 5. Ask the explorer whether a flush between classification and provider access changes the answer.
+
+Capture both image digests, revision, config, active data and journal before round cleanup. Return the host replay reference if available, fault settings, pause and save order, exact requests, responses, roots and first failing assertion. The journal omits proof requests and scheduling (`journal.rs:65–88`, `lifecycle.rs:65–92`).
+
+Have the verifier replay on the same build. If the order differs, find the first changed event. A rejected request leaves proof correctness open. Give one writer the smallest confirmed failure. Retain it and have the verifier repeat the original read and the stale proof challenge on the integrated revision.
