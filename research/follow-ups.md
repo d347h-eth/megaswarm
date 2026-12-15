@@ -103,6 +103,8 @@ Reconstruct one stale overwrite or mistaken attribution and the subsequent recon
 
 ### SW-09 — Human supervision and intervention
 
+**Closed December 15, 2026.** [When to interrupt the rider](../operation.md#when-should-the-lead-interrupt-the-rider) covers who needs a correction and how to verify it. [The source walkthrough](2026-12-15-supervision.md) shows how Nanocode can acknowledge a correction at finish and Centaur can deliver it to a later turn. The essay gives no measured savings in supervision time.
+
 We count reviewer minutes but give little guidance on what a rider should actually see. Which decisions must interrupt a human, and how does a correction reach agents already working?
 
 Trace one changed instruction through delivery, acknowledgment, cancellation or reassignment and handling of late replies. Start at “Fences, caps, steers” in `sources/nanocode/docs/board.md`, `sources/nanocode/crates/runtime/subagents/src/steers.rs`, the Centaur workflow evidence in `research/2026-12-14-git-history.md` §7 and the original engineering essay. Distinguish an operator's preferred interface from evidence that it reduced supervision. Apply the result to “Adapt a running swarm” in `operation.md`.

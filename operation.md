@@ -29,6 +29,16 @@ See [the measurement study](research/2026-12-15-recurring-assignments.md) for a 
 
 Use the last round's evidence to decide which assignments to pause, which can continue and what would justify restarting. The responses below are adaptations of the cited cases.
 
+### When should the lead interrupt the rider?
+
+**Can the project already answer?** If a migration breaks a supported file format, give the failing file to the parser owner. If support is undecided, pause removal of the reader and ask the human who owns compatibility. Also seek approval before exceeding delegated limits on spending, access or publication. Keep independent work moving.
+
+**What should the rider see?** At checkpoints, report what now passes on which revision, missing checks and remaining budget. Group requests for the same ruling. Show one case that separates the options, the lead's recommendation, the cost of each choice and which work waits for an answer.
+
+**Who needs the correction now?** For isolated work near completion, checking the patch can cost less than redirecting the worker. If a step cannot safely continue or run twice, pause or cancel affected work and [verify what actually stopped](#claims-interruptions-and-recovery). Record the revised rule, update pending tasks and send it to affected writers, reviewers and their delegates. Replace any assignment that contradicts it.
+
+**Did it take effect?** [An acknowledgment alone cannot show which rule the worker used](research/2026-12-15-supervision.md). Ask each affected owner what changed and what already ran. Where available, match the instruction revision and attempt ID to each result. Test the distinguishing case on the combined revision. Hold late patches and approvals until you verify they still apply. Report what passed and what remains blocked.
+
 ### Workers keep fixing the same failure
 
 Compare the first failing observations behind the claims. If two names describe one defect, keep one writer, collect any distinct evidence and retire duplicate claims. Anthropic's compiler history shows two claims for one defect. If one failure hides all later ones, preserve the strict run and try a separate diagnostic survey. Redistribute work only when owners can reproduce distinct problems. See “Self-assignment from a pool of ready work” in `coordination.md` and “Differential execution” in `methods/parallel-implementation.md`.
