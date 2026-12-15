@@ -50,7 +50,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
-- [SW-02 Independent task evaluation](research/follow-ups.md#sw-02--independent-evaluation-before-the-first-worker-starts)
 - [SW-03 Proofs and compiler guarantees](research/follow-ups.md#sw-03--proofs-and-compiler-enforced-guarantees)
 - [SW-04 Reducing evidence for the lead](research/follow-ups.md#sw-04--reducing-evidence-before-it-reaches-the-lead)
 - [SW-05 Distributed execution and recovery](research/follow-ups.md#sw-05--launching-and-recovering-distributed-work)

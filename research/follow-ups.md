@@ -37,6 +37,8 @@ For `operation.md`, identify which measurements may trigger work, which must blo
 
 ### SW-02 — Independent evaluation before the first worker starts
 
+**Closed December 15, 2026.** “Protect the decision” in `operation.md` now requires a passing reference, a specific rejection and a check that incomplete evidence blocks selection. `research/2026-12-15-independent-evaluation.md` traces Tempo's batch verifier and Nanoeval's reported retry comparison. The missing-input case is a source-based prediction. No upstream task ran here.
+
 We tell leads to protect the judge. How can a lead tell whether a proposed check distinguishes a solution from a shortcut before spending inference on it?
 
 Reconstruct one task with a known solution, a credible wrong solution and a verifier independent of the worker. Trace what each role can see or edit, which paths are protected mechanically and what happens to timeouts, missing results, fallbacks and reruns. Check whether removing required work can still improve the score.
