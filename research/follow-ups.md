@@ -87,6 +87,8 @@ Trace one delegated action from caller to child to result consumer. Compare `sou
 
 ### SW-07 — What later agents should inherit
 
+**Closed December 15, 2026.** [Decide what to pass on](../coordination.md#what-should-the-next-round-inherit) when a rule changes or an approach fails. [The evidence](2026-12-15-inherited-knowledge.md) traces a correction into Nanoevolve's prompt builder and a rejected idea into a later Goempo trial. We found no delivered campaign prompt or measured advantage over independent starts.
+
 We explain how workers share context during a round. How can an overnight campaign retain useful discoveries without anchoring every new attempt to yesterday's failed approach?
 
 Follow a failure or reviewer correction into a later prompt. Compare the history and analyst lessons in `sources/nanoevolve/src/engine.rs` with the commit records required by `sources/nanocode/AGENTS.md` and the negative results in `sources/goempo/FRONTIER.md`. For “What each agent sees” in `coordination.md`, determine who validates a lesson, when new evidence invalidates it and which attempts should start independently.
