@@ -194,6 +194,8 @@ Findings go in `research/dst/tempoflare.md`. The checks in `scripts/test.sh` exe
 
 ### DST-17 — Simulated Cloudflare host
 
+**Complete.** [Separate a local commit from delivery and visibility](tempoflare.md#dst-17--simulated-cloudflare-host). The example is calculated from source. The reported toy campaign lacks per-seed traces in this snapshot.
+
 Start with `src-tl/cf/sim.tl`, `src-tl/cf/dst.tl`, `src-tl/cf/toy.tl` and `tests/cf/run.sh`. Trace the virtual clock, lost or duplicated actions, alarm delivery, rollback and delayed visibility. The README reports 1,000 seeds, 19,649 simulated crashes and detection of five canaries on the **toy follower**. What does that qualify about the host contract? Which assertions depend on the toy itself?
 
 ### DST-18 — Storage device and reopen checks
@@ -245,6 +247,8 @@ https://github.com/paradigmxyz/reth
 Findings go in `research/dst/reth.md`. Use this local snapshot for both items.
 
 ### DST-24 — Introducing Shuttle into existing concurrency code
+
+**Complete.** [Check whether the original defect can still occur](reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code). The simulated regression replaces a native condition variable with a channel. No failing schedule was found.
 
 Read `crates/concurrency/src/sync/mod.rs`, `crates/concurrency/src/sync/deterministic.rs`, `crates/tasks/src/lib.rs` and `.github/workflows/unit.yml`. Trace how the `fuzz` feature and `--cfg dst` select the simulated runtime. What can escape through native channels, blocking calls or I/O? Check the advisory CI status and incomplete migration. Extract an adoption sequence for a project that cannot replace its whole runtime.
 
