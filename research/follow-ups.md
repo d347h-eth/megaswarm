@@ -2,7 +2,7 @@
 
 **Deferred, December 15, 2026.** A comparison of the original studies with the guides at `ecb672d` surfaced three different kinds of gaps. Some techniques stayed in the archive. Some operating recommendations lack a worked account of how a team enforced them. Other questions need new evidence. These are leads to investigate. A useful answer may narrow an existing recommendation or show that no addition is warranted.
 
-Choose an open item that matches the decision you need to make. The [root backlog](../README.md#research-backlog) also lists the separate [DST studies](dst/README.md).
+Choose an open item from the [root backlog](../README.md#research-backlog) that matches the decision you need to make. The separate [DST studies](dst/README.md) are complete.
 
 ## Take one item in a fresh session
 

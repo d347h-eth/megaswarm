@@ -41,6 +41,8 @@ See [the integration study](../research/2026-12-15-concurrent-integration.md) fo
 
 **Playbook for a reference-driven build.** Use a trusted implementation to turn the first disagreement into the next assignment. This is our adaptation of Goempo's build and Anthropic's compiler experiment.
 
+If the next request depends on a retry racing a reply, [choose where to control the order](deterministic-simulation.md#what-should-the-first-writer-build) before dividing the failures among writers.
+
 **Who supplied the decisive input?** Let an explorer [borrow a valid argument from the reference](../research/dst/tempolang.md#dst-40--reference-supplied-inputs-in-live-simulation) to reach a later decision. If the candidate must choose that argument, have the verifier exercise its actual caller and record the choice before any substitution.
 
 **Could both paths agree on the same mistake?** If writers change a rule both versions consume, have the verifier [derive an expected effect independently](../research/dst/tempolang.md#what-if-both-paths-agree). Check the affected state even when both calls report success.

@@ -16,7 +16,7 @@ In one repository-building study, teams using the same model throughout gained 1
 
 ## Choose by what comes back
 
-Read **one** guide for the next result. The five end-to-end playbooks are Megaswarm's synthesis. Each distinguishes our procedure from what teams reported or implemented.
+Read **one** guide for the next result. The playbooks are Megaswarm's synthesis. Each distinguishes our procedure from what teams reported or implemented.
 
 - **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
 - **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration.
@@ -26,7 +26,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 - **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.
 - **One artifact to revise.** `methods/generator-evaluator.md` covers Anthropic's experiments with independent critique when automated checks are weak and an owner can calibrate judgment.
 - **Counterexamples or stronger verification.** In `methods/adversarial-verification.md` pick the question blocking acceptance.
-  - For failures that depend on timing or recovery, [choose between a fixed replay and deterministic simulation testing (DST)](methods/adversarial-verification.md#what-should-the-swarm-simulate).
+  - For timing or recovery failures, [decide when to use deterministic simulation testing (DST)](methods/deterministic-simulation.md), build a project-specific simulator and hand off a failure.
   - “Did the agent produce the intended state?” covers agent-generated scenarios (Commonware's StateLens prototype).
   - For a fixed specification, [decide what a proof or compiler check can settle](methods/adversarial-verification.md#when-can-a-proof-settle-acceptance).
   - “Would the protection reject the wrong behavior?” turns historical defects into continuing assignments (TempoLang).
@@ -57,17 +57,10 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
-
 ### Follow-up checks
 
 - [SW-14 Real assignment with a solo comparison](research/follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) when separately authorized
 - [SW-16 Further adversarial retrieval and selection checks](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks)
-
-### Deterministic simulation testing (DST)
-
-[Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
-
-- [DST-32 Write the framework guide](research/dst/README.md#dst-32--write-guidance-for-building-a-project-specific-dst-framework) using the [completed DST-31 comparison](research/dst/synthesis.md)
 
 ## License
 

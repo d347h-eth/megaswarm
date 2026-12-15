@@ -23,6 +23,8 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 Nanoevolve models each mutation as a coding session. Decide whether the next round needs independent ideas or refinement of earlier winners before choosing parents. See “What each agent sees” in `coordination.md`. The following paths describe code at `008d6df3`. An individual campaign may use only some of them.
 
+If a simulator can disqualify a candidate, [challenge the judge through the actual acceptance path](deterministic-simulation.md#can-the-judge-catch-the-defect) before the first comparison.
+
 **Can a timed-out writer supply the next parent?** Decide before launch. [Script a timeout after a valid edit](../research/dst/nanoevolve.md#dst-20--simulating-the-search-controller) and inspect the next plan. Count the timeout even if the patch qualifies for reuse.
 
 **Can later events in a recorded workload change the score?** [Interrupt replay after the output verifies](../research/dst/nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). Block ranking if the evaluator still accepts the partial run.

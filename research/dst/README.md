@@ -1,12 +1,10 @@
 # Deterministic simulation testing for coding swarms
 
-**Deferred work, recorded December 15, 2026.** Items without a status note are open. Starting observations come from the source survey and Megaswarm's earlier studies. No simulator was run for this inventory.
-
-For a project in hand, start with [what the swarm should simulate](../../methods/adversarial-verification.md#what-should-the-swarm-simulate). These studies supply the evidence for choosing a project-specific simulator, passing a failure between agents and independently judging a repair.
+**Complete, December 15, 2026.** For a project in hand, start with the [framework guide](../../methods/deterministic-simulation.md). See [how the designs compare](synthesis.md) or follow a question below to the source evidence. No simulator was run for this inventory.
 
 ## Start a fresh session
 
-For the framework guide, take the [completed synthesis](synthesis.md) into a fresh session and use [DST-32's writing brief](#dst-32--write-guidance-for-building-a-project-specific-dst-framework). The [root backlog](../../README.md#deterministic-simulation-testing-dst) tracks open work.
+The [root backlog](../../README.md#research-backlog) tracks open work. The original study instructions and [writing brief](#dst-32--write-guidance-for-building-a-project-specific-dst-framework) remain here for reference.
 
 Use the prompt below for future individual studies. Substitute the desired ID. Implementation studies are grouped by project. See also the [related comparisons](#related-comparisons). The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
 
@@ -393,6 +391,8 @@ In a fresh session after the implementation reviews, write `research/dst/synthes
 For each proposed principle, identify the evidence, the design choice it changes, the cost, a condition under which it fails and a simpler alternative. Preserve disagreements, negative results and cases where an external runtime or narrower evaluator suffices. Separate what makes a simulation reproducible from what makes its verdict trustworthy and actionable by another agent.
 
 ### DST-32 — Write guidance for building a project-specific DST framework
+
+**Complete.** [Build the smallest simulator that can expose a disputed decision and hand off a reproducible failure](../../methods/deterministic-simulation.md). No study here established a gain over one coding agent at equal cost.
 
 Take DST-31 into a separate writing session. Expand or replace the initial guidance in “What should the swarm simulate?” in `methods/adversarial-verification.md`. Keep one authoritative guide in `methods/` and route to it from the agent entrypoint and relevant playbooks. Keep the implementation studies in research.
 

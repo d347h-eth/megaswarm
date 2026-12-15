@@ -11,6 +11,10 @@ For current selection and end-to-end playbooks start with the repository's root 
 - `research/2026-12-14-git-history.md` supersedes the initial access limits and resolves specific workflow questions. Use §§1–2 for TempoLang's target and December 2 policy change, §§3–4 for task claims and Goempo's measured revisions, §§5–7 for integration boundaries and Centaur's batch implementation.
 - `research/2026-12-14-commonware.md` separates merged code, research-branch changes and draft prototypes. The accompanying `research/evidence/2026-12-14-commonware.json` retains the sampling boundaries, revisions and measurements.
 
+### Deterministic simulation testing for coding swarms
+
+Use the [framework guide](../methods/deterministic-simulation.md) to design a project-specific simulator. The [comparison](dst/synthesis.md) explains which choices transfer across projects. The [study index](dst/README.md) links each question to its evidence and source revision.
+
 ## Optional application
 
 The original study from §11 onward concerns ArtGod. Its owner built the QEMU workbench ad hoc with Codex/Astra before the Megaswarm research. Keep ArtGod outside the DST studies, comparisons and synthesis.
@@ -47,10 +51,6 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 ## Deferred follow-up candidates
 
 The [root backlog](../README.md#research-backlog) links to every open item. Start with [swarm research and follow-up checks](follow-ups.md) for gaps in the current guides and questions requiring stronger evidence.
-
-### Deterministic simulation testing for coding swarms
-
-The [DST handoff](dst/README.md) covers the pinned local projects, related comparisons and eventual guidance for designing a project-specific simulator.
 
 ### Further adversarial retrieval and selection checks
 
