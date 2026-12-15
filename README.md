@@ -58,7 +58,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
-- [SW-12 Product decisions with weak checks](research/follow-ups.md#sw-12--product-decisions-under-weak-automated-checks)
 - [SW-13 Abandoned swarms](research/follow-ups.md#sw-13--when-teams-abandoned-a-swarm)
 
 ### Follow-up checks
