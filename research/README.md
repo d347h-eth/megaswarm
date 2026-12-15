@@ -46,10 +46,12 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 
 ## Deferred follow-up candidates
 
+The [root backlog](../README.md#research-backlog) links to every open item. Start with [swarm research and follow-up checks](follow-ups.md) for gaps in the current guides and questions requiring stronger evidence.
+
 ### Deterministic simulation testing for coding swarms
 
-Start with `research/dst/README.md`. It holds the open work items, pinned local sources and a prompt for a fresh session. Begin with DST-01 or pick one independent question. The eventual goal is to help an agent design a project-specific simulator whose results can drive further assignments. The implementation reviews, comparison and guidance are all deferred.
+The [DST handoff](dst/README.md) covers the pinned local projects, related comparisons and eventual guidance for designing a project-specific simulator.
 
 ### Further adversarial retrieval and selection checks
 
-If a future question warrants another pilot, vary one decisive fact or disclose only the evidence each agent requests from a predetermined set. Check whether that changes the recommendation for a reason supported by the guides. Retain only actionable retrieval or selection findings. Leave the underlying engineering assignments unexecuted.
+[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) carries forward the optional pilot, including how to vary the evidence available to each agent.
