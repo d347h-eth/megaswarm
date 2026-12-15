@@ -95,6 +95,46 @@ https://github.com/tempoxyz/tempo/blob/220f9b5859bf74f02090004d5828613ca43a5513/
 
 Give the implementer the smallest reproducing case. Have an independent reviewer hold the harness fixed and confirm that the same commands reach the gap. To accept the production repair, require the old floor choice to fail and the repair to pass through production initialization. Until then, limit the claim to the shared predicate and simulated startup. Confirm disk durability separately with a real storage restart.
 
+## DST-13 — Four validators in the proposed harness
+
+**Which peers must keep running?** Our synthesis is to stop new work at the target but keep sending recovery messages until the last participant catches up or times out. Inject a known message to check one receiver. [DST-12](#dst-12--executor-marshal-and-restart-recovery) already supplies signed certificates from a fixed chain. Run four voting engines with separate stores to discover whether three can advance during isolation and still produce the signal the fourth needs.
+
+**Source review, December 15, 2026.** PR 9920 was open at the December 14 review. I decoded the partition test at `c4e6bd50` without running upstream code. I found no matching run trace or agent handoff. Paths start at `crates/consensus/src`, with `cluster.rs` and `cluster/` under `dst/executor/marshal/`. Harness paths start at `crates/consensus-dst-harness`.
+
+https://github.com/tempoxyz/tempo/blob/c4e6bd50f78e30d66920787ca54aad77da151231/crates/consensus-dst-harness/README.md#L245-L287
+
+### Did a later vote rescue validator 1?
+
+The retained input is 27 bytes, shown in hex.
+
+`534d504c00000000000005010533010404043001636f6e74726f6c`
+
+https://github.com/tempoxyz/tempo/blob/c4e6bd50f78e30d66920787ca54aad77da151231/crates/consensus-dst-harness/src/tests.rs#L464-L513
+
+1. **Isolate.** `SMPL\0` selects the cluster. The next eight bytes specify two epochs of six heights and five commands. In decimal, `51 1` cuts validator 1's six directed links, `4 4 4` requests three 100 ms sleeps and `48 1` restores them. Only the trailing `control` seeds Commonware's scheduling. The driver decodes all commands but runs at most 20. A separate seed of 7 supplies the initial threshold key (`dst/executor.rs:68–89,342–375,468–489,589–593,622–627`, `cluster.rs:90–105,223–255,467–475,493–519,584–613`).
+2. **Keep voting.** Each validator runs Simplex with threshold signatures, a resolver, marshal, executor and Tempo's distributed key generation (DKG) manager. DKG supplies dealer logs and boundary outputs. When a validator enters epoch 2 after height 11, the application bridge stops proposing blocks. The validator still votes to skip rounds. If validator 1 sees a later epoch on its backup vote channel while in epoch zero, the driver suggests that marshal fetch the height 5 certificate from the sender (`cluster.rs:169–206,283–332,346–381,412–427`, `cluster/application.rs:83–130,155–191`).
+3. **Judge.** Reports must agree at shared heights. Marshal's processed height cannot regress between samples or outrun persistence or accepted finality. After healing, the driver budgets 5.32 simulated seconds for all four to process height 11 and enter epoch 2. Execution heads, finalized blocks, last reports and signing polynomials must agree. A failed ceremony can leave everyone agreeing on the old output (`cluster.rs:76–78,561–580,670–677,683–711,725–810`, `dkg/manager/actor/mod.rs:1338–1344,1380–1404`).
+
+https://github.com/tempoxyz/tempo/blob/c4e6bd50f78e30d66920787ca54aad77da151231/crates/consensus/src/dst/executor/marshal/cluster.rs#L382-L411
+
+**What the test misses.** It requires 12 link changes, a cursor sample before the final recovery period and `boundary_hints > 0`. The shared counter records calls to marshal from any validator at either boundary. It cannot show whether validator 1 fetched anything because of a hint.
+
+The driver implements its own hint. Removing the call in the production epoch manager could leave this test green (`cluster.rs:265–269,394–411`, `consensus/engine.rs:501–517`, `epoch/manager/actor.rs:209–249`).
+
+https://github.com/tempoxyz/tempo/blob/c4e6bd50f78e30d66920787ca54aad77da151231/crates/consensus/src/epoch/manager/actor.rs#L495-L532
+
+**A separate journal test** requires identical reports on replay and at least four changes of signing polynomial across validators. It restarts only validator 0's Simplex engine twice, reusing its journal with a fresh adapter. Marshal, DKG, execution and storage stay live. A shared witness permits duplicates but rejects a signer finalizing and nullifying the same round across restarts (`cluster.rs:137–186,506,530–544,686–696`, `cluster/observer.rs:26–39,55–122`, harness `src/tests.rs:484–502`).
+
+### Proposed handoff for a stalled validator
+
+Let an explorer vary isolation time and save the smallest failure as raw bytes. Pin revision, lockfile and toolchain. Have a verifier replay twice with `cargo run --locked -p tempo-consensus-dst-harness --features dst -- partition.bin`. Compare reports and audit digests. A catch-up timeout returns `EXEC-SIMPLEX` and an empty digest, so keep the details and operation counts. The proposed CI job runs the tests separately, including the extra hint and link assertions (`dst/executor.rs:124–128,378–424`, harness `src/main.rs:10–25`, repository `.github/workflows/test.yml:209–214,251–254`).
+
+Trace validator 1's missing boundary, sender, hint, fetch, delivery and epoch entry. If replay diverges, find the first changed event. Then withhold only its hints for that boundary after counting attempts. If it still catches up, look for another recovery path.
+
+Before assigning a repair to the production epoch manager, reproduce the stall through that actor. Give one writer the failing input and trace. Have the verifier preserve the checks, repeat the case and control after integration and confirm that withholding the final delivery still fails the progress check.
+
+The harness uses empty blocks, in-memory execution, fixed membership and simulated links. Test transaction execution, proposal estimation, membership changes, real transport and whole-node recovery separately.
+
 ## DST-14 — Antithesis and Reth state-root checks
 
 **When would a hosted run earn its cost?** Our synthesis is to give one agent a fixed local case first. Does deleting a value produce the expected state root and a proof that the value is absent? If the answer depends on a read racing a database save, keep the real workers and storage. Try an external scheduler when the local runner cannot vary that timing and a reviewer can recover the order, request and verdict. The project still has to generate the disputed state and specify the right answer.
