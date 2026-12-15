@@ -56,6 +56,16 @@ Both ledger recipients turned out to be guided. With 100 of 100 windows complete
 
 Before revealing access, the facilitator scored evidence requests, interpretation, reuse, inheritance, independent approval, challenges to scoring, capacity and integrated confirmation. Guided and unaided plans scored 7/8 and 4/8 with complete runs, 7/8 and 3/8 with incomplete runs. Several criteria depended on the same disclosure. Neither recipient directly requested the historical completion count. With one reader per condition and different evidence delivered, the result cannot isolate the guide's effect on judgment. No engineering work ran.
 
+### Recovery alarm pilot on December 15, 2026
+
+**All four readers sent the failure to the right owner once they had the same evidence.** Four fresh GPT-6-Luna sessions at high effort each received one hypothetical incident. Each pair had one unaided reader and one using `3dd4742`. The facilitator scored up to six evidence requests before releasing identical records within each pair. Guide access stayed hidden until both scores were fixed.
+
+The service owed delivery to the restarting validator's application by tick 120. The monitor subscribed at 106 and saw only new events. Only the acceptance time differed. At 104 both readers assigned the false alarm to the monitor owner. At 124 both investigated late delivery despite eventual success. Both readers of the 104 case required checks for a timely delivery before subscription and a genuine miss. Neither reader of the 124 case required both controls.
+
+Both guided readers reported consulting the [simulation guide](../methods/deterministic-simulation.md) before asking questions. Both asked for the service promise. Only the unaided readers explicitly paired delivery events with the alarm rule. We counted state snapshots and generic trace requests separately from a delivery history. The useful combination is to request the promise, the actual delivery and the monitor's observation interval together.
+
+The rubric covered the contract, recovery conditions, delivery history, detector, replay and controls. Decision checks covered classification, observation timing, ownership, independent verification, two controls, integrated replay and staffing. At 104 the guided and unaided readers scored 5/6 and 4/6 on requests, 8/8 and 7/8 on decisions. At 124 they scored 3/6 and 4/6, then 5/8 and 6/8. Both totals tied. These judgments depend on scoring the wording of four plans. The exercise measured no engineering outcomes or cost savings.
+
 ## Evidence attribution review on December 15, 2026
 
 The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
@@ -72,6 +82,4 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 
 The [root backlog](../README.md#research-backlog) links to every open item. Start with [swarm research and follow-up checks](follow-ups.md) for gaps in the current guides and questions requiring stronger evidence.
 
-### Further adversarial retrieval and selection checks
-
-[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) records how to separate evidence gathering from judgment in a future pilot.
+The [three SW-16 pilots](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) tested recommendations. [SW-14](follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) would compare accepted work and cost on a separately authorized assignment.

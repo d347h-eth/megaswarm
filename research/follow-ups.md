@@ -159,6 +159,6 @@ In a fresh session, try following the root guide to one defensible staffing deci
 
 ### SW-16 — Further adversarial retrieval and selection checks
 
-The [replay pilot](README.md#execution-client-replay-pilot-on-december-15-2026) found the same repair split with and without Megaswarm. In the [optimization pilot](README.md#optimization-pilot-on-december-15-2026), only the guided readers obtained timing records. To distinguish discovery from judgment, score the questions first, then give both readers in each pair identical records before scoring their decisions.
+**Closed December 15, 2026.** The [replay pilot](README.md#execution-client-replay-pilot-on-december-15-2026) found the same repair split with and without Megaswarm. In the [optimization pilot](README.md#optimization-pilot-on-december-15-2026), only the guided readers obtained timing records. The [recovery alarm pilot](README.md#recovery-alarm-pilot-on-december-15-2026) scored questions first, then gave each pair identical evidence. All four chose the right owner. The three pilots show no consistent decision advantage.
 
 If a future question warrants another pilot, vary one decisive fact or disclose only the evidence each agent requests from a predetermined set. Use the earlier pilots in `research/README.md` as the baseline. Check whether the recommendation changes for a supported reason. Retain only actionable retrieval or selection findings. Leave the underlying assignments unexecuted.

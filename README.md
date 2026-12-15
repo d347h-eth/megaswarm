@@ -51,16 +51,11 @@ See [evidence and corrections](research/README.md) for the original studies, his
 
 ## Research backlog
 
-These are open questions for fresh sessions. Pick **one** item. Each backlog includes a handoff prompt and starting evidence.
-
 ### Swarm research
 
-[Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
-
-### Follow-up checks
+See the [research handoff](research/follow-ups.md#take-one-item-in-a-fresh-session) for study instructions and the [completed selection pilots](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) for the limits of the evidence.
 
 - [SW-14 Real assignment with a solo comparison](research/follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) when separately authorized
-- [SW-16 Further adversarial retrieval and selection checks](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks)
 
 ## License
 
