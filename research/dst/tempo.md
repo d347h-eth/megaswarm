@@ -183,3 +183,38 @@ Have a verifier freeze the model and proof checks. First require a valid answer 
 Capture both image digests, revision, config, active data and journal before round cleanup. Return the host replay reference if available, fault settings, pause and save order, exact requests, responses, roots and first failing assertion. The journal omits proof requests and scheduling (`journal.rs:65–88`, `lifecycle.rs:65–92`).
 
 Have the verifier replay on the same build. If the order differs, find the first changed event. A rejected request leaves proof correctness open. Give one writer the smallest confirmed failure. Retain it and have the verifier repeat the original read and the stale proof challenge on the integrated revision.
+
+## DST-15 — Antithesis and multi-node zones
+
+**Can one request make another look complete?** Our synthesis is to let the verifier match each confirmation to its outcome across processes. Before a hosted run, interrupt the process that records confirmations. Can an earlier payment now satisfy a later request?
+
+**Source review, December 15, 2026.** At Tempo's pre-series revision `7587e586`, workload Rust paths start at `xtask/zones-antithesis/src`, deployment paths at `contrib/antithesis/zones`. No upstream code ran.
+
+### Two withdrawals, one payment
+
+**For queue progress alone, use the fixed restart.** Tempo's local test stops the withdrawal processor, requests 500,000 units and checks that the portal queue's tail exceeds its head. It restarts sequencer tasks and waits for the head to reach the old tail. Identifying the payment requires another observation.
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/crates/zones/node/tests/it/restart_e2e.rs#L177-L262
+
+1. **Generate.** After `first_seed` funds eight accounts, suppose two `parallel_driver_withdraw` processes pick the same recipient and 500,000 units each. They lease different funded senders and call the zone outbox. The sequencer submits a hash chain to the base chain (L1). A separate processor supplies the withdrawal data for payment (`main.rs:60–64,215–241,452–478,505–523,917–939`, repository `crates/zones/sequencer/src/withdrawals.rs:1–20`).
+2. **Record A then B.** On a successful receipt each driver appends transaction hash, block number, sender, recipient and amount under a file lock. Other processes can read `/state/ledger.jsonl` on the workload volume even if a driver stops during its subsequent 90-second payment poll. That poll feeds `assert_sometimes!` (`main.rs:78–85,524–549,878–898`, `ledger.rs:88–101,154–175`, `docker-compose.yaml:166–181`).
+3. **During faults.** `anytime_consistency` samples up to 16 settled transfers and withdrawals. It checks zone receipt status and height, skipping failed calls. Neither establishes L1 payment (`checks.rs:21–24,85–146,162–179`).
+4. **After faults.** `eventually_settled` counts successful portal `WithdrawalProcessed` events from genesis by **recipient and amount**, consuming one per recorded withdrawal. Nodes must agree on the hash at the highest observed tip and reach every recorded zone transaction's height. The SDK assertions use the last complete poll in a 300-second retry window. If none completed, the command returns an error. `finally_ledger` repeats settlement and compares one zone node's balances with its transfer logs (`checks.rs:199–283,297–324,432–458`, `main.rs:1071–1089`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/xtask/zones-antithesis/src/checks.rs#L338-L407
+
+**Prediction.** If the last complete poll at timeout sees only A paid, the assertion reports B missing. Interrupt A's driver between receipt and append. Now B alone consumes A's payment and the withdrawal assertion passes. Tempo's tests for torn lines and record round trips leave this pairing unchecked (`ledger.rs:222–293`).
+
+### Challenge the check before scheduling faults
+
+**Proposed local control.** Have the verifier retain both receipts independently. Derive each `senderTag` from sender, transaction hash and `WithdrawalRequested` fallback nonce. The portal emits that tag on payment. Accept two matching full payments. Require the interrupted case to flag B. Tempo's separate latency tracker uses tags but measures only the first installment and forgets pending requests on restart (repository `crates/zones/checker/src/latency.rs:23–37,51–78`, `crates/zones/contracts/src/runtime/tempo/ZonePortal.sol:1736–1746,1767–1781`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/crates/contracts/src/zones/zone_portal.rs#L819-L852
+
+**What hosting adds.** Local Compose starts three sequencers with two required for settlement, an RPC follower and one development L1 without consensus. Once the follower reaches height 5, the workload waits for commands. Tempo expects Antithesis to steer SDK choices, schedule commands and use coverage to explore faults. Nodes and provisioning tools carry instrumentation for thread pauses. The workload commands lack it. The local setup supplies no such pauses or schedule replay (`docker-compose.yaml:1–10,45–61`, `scripts/workload.sh:7–20`, `README.md:6–9,38–67`, `Dockerfile:1–3,45–78`, `main.rs:1091–1121`).
+
+The image publication workflow pins node and workload digests in a tagged configuration image. It schedules no campaign. I found no matching hosted trace or agent handoff.
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/.github/workflows/antithesis-zones.yml#L86-L140
+
+**Proposed handoff.** Have an explorer vary a node pause during settlement and return the host replay reference if available, exact images and configuration, command choices, pause and recovery order, raw ledger, receipts, portal events, poll heights and first failing assertion. The ledger alone cannot replay that order. Have the verifier replay on the same build and investigate the first divergence. Assign a recovery fix to one writer only if complete observations confirm the missing payment after healing. Have the verifier retain the case and repeat both controls after integration.

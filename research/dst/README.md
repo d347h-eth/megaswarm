@@ -190,6 +190,8 @@ At the pre-series ancestor, inspect `contrib/antithesis/README.md`, `contrib/ant
 
 ### DST-15 — Antithesis and multi-node zones
 
+**Complete.** [Check whether one payment can satisfy another request](tempo.md#dst-15--antithesis-and-multi-node-zones) when a driver loses a confirmation. The example is derived from source. No matching hosted trace was found.
+
 At the pre-series ancestor, start with `contrib/antithesis/zones/README.md`, `xtask/zones-antithesis/src/ledger.rs`, `xtask/zones-antithesis/src/checks.rs` and `.github/workflows/antithesis-zones.yml`. Trace where the system records expectations across processes and which components the platform controls. Which claims would ordinary local execution leave open? Identify what evidence an agent would need back from a hosted failure.
 
 ## Goempo
