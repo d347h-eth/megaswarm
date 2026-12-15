@@ -13,7 +13,7 @@ Use the prompt below for a study. Substitute the desired ID. Implementation stud
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
 ```text
-Read research/dst/README.md in Megaswarm. Take DST-02 only. Follow the
+Read research/dst/README.md in Megaswarm. Take <open DST ID> only. Follow the
 shared instructions and project section. Use the pinned local source first.
 Lead with a simulator design choice another swarm faces. Which project
 requirement favors this choice? Change that requirement and explain
@@ -64,6 +64,8 @@ Start with `TIGER_STYLE.md`, `bin/nanocode-sim/src/executor.rs`, `bin/nanocode-s
 
 ### DST-02 — Worker claims, takeover and child agents
 
+**Complete.** [Test a delayed acknowledgment on either side of takeover](nanocode.md#dst-02--worker-claims-takeover-and-child-agents). The seed 34 sequence is calculated from source. No matching run trace was found.
+
 Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` and `bin/nanocode-sim/src/board_steer.rs` with `crates/core/board-fold/src/stage.rs` and `crates/core/board-fold/src/lib.rs`. Follow a lapsed claim or stale worker through the simulator and real state transitions. Find what the judge can detect about lost, repeated or late results and which detached effects escape it.
 
 ### DST-03 — How the simulator becomes a development gate
@@ -71,6 +73,10 @@ Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` a
 **Complete.** [Choose what a focused simulation can decide](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) and verify that a planted defect triggers the intended check. The plans are source-derived. No matching failure trace or full run was found.
 
 Read `AGENTS.md`, `scripts/check`, `bin/nanocode-sim/sweep.sh` and `bin/nanocode-sim/cfo.sh`. Trace one new invariant through a passing scenario, a deliberately broken variant, seed retention and the full release check. The surveyed default table contained 175 pass rows and 848 canary rows before runtime filtering and discovery. Reconcile declared checks with checks selected and actually run. Explain how focused checks keep agent iteration affordable.
+
+### DST-39 — Partitioned claims and renewal under a capacity limit
+
+Trace a short lease or a delayed renewal in `bin/nanocode-sim/src/board_shards.rs` using the seeds in `bin/nanocode-sim/cfo.sh:251-256`. What progress can the judge establish across partitions when the simulator limits how many claims lapse? How would a reviewer distinguish a capacity violation from work that needs more time to finish?
 
 ## TempoLang
 
@@ -222,11 +228,17 @@ Inspect `src/dst.rs`, `src/main.rs`, `src/pool.rs` and `src/bandit.rs`. Follow a
 
 ### DST-21 — Candidate acceptance in the MEV example
 
+**Complete.** [Check that replay reached the last event that could change the score](nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). The interruption is a prediction from source. The shallow clone lacks the configured base ref and a matching campaign trace.
+
 Read `examples/mev/engine/src/dst/mod.rs`, `examples/mev/engine/src/dst/fault_world.rs`, `examples/mev/engine/src/dst/pipeline_dst.rs` and `examples/mev/target_v2/evaluate.py`. Trace which checks actually run before ranking. The inspected evaluator names `smoke_calm`. Compare its scope with the other available pipeline and adversarial scenarios. What prevents an agent from earning a higher score by evading work the simulator never reaches?
 
 ### DST-22 — Cross-chain simulation in the HL-MEV example
 
 Inspect `examples/hl-mev/engine/src/dst/hl_dst.rs`, `examples/hl-mev/engine/src/cross_chain/dst.rs` and `examples/hl-mev/target/evaluate.py`. Determine how events in one simulated system affect another. Identify what is shared across components for reproducibility and which invariants span them. Verify whether the candidate evaluator invokes either harness. Limit the study to test design.
+
+### DST-38 — Slot deadlines and pending work
+
+At the Nanoevolve revision above, follow `run_slot_dst` in `examples/mev/engine/src/dst/live_pipeline_dst.rs` into `LiveSlotDriver::advance_to` in `examples/mev/engine/src/landing/live_loop.rs`. How can a verifier distinguish simulated delay, late or skipped work and work actually completed before the deadline? Identify the observation an agent must return to demonstrate a scheduling repair.
 
 ## Nanorust
 

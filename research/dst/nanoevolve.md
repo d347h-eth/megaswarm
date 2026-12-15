@@ -57,3 +57,66 @@ For a digest mismatch, keep the revision, binary, seed index and tick count. The
 For the two-job test, have an independent verifier retain the build and manifest, planned IDs, edits, completion order, costs and expected parent. Reconcile each launch and each evaluator invocation, including retries, against the recorded verdicts. Deliberately omit the timeout from a copy of the results and require the verifier to name the missing ID.
 
 Give one controller writer the shortest reproducible violation of the agreed reuse rule. Keep the judge with the verifier. Require the original case, the no-edit control and detection of the omission after integration. If the rule is unclear, withhold the patch from later workers until the project owner decides.
+
+## DST-21 — Candidate acceptance in the MEV example
+
+**Can a swarm rank a verified output?** Our synthesis is to require evidence that the evaluator reached every event that could change the score. A later event can cancel credit for an already verified result. Withhold the patch from other writers until an independent verifier can establish where each replay ended.
+
+**When is a smaller check enough?** To catch an implementation that always skips work, give it one input with a required output and one where an empty answer is correct. Count allocations around those calls if that is the contract. Add a simulated history when a rollback or reload can change the next answer. If the full suite would crowd out independent review, reserve wider seed sweeps and additional ledger checks for finalists. Keep checks that could reverse the ranking in every comparison.
+
+Static review, December 15, 2026. No upstream code ran. Paths start at `examples/mev/` unless marked as repository paths. Bare Rust filenames are under `engine/src/dst/`. The shallow clone lacks the manifest's base ref `mev-tigerstyle-v2` (`target_v2/nanoevolve.json:1–12`). This traces the files at the pinned revision.
+
+https://github.com/nanocodexyz/nanoevolve/tree/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev
+
+### What must pass before scoring?
+
+The task requires all 11 historical cases and allocation-free planning (`target_v2/task.md:3,16`). The evaluator checks four release commands in order. On a nonzero return it reports `ok=false`, stage `test`, `dst`, `alloc` or `build`, and score zero. The reporter exits zero. It never checks how many tests ran.
+
+1. **Strategy tests.** The `strategy` substring selects a planted ten-step result, an empty result and allocation checks. One latency test times a synthetic graph. The real snapshot benchmark is ignored (`engine/src/strategy/mod.rs:979–1050,1081–1120,1411–1416`).
+2. **Pipeline smoke test.** `smoke_calm` requests 60 ticks with seed 1. Traffic continues with reorgs, outages and reloads disabled. The assertion requires zero violations. An empty plan skips route replay and creates no attempts for the safety checks (`pipeline_dst.rs:95–136,773–776,2393–2398,2442–2449,2599–2606`).
+3. **Allocation tests.** `pipeline_alloc` checks that a deliberate allocation registers. Its chaos tests require zero violations and zero allocations on the calling thread inside `on_block` and `decide`. Seed 7 requests 300 ticks with the ledger and requires plans, routes and a reorg. Seeds 1–4 request 150 ticks each without the ledger and require routes **in aggregate**. Neither requires a receipt.
+4. **Binary build.** `check` stops here. Baseline `prepare` and candidate `eval` both request all 11 cases. Optional `quick` takes the first four and `holdout` selects six other fixed cases (`target_v2/scenarios.json:5–215`, `target_v2/holdout.json:5–110`, repository `src/engine.rs:388–405`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/target_v2/evaluate.py#L10-L72
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/tests/pipeline_alloc.rs#L53-L89
+
+### Which defects can the tests see?
+
+**A selected negative control.** Three DST test names also contain `strategy`. They exercise validation, corrupt reloads and a planted fault in a separate model. On seed 21, ten scripted ticks advance the virtual clock, run the model and check invariants. The test requires a recorded success, corrupts the active strategy and demands exactly `StrategyInvalid` (`mod.rs:51–75,278–295,658–683,721–726,776–781`, `fault_world.rs:970–979,1541–1549`, `engine_sim.rs:1093–1099`).
+
+**The candidate pipeline.** Each tick draws faults. A cluster outage freezes progress. Otherwise the simulator delivers blocks or a replacement branch, polls a parameter file and calls the real planner. It checks restored state, receipt count, routes and decisions. Parameters start at defaults and reload from generated files. The backtest reads the worktree parameters. The planner and simulated world share arithmetic from editable `engine/src/venues/mod.rs:29–59`, so agreement can preserve the same error (`pipeline_dst.rs:551–561,763–775,1141–1153,1670–1727,1815–1822,2079–2106,2121–2158,2308–2335`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/dst/pipeline_dst.rs#L2203-L2236
+
+**Available separately.** A 16-seed chaos test requires all 4,000 ticks and some sends. Another test increments the engine nonce after 20 clean ticks with calm seed 3. Expect `Inv::Nonce` because the count exceeds the world's receipts by one. Any violation passes the test (`pipeline_dst.rs:2329–2332,2691–2699,2711–2724,2743–2746`).
+
+The filters also omit the slot driver tests and the 1,024-seed adversarial suite. The latter checks fault counts, accounting and false confirmations across 48 scheduled slots per seed. A simulated RPC stall skips a slot. Only four seeds use the disk ledger (`live_pipeline_dst.rs:485–519`, `adversarial_dst.rs:116–128,303–313,958–970,1010–1014`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/dst/adversarial_dst.rs#L1048-L1088
+
+### How could incomplete work score higher?
+
+**Source-derived counterexample.** Suppose replay reaches the recorded trigger. A local virtual machine verifies one proposed result. A later transaction would reduce that row's positive score to zero. If execution fails before its callback, `replay_block` returns an error. The caller ignores the return value and scores the events already received. The row can still carry `verified=true` and the positive score (`engine/src/state/replay.rs:105–148`, `engine/src/main.rs:166–178,337–375,506–552`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/main.rs#L562-L638
+
+An absent trigger or two unsuccessful child exits yield a zero row. A subprocess timeout raises an exception. The evaluator takes the first row from each successful output without matching its name, sums `auction_eth` and reports `ok=true` even with error rows. Verification count and median planning time are metrics.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/target_v2/evaluate.py#L64-L102
+
+**What might stop it?** Nanoevolve checks the copied harness and scans the diff for forbidden strings and lost test markers. Staging reverts edits under the in-repository target directory, even though the manifest lists its parameters as editable (`target_v2/nanoevolve.json:4–8,30–39,99–105`, repository `src/worktree.rs:86–109`, `src/guard.rs:79–125`, `src/config.rs:335–340`).
+
+A prospective leader repeats ordinary `eval`. One matching score can end confirmation. A reviewer can veto it. Eligibility requires `ok` and an audit mark below one, defaulting to zero. None of those checks requires a successful replay summary (repository `src/config.rs:103–113`, `src/evaluate.rs:201–235,290–315`, `src/engine.rs:238–247,278–297`, `src/db.rs:150–153`).
+
+**Team instructions and reports.** The team requires separate review of judge changes and bars ranking partial runs against complete ones. Its older `mevsim` report describes a score inflated by omitting unseen competition (`README.md:21–32,49–59`). I found no saved v2 replay or candidate ledger showing this interruption or an affected winner.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/AGENTS.md#L15-L23
+
+### Proposed handoff
+
+Give one evaluator maintainer the shortest recording with the trigger and decisive later event. Keep the judge separate from candidate writers. Have a verifier retain the candidate and evaluator revisions, binaries, parameters, executor, case IDs, block hashes, cached state and recorded RPC responses. Require one fresh result per case, the trigger observation, every transaction executed and the final gas check against the header. Recompute from the exact verified output.
+
+Reject the interrupted run even if every row says verified. Keep a complete zero-result case eligible. Withhold ranking until both controls work and rerun the full comparison.
+
+For a simulator failure preserve the configuration, seed, tick budget and allocation probe. Repeat the detailed run and compare prefix hashes to locate the first differing tick. Retain the smallest failing prefix, named violation and clean control. The standalone command derives suite seeds and uses `small()`, so its defaults cannot reproduce the allocation tests (`pipeline_dst.rs:2017–2025,2238–2263,2521–2543,2563–2571`, `engine/src/main.rs:226–255`).
