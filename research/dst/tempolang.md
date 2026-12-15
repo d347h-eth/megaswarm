@@ -134,6 +134,46 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 **Proposed handoff.** Keep the judge with a verifier who records the revision, build, arguments and first failure code. Set argument 9 to the receiver index plus one for an `X` record with time, view, parent and first missing view (258–263, 1145–1153, 1709–1719). Require code 13 and the matching record for a refusal claim. Extra sends consume random draws. If mode 2 misses the gap, ask the explorer for a fixed sequence of deliveries that reaches it in both modes. Capture the request, reply and vote times. Assign the first missing action to its owner. The verifier should check timely retrieval through the integrated validator and repeat the control. We found no agent handoff.
 
+## DST-07 — Storage and restart histories
+
+**Which state may come back?** When a project promises durability on acknowledgment, record that acknowledgment and the next pending changes outside the restarting process. Require **all reads to fit one legal state**. Demanding the newest value everywhere can reject a legitimate rollback. Letting each key roll back independently can accept half a commit.
+
+We traced a failure reported in TempoLang's ledger through the code at `2bf936ba925554f72f92a017c396aa3cfaeee8b7`. We ran no upstream code. Driver filenames refer to `src-tl/store/drivers/`.
+
+### Block 2 acknowledged, block 3 in flight
+
+TempoLang reports recovering block **0** with a planted error. The retained `crash_kept_ack_nosync` case runs `sh tests/store/crashmc.sh 1 6 2 1 0 8 3 64 0 0 6 1 3` on the edited copy. This selects seed 1, six blocks and a path that keeps unfinalized changes in memory (`tests/store/crashmc.sh:7–16`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/TYPES_LEDGER.md#L629
+
+1. **Record the acknowledgment.** At block 2 the driver drops the unfinalized layers, commits from staging and records 2 when finalization returns. The edit skips syncing both copies of the write-ahead log record. While finalizing block 3 the driver allows recovery to 2 or 3 (`v2_dst.tl:980–992,3712–3718,3746–3783,3794–3800`, `src-tl/store/v2_wal.tl:516–523,537–564,629–648`).
+2. **Interrupt a write.** Before each write or sync, the simulated disk sends a separate process the operation, bounds, durable image changes and pending writes. Pending writes can land whole, stop at a 512-byte sector boundary or disappear. The checker tries every combination in issue order up to three writes and 64 combinations. At point 16, before a 4,096-byte write at offset 16,384, five writes are pending. The first sample loses all five (`src-tl/store/simdisk.tl:52,609–625,668–695`, `v2_dst.tl:3382–3444,3596–3638`).
+3. **Reopen.** A fresh child applies that outcome. With no record to replay, `v2w_open` succeeds. Block 0 fails the range check before any root comparison. For a legal block the checker compares its root, account and slot reads, then the root after staging a probe. The parent process receives separate model snapshots for each block. An in-memory trie computes both expected roots from the writes (`v2_dst.tl:489–543,2792–2811,2932–2965,3172–3200,3327–3363,3677–3686`, `src-tl/store/v2_wal.tl:1611–1640,1827–1836`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/store/drivers/v2_dst.tl#L3095-L3162
+
+### Which checks need simulated power loss?
+
+The team reports 3,381 recoveries at 184 crash points for the broader default workload, including interruptions during recovery (`src-tl/tests/crashmc.run:1–10`, ledger above).
+
+**Known regression.** Two opens of a real file without intervening blocks suffice for the metadata bug fixed in `b1dd9c68`. One case expects the second open to fail before the timed process kills begin. Another restores the same defect and interrupts creation on the simulated disk (`docs/BUGS.md:301`, `tests/store/v2_kill.sh:70–94`, `tests/bugrev/v2_meta_reopen.rev:1–13`, `tests/bugrev/crash_meta_reopen.rev:1–14`).
+
+**Known replay target.** The nonce database test reloads a checkpoint and targets epoch R. Canary 3 stops log replay at R−1. The height check accepts that shortened target. The independent read check still expects a nonzero value for key 512 × R, first written at R. The retained test requires exit 1 alone. The seed leaves forked reader timing uncontrolled (`src-tl/tests/ndb_dst.tl:34–36,58–96,150–188,357–370,474–505`, `src-tl/tests/ndb_dst.run:15`, `scripts/test.sh:638–656`).
+
+**Rollback and restart.** After a revert, `state_dst.tl:6–14,234–273,303–345` rebuilds arrays from the operation log and compares reads, incremental roots and full roots. The wrapper checks genesis, capacity and five mutants separately (`tests/store/state_dst.sh:24–42`). To check if workers rebuild the right root, `r3_dst.tl:6–18,38–47,2150–2162` restarts them over a fresh model snapshot. Canary 90 keeps a stale one, though even a timeout satisfies its nonzero exit check (`tests/store/r3_dst.sh:346–363`).
+
+**What supplies the answer?** The record table test copies state per pending block (`v3_rt_dst.tl:1–15`). For stored pages and logs, `v2g_dst.tl:7–28` uses a model. Two other drivers trust v2 itself for batched reads and roots (`v3_pf_dst.tl:1–15`, `v3_r3p_dst.tl:1–15`). Even after simulated crashes `sd_batch_dst.tl:1–12` checks batches against individual reads on the same device. All can miss errors shared with their reference.
+
+### What qualifies for a repair?
+
+The crash driver divides points across processes, each stopping checks at its first failure. For this case `bugrev` requires a changed copy, nonzero exit and the named range error with 0 recovered, but accepts other point numbers and write outcomes. It requires one verdict per selected case (`v2_dst.tl:2596–2603,3657–3665,4007–4022,4241–4244`, `tests/bugrev/run.sh:161–185,283–300`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/crash_kept_ack_nosync.rev#L10-L13
+
+Our [earlier review](../2026-12-14-git-history.md#2-tempolangs-tests-also-need-tests) found compilation stopped a different mutation before its two-step comparison with a reference map could demonstrate the expected root disagreement (`tests/bugrev/xe_seam_noacc_cc_refck.rev:17–22`, `src-tl/tests/refck_d3xe.tl:18–26,69–76`). Upstream directs agents to run affected checks (`AGENTS.md:7–12`). We found no full trace or agent handoff for the reported storage failure.
+
+**Suggested handoff.** Preserve the revision, compiler, edit, command, lane count and failure line. Have the verifier retain the model and match the phase, bounds and lost writes on replay. Give a confirmed early acknowledgment to the log owner. Require the integrated build to retain block 2 or 3 and the planted variant to lose both again. Restoring sync can renumber operations. The simulated device syncs when the caller waits for completion. Use a file-backed test for actual sync timing, directory persistence or concurrent merges. For errors confined to memory, check reads before restart. The team reports that this caught a defect the crash enumeration missed (`src-tl/store/v2_wal_sim.tl:79–107`, `docs/DISK_NODE.md:486–489,499–513`).
+
 ## DST-40 — Reference-supplied inputs in live simulation
 
 **Who must choose the input?** With an unused hash and an empty slot, one fixed call tests the 300-second expiry boundary. If early rejections block exploration of later effects, let the reference supply a valid argument. Credit the candidate for what it does with that argument. If selecting it matters, test the candidate's caller separately.

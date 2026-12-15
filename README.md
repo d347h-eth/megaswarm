@@ -67,7 +67,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
 
-- **TempoLang** — [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories)
 - **Tempo** — [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)
 - **Nanoevolve** — [DST-22 Cross-chain simulation](research/dst/README.md#dst-22--cross-chain-simulation-in-the-hl-mev-example)
 - **Nanorust** — [DST-37 Cache isolation](research/dst/README.md#dst-37--cache-isolation-for-concurrent-clients)
