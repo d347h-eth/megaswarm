@@ -76,6 +76,8 @@ Read `AGENTS.md`, `scripts/check`, `bin/nanocode-sim/sweep.sh` and `bin/nanocode
 
 ### DST-39 — Partitioned claims and renewal under a capacity limit
 
+**Complete.** [Check who held the slot when a worker renewed](nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit) before assigning a capacity fix. The cap applies per partition. Both partitions share one lapse budget in the calculated example. No matching run trace was found.
+
 Trace a short lease or a delayed renewal in `bin/nanocode-sim/src/board_shards.rs` using the seeds in `bin/nanocode-sim/cfo.sh:251-256`. What progress can the judge establish across partitions when the simulator limits how many claims lapse? How would a reviewer distinguish a capacity violation from work that needs more time to finish?
 
 ## TempoLang

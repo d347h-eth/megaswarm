@@ -135,3 +135,42 @@ The Rust gate rejects nonzero exits on pass jobs. A single canary batch with exi
 **Saved evidence.** `r2.log:11-19` reports 64 ordinary passes, eight with `--twice` and two mutations caught by 5 and 14 seeds for `backend_facts`, now rejected. The log identifies no build revision. No full run or agent speedup is established.
 
 **Applying the principle here.** Give one writer a reproducible unmutated failure and the inbox code. The reviewer keeps the judge fixed and checks for the answer followed by the late addendum on both builds. Edits can change the order under the same seed. For a repair that preserves this sequence, require the original answer to survive and the planted replacement to fail specifically in `WaitRead`.
+
+## DST-39 — Partitioned claims and renewal under a capacity limit
+
+**Which claims compete for the same slot?** A fixed history can settle the renewal rule. Let a claim lapse, fill its slot with another task and try to renew. Repeat with the other task in a different partition. Nanocode should refuse only the first renewal. A global limit would require checking both partitions together.
+
+**Can the queue drain?** Keep the router and committers when queueing can consume a lease. Limiting injected delays makes completion cheaper to check. If progress under sustained overload matters, keep that pressure and measure completions per partition during the fault.
+
+Static review, December 15, 2026. I calculated the inputs from source. The event orders are proposed controls. No simulator ran. Simulator paths start at `bin/nanocode-sim/src/` and fold paths at `crates/core/board-fold/src/`.
+
+### What the pinned seeds still exercise
+
+**Seed 1795200002000022054.** A source comment attributes deadline exhaustion to 137 tasks with 2.4 s leases and a 40% lapse probability. At this revision I get 137 tasks, 33 writers and two partitions with one slot and one committer each. With batches of one, the minimum lease raises the draw from 1,045 ms to `4 × 33 × 11 + 2 × 6 = 1,464` ms. The lapse probability is 37.7885%. The simulator budgets a quarter of the 120 s deadline for `floor(30,000 / (1,464 + 6)) = 20` deliberate delays across both partitions. Queueing can cause additional lapses (`rng.rs:1-56`, `board_shards.rs:262-343,562-621,1003-1033`).
+
+https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nanocode-sim/src/board_shards.rs#L262-L343
+
+1. **Schedule.** The seeded executor advances time when idle. One foreground task polls ready writers in list order. They pick from the merged index and write to the task's partition. The in-memory log can fail reads or report errors before or after append. Real storage latency remains untested (`executor.rs:195-249`, `board_shards.rs:411-452,484-520,678-719,729-758,944-952,1156-1196,1595-1641`, `crates/core/sync/src/in_order.rs:79-97,114-124`).
+2. **Delay.** Suppose `agent:w2` first wins `t0` with budget left. Its first lapse draw, 357,737, falls below 377,885. It sleeps 1,465 ms, then renews with the old claim ID. If `t2` now holds partition 0's slot, renewal should get `Full`. A held `t1` in partition 1 alone leaves room. Takeover of `t0` invalidates the old claim ID before the capacity check (`board_shards.rs:906-910,994-1039`, `crates/runtime/board/src/shards.rs:64-80,211-224,252-256`, `crates/core/partitions/src/lib.rs:64-87`, fold `stage.rs:34-45,76-81`, `lib.rs:629-635,690-699,738-766,952-1005`).
+3. **Plant the defect.** `renew_ignores_cap` skips the room check. On replay the judge detects lapse at the partition's running maximum timestamp, applies the renewal and checks the fold's count. With `t2` held, expect a violation naming two live claims in partition 0. The judge also rejects a logged `Full` below capacity (`board_shards.rs:122,153,1281-1315,1635-1658`).
+
+https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/lib.rs#L690-L699
+
+### What can escape the judge?
+
+**An unlogged refusal.** The committer can return `Full` after a rescan without appending. Writers record claim replies but discard renewal errors. Failed checks also discard replay counts. Zero `renews_full` cannot rule out refusals (`crates/runtime/board/src/lib.rs:315-345`, fold `group.rs:127-165`, `board_shards.rs:1003-1051,1389-1419,1666-1669`).
+
+**An unchanged count.** Seed `156486433204944099` now raises 218 ms to 1,380 ms for 31 writers. Every claim carries the same cap, including `t1`'s. Only tasks labeled `pool=lent` count toward it. If labeled `t0` holds the sole slot in partition 1, renewing `t1` there after lapse should fail. Since `t1` lacks that label, accepting it leaves the count at one. The count check misses it (`docs/board.md:30-34`, fold `lib.rs:95-107,738-766`, `board_shards.rs:53-54,562-621,994-999,1291-1315`).
+
+**A slow partition.** Serial replay skips `Full` claims and renewals and strips claim caps before comparing IDs, phases, attempts, ranks and ready order. A pass requires the planned task count and every visible task finished. This allows uneven progress across partitions. Writers start no new iteration past 120 simulated seconds. If the next timer lies beyond 180 seconds when idle, the run ends with a message citing 120. That cutoff and a stuck run bypass row checks (`board_shards.rs:911-921,1198-1238,1429-1477,1561-1572,1640-1657`).
+
+### How to replay a disputed renewal
+
+```text
+NC_SHARDS_TRACE=1 nanocode-sim --scenario board_shards --seed 1795200002000022054 --verbose --twice
+nanocode-sim --scenario board_shards --seed 1795200002000022054 --verbose --mutation renew_ignores_cap
+```
+
+Pin the build and flags. `--twice` repeats a pass and compares verdicts and digests of selected settings and log rows. Repeat failures separately. The trace prints posts and periodic progress. Neither command guarantees the race. The table lists both seeds as pass cases and a separate 40-seed mutation check. Any failure counts as a catch. I found no matching trace or agent handoff (`board_shards.rs:345-359,848-855,923-943,1659-1669,1720-1747,1856-1881`, `bin/nanocode-sim/cfo.sh:251-256,468-469,485`).
+
+Have the verifier capture partition rows and renewal replies separately and reconstruct holders, labels and deadlines **before** renewal. Assign a fold repair only for a reproducibly wrong decision without mutation. If only completion failed, inspect each partition's backlog. To test whether more time suffices, extend the deadline with the same lapse budget and keep the original verdict. The reviewer retains the case and accepts a repair only after seeing the corrected decision and the specific planted failure.

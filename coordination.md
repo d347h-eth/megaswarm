@@ -35,6 +35,8 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 Use this when many independent failures are already visible and workers can recognize which one to take next. Workers choose and claim work as they become available. Have a shared check decide which failures still reproduce after integration. The cost shifts to keeping claims distinct, current and recoverable. Keep one owner for a disputed dependency.
 
+If workers share one scarce resource, [check which claims compete for it](research/dst/nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit). A limit of one per partition lets two partitions grant two claims.
+
 Anthropic reports that compiler agents chose their own tasks, claimed them through files synchronized by Git and merged other workers' changes. This worked across many failing tests. Sixteen agents converged on the same Linux build failure when it became the only obstacle. The report provides scale (nearly 2,000 sessions, just under $20,000) but no solo control or evidence of automated readiness checks.
 
 https://www.anthropic.com/research/building-c-compiler

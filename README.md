@@ -67,7 +67,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
 
-- **Nanocode** — [DST-39 Partitioned claims](research/dst/README.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit)
 - **TempoLang** — [DST-06 Protocol simulations](research/dst/README.md#dst-06--complementary-protocol-simulations), [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories), [DST-40 Reference-supplied inputs](research/dst/README.md#dst-40--reference-supplied-inputs-in-live-simulation)
 - **Commonware** — [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus)
 - **Tempo** — [DST-11 Existing actors](research/dst/README.md#dst-11--applying-commonware-to-existing-actors), [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)
