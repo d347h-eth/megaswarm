@@ -58,3 +58,41 @@ For this property alone, a worker could fail the second removal in a storage ada
 Fast CI includes an `external` runtime job (`.github/workflows/fast.yml:332–338,587–591`). The saved successful run provides only aggregate outcomes, leaving per-seed execution and agent involvement unverified (Megaswarm `research/evidence/2026-12-14-commonware.json:171–180`).
 
 https://github.com/commonwarexyz/monorepo/actions/runs/49353335305
+
+## DST-10 — Storage fault fidelity and affordable exploration
+
+**Could retry hide the defect?** Commonware's replica must reopen at a consistent commit even when synchronization fails. A retry could repair a stale key index. We would keep production sync, startup and reads in the test. Share only the preparation that precedes the first operation at risk. Give the verifier expected values for each permissible commit before explorers interrupt storage.
+
+**Can the worker name the operation to interrupt?** For a failure deleting old data, start with Commonware's focused test. Both databases already hold all 300 updates. Sync persists the journal, checks its operation root, saves the bitmap metadata and records the new pruning boundary and its digests before deleting older blobs. The test makes every removal fail, requires a database error, restores removals and reopens. Startup finishes pruning. The replica must have the source's operation root and canonical database root, with its lower bound at the requested boundary. This case cannot expose a replica midway through catch-up.
+
+Source review, December 15, 2026, at the DST-08 revision. No upstream code ran. See `storage/src/qmdb/sync/engine.rs:737–759`, `storage/src/qmdb/current/sync/mod.rs:286–298` and `storage/src/journal/authenticated.rs:681–688,1048–1057`.
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/storage/src/qmdb/current/sync/tests.rs#L672-L756
+
+### Where does fault counting start?
+
+1. **Share the histories.** The broader test records both source roots and the written value by log end after each of 300 updates to one key. It prunes and syncs the source, then prepares two replicas in separate forks, each pruned at position 256 and synced. One has 300 updates, the other 280. Each attempt copies its pair of stores into a fresh runner seeded with 42. The snapshot owns the bytes. A test deletes a blob in one fork and finds it intact in the next (`runtime/src/storage/memory/mod.rs:62–67,162–182`, `runtime/src/deterministic.rs:263–273,486–496,2348–2365`).
+2. **Interrupt replica sync.** The test reopens the source **before** arming the counter. Replica journal recovery runs inside sync. For `n` starting at zero, `allow(n)` admits `n` mutations and refuses every later one until disarmed. The wrapper counts creations, nonempty writes, resizes, both sync methods and removals before forwarding them. Reads and opening existing blobs consume no allowance. Sync must fail exactly when the wrapper refuses a mutation (`runtime/src/mocks.rs:1764–1791,1822–1848,1890–1993`, `storage/src/qmdb/sync/engine.rs:263–278`).
+3. **Judge before retry.** With 280 updates and zero allowance, the first mutation never reaches storage. Expect the original log end and 32 copies of byte 23 at the key (round 279 cast to a byte). After each failure the test disarms the counter and reopens. The recovered end must lie between the original and target ends inclusive. Both roots and the lookup must agree with **one** source entry. The canonical root omits the in-memory index. Only then does the test retry and reopen again to check the canonical root. The 280 case must recover strictly between the endpoints at least once (`storage/src/qmdb/current/mod.rs:1208–1232`).
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/storage/src/qmdb/current/sync/tests.rs#L758-L900
+
+### What can reopening change?
+
+Both checks reopen within the same runner. PR 6087 models behavior the storage contract allows. By default each pending write or resize has a 50% chance of deferral per opportunity. A runtime test polls a resize to zero once, drops its future, then writes and syncs four bytes. Across seeds 0–31 it requires both an intact result and a case where four bytes are durable at sync but a later live read fails. That read can advance the pending resize (`runtime/TESTING.md:35–45`, `runtime/src/storage/faulty.rs:166–194,1022–1046`, `runtime/src/storage/iouring.rs:6–22`).
+
+https://github.com/commonwarexyz/monorepo/pull/6087
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/runtime/src/storage/faulty.rs#L3812-L3851
+
+Reopening settles pending mutations, then flushes or discards that blob's unsynced changes together, with equal probability by default. Inspect `logical_blob` first to see what was durable **before** reopen. The refusal sweep cannot tear a write. To model torn writes, configure byte retention and take a crash checkpoint before reopening. A modeled crash drops unapplied work (`storage/TESTING.md:31–35,56`, `runtime/src/lib.rs:1081–1106`, `runtime/src/deterministic.rs:707–714,1098–1107`, `runtime/src/storage/faulty.rs:44–69,809–899`).
+
+Commonware's native Tokio and io_uring tests drop handles and reopen within the process. For a claim about actual process loss, restart against the target filesystem at the same interruption and repeat the checks before retry (`runtime/src/storage/shared.rs:166–212`, `runtime/src/storage/tokio/mod.rs:2914–2932`, `runtime/src/storage/iouring.rs:2569–2587`).
+
+### What did sharing setup save?
+
+PR 5832 reports cutting 716 history builds to three and test time from 18.44 to 5.03 seconds (72.7%) on macOS with Rust 1.100.0, one nextest thread and compilation excluded. The authors report 170 attempts for the current replica and 188 for catch-up in both versions. By the pinned loop's counting rule, 358 attempts include 356 interruptions and two final successes. No per-attempt trace was available to compare fault locations. The timing tells us nothing about agent productivity.
+
+https://github.com/commonwarexyz/monorepo/pull/5832
+
+**Proposed handoff.** Let one runner sweep the allowances. Record the revision, build, replica length, allowance, first refused operation and blob, and the expected and observed values at first reopen. Replay twice with `just test -p commonware-storage test_current_sync_interrupted_persist_is_retried`. If the refused operation differs, resolve that first. Give the writer one reproducible failure. Have a reviewer retain the case, check that substituting the previous commit's value fails before retry, and require intermediate recovery again after repair.

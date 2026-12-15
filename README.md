@@ -69,7 +69,7 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 - **Nanocode** — [DST-39 Partitioned claims](research/dst/README.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit)
 - **TempoLang** — [DST-06 Protocol simulations](research/dst/README.md#dst-06--complementary-protocol-simulations), [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories), [DST-40 Reference-supplied inputs](research/dst/README.md#dst-40--reference-supplied-inputs-in-live-simulation)
-- **Commonware** — [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus), [DST-10 Storage faults](research/dst/README.md#dst-10--storage-fault-fidelity-and-affordable-exploration)
+- **Commonware** — [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus)
 - **Tempo** — [DST-11 Existing actors](research/dst/README.md#dst-11--applying-commonware-to-existing-actors), [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-14 Antithesis state roots](research/dst/README.md#dst-14--antithesis-and-reth-state-root-checks), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)
 - **Goempo** — [DST-33 Delayed certification](research/dst/README.md#dst-33--delayed-certification-in-the-voter), [DST-34 Validator stall](research/dst/README.md#dst-34--reproducing-a-mixed-client-stall-in-the-validator-engine)
 - **Tempoflare** — [DST-18 Storage](research/dst/README.md#dst-18--storage-device-and-reopen-checks), [DST-19 Replay with faults](research/dst/README.md#dst-19--recorded-inputs-plus-simulated-adversity)

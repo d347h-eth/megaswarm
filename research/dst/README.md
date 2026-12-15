@@ -130,6 +130,8 @@ Read `p2p/TESTING.md`, `p2p/src/simulated/network.rs`, `consensus/src/simplex/mo
 
 ### DST-10 — Storage fault fidelity and affordable exploration
 
+**Complete, December 15, 2026.** [Decide when to start injecting faults and what to check before retry](commonware.md#dst-10--storage-fault-fidelity-and-affordable-exploration). No individual traces were available for the 358 reported attempts.
+
 Compare `storage/TESTING.md`, `runtime/TESTING.md` and `storage/src/qmdb/current/sync/tests.rs`. Trace reordered or interrupted writes, what becomes durable and which observations must agree after reopening. PR 5832 reports 358 attempts after sharing preparation. Check copy isolation, the moment fault counting starts and which claims need a real restart. Separate simulated execution savings from agent productivity.
 
 https://github.com/commonwarexyz/monorepo/pull/5832
