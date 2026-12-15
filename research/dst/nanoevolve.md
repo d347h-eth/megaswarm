@@ -121,6 +121,55 @@ Reject the interrupted run even if every row says verified. Keep a complete zero
 
 For a simulator failure preserve the configuration, seed, tick budget and allocation probe. Repeat the detailed run and compare prefix hashes to locate the first differing tick. Retain the smallest failing prefix, named violation and clean control. The standalone command derives suite seeds and uses `small()`, so its defaults cannot reproduce the allocation tests (`pipeline_dst.rs:2017–2025,2238–2263,2521–2543,2563–2571`, `engine/src/main.rs:226–255`).
 
+## DST-22 — Cross-chain simulation in the HL-MEV example
+
+**Did recovery make the next operation possible?** If one system can reverse its half while the other keeps its result, record what each completed. Let the real planner see the outstanding work. Check that the same obligation clears before another operation starts.
+
+To check only whether pending work blocks a new plan, vary one input. A retained test sets the outstanding amount and checks that the planner now returns nothing (`cross_chain/planner.rs:742–770`). Add a shared event queue when the order of completion, reversal and recovery matters. That requires modeling each system's pending requests and replies.
+
+Static review, December 15, 2026. No upstream code ran. Paths start at `examples/hl-mev/`. Rust paths start at `engine/src/` unless specified.
+
+### What actually interacts?
+
+The two commands share generator and hash code (xoshiro256++ and FNV-1a). Each combines digests in seed order. Their clocks, random streams and state are separate. They exchange no events (`dst/prng.rs:15–28,68–94,98–134`, `dst/hl_dst.rs:83–105,431–439,714–749`, `cross_chain/dst.rs:10–26,147–153,367–400`).
+
+- **`dst`** updates one graph. The harness checks that planned routes avoid halted venues or settled outcomes. A rollback (reorg) reduces the block number without restoring the graph. A nonempty plan counts as executed (`dst/hl_dst.rs:464–469,515–524,555–565,596–598,655–687`).
+- **`hl-eth-dst`** updates both sides from a common random movement. Stale data or latency skips reconciliation, planning and the inventory check even if the harness already counted a reorg. A partial fill scales the result but leaves the full planned quantity unless a reorg intervenes. The harness applies the planner's response without independent confirmation (`cross_chain/dst.rs:147–181,189–194,213–241,285–325`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/hl-mev/engine/src/dst/hl_dst.rs#L655-L687
+
+**Separate stress tests.** In the full-market model a delayed completion or drop affects a shared loss calculation before the next subsystem checks permission. Peak inventory takes the larger of two totals. The adversarial cross-chain model sums covered and outstanding amounts, generates its own entries and calls the recovery planner. Neither 1,024-seed test joins the two commands (`dst/hl_dst.rs:1077–1092,1165–1169,1240–1246,1274–1284,1662–1671`, `cross_chain/dst.rs:522–552,565–595,604–618,906–929`).
+
+### Two plans before the first recovery call
+
+**Team report.** A retained test attributes 263 violations in 5,000 ticks of seed 361 to inventory left open. It requires zero violations and more than one executed plan. The team still warns of breaches on long runs (`README.md:61–72`). The shallow snapshot lacks the original trace or an agent handoff.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/hl-mev/engine/src/cross_chain/dst.rs#L896-L904
+
+**Two-tick predictions from source.** Both digests assume binary64 arithmetic and a direct call to `run_cross_dst_seed(361, …)` with just two ticks. Start with other defaults. Setup consumes 128 draws for nine assets. The reorg rolls are 67 and 5,514 against a threshold of 100 in 10,000. No other fault fires (`cross_chain/types.rs:5–11,329–343`, `cross_chain/dst.rs:40–109,147–230`).
+
+1. **Tick zero.** `scan_all` selects asset zero. The model reverses the Ethereum side after the HyperCore side completes. It charges a cost for immediate compensation and carries no quantity forward.
+2. **Tick one.** The harness skips `plan_inventory_unwind`. The next plan leaves about 0.279 units open. Only inventory above three times the configured limit per asset counts as a violation. Both assertions already hold. Removing the recovery call would leave the predicted per-seed digest `d2d868e89ac8e347` unchanged.
+3. **Change only `eth_reorg_bps` to zero.** The first plan leaves about 0.310 units. Tick one applies the opposite amount before scanning again. Nonzero inventory would block another plan. The draws and verdict match. Now expect one recovery call and digest `79f02ca0f0582786` (`cross_chain/planner.rs:167–217,317–345,356–390,546–566,586–623`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/hl-mev/engine/src/cross_chain/dst.rs#L243-L275
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/hl-mev/engine/src/cross_chain/dst.rs#L300-L385
+
+### Can this regression veto a candidate?
+
+**Standalone evaluator.** The `alloc` filter selects a cross-chain planner test. It skips the regression and both stress tests. The script requests `dst` twice for seeds 0–4, 100 ticks each. It never requests `hl-eth-dst`. The CLI asserts zero violations and the script compares digests. The simulation uses default parameters. Only the scored backtest receives the supplied file (`target/evaluate.py:84–104`, `engine/tests/hl_alloc.rs:306–314,436–455`, `main.rs:57–64,88–108,171–197`, `dst/hl_dst.rs:376–385`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/hl-mev/target/evaluate.py#L23-L61
+
+**Native controller.** The example manifest uses `evaluate` and lacks required `editable`, `evaluator` and `task` fields. Loading stops before evaluation (`target/nanoevolve.json:1–53`, repository `src/config.rs:203–212,293–298`, `src/json.rs:415–419`).
+
+### How to test a repair
+
+**Proposed handoff.** Keep the judge separate from writers as the team requires (repository `AGENTS.md:10,17–23`). Have a verifier retain both two-tick cases, build, settings and each side's outcomes by operation ID. The CLI starts at seed zero and prints the aggregate. On divergence compare draws and inventory at the first differing tick.
+
+In the case that needs recovery, suppress the call. Separately erase the balance without confirmation. Require the judge to reject both even if the second variant admits another plan. If either passes, repair the judge first. Give one planner maintainer the shortest failure that reproduces with enough capacity to recover. Require the integrated build to clear that obligation before admitting more work, retain detection of both defects and pass the full regression.
+
 ## DST-38 — Slot deadlines and pending work
 
 **What must happen before time runs out?** Does the project promise to admit, examine or finish an eligible item? For admission alone, script arrivals just before and at the cutoff. For completion, observe the result for that same item. Vary arrivals, competing work and clock readings around the real polling loop when their order can change which item finishes. A simulated delay can test scheduling policy. Measuring actual latency still takes a timed run.

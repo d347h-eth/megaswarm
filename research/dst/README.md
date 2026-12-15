@@ -260,6 +260,8 @@ Read `examples/mev/engine/src/dst/mod.rs`, `examples/mev/engine/src/dst/fault_wo
 
 ### DST-22 — Cross-chain simulation in the HL-MEV example
 
+**Complete.** [Check whether later work depended on recovery](nanoevolve.md#dst-22--cross-chain-simulation-in-the-hl-mev-example). The two-tick comparison is calculated from source. No trace of the 263 reported violations was found.
+
 Inspect `examples/hl-mev/engine/src/dst/hl_dst.rs`, `examples/hl-mev/engine/src/cross_chain/dst.rs` and `examples/hl-mev/target/evaluate.py`. Determine how events in one simulated system affect another. Identify what is shared across components for reproducibility and which invariants span them. Verify whether the candidate evaluator invokes either harness. Limit the study to test design.
 
 ### DST-38 — Slot deadlines and pending work
