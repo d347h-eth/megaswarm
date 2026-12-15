@@ -28,6 +28,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 - **Counterexamples or stronger verification.** In `methods/adversarial-verification.md` pick the question blocking acceptance.
   - For failures that depend on timing or recovery, [choose between a fixed replay and deterministic simulation testing (DST)](methods/adversarial-verification.md#what-should-the-swarm-simulate).
   - “Did the agent produce the intended state?” covers agent-generated scenarios (Commonware's StateLens prototype).
+  - For a fixed specification, [decide what a proof or compiler check can settle](methods/adversarial-verification.md#when-can-a-proof-settle-acceptance).
   - “Would the protection reject the wrong behavior?” turns historical defects into continuing assignments (TempoLang).
 
 ## Organize the agents
