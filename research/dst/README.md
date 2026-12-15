@@ -354,9 +354,13 @@ https://github.com/commonwarexyz/monorepo/pull/6237
 
 ### DST-28 — TigerBeetle's VOPR as a design reference
 
-Use `research/2026-12-14-swarm-riding.md` §10 and the VOPR discussion in `sources/tempolang/docs/HILLCLIMB.md`. No TigerBeetle clone is in this inventory. Pin the comparator revision if studying code. Compare the original safety and liveness phases with DST-05 and DST-17. Which fault constraints, recovery assumptions and counterexamples transfer? Separate design influence from actual code reuse and evidence of agent use.
+**Complete.** [Keep the required fault in place while testing a fresh request](comparisons.md#dst-28--tigerbeetles-vopr-as-a-design-reference). The seed 123 options are calculated from source. The 2023 repair stall is a team report without a matching trace here.
 
-https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md
+`sources/tigerbeetle` at `7837010de8437bff16dd43953853d638625960f1`
+
+Use `research/2026-12-14-swarm-riding.md` §10 and the VOPR discussion in `sources/tempolang/docs/HILLCLIMB.md`. Compare the original safety and liveness phases with DST-05 and DST-17. Which fault constraints, recovery assumptions and counterexamples transfer? Separate design influence from actual code reuse and evidence of agent use.
+
+https://github.com/tigerbeetle/tigerbeetle/blob/7837010de8437bff16dd43953853d638625960f1/docs/internals/vopr.md
 
 https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
 
