@@ -36,6 +36,16 @@ Reading order was self-reported. The responses cited and applied named evidence.
 
 Two later pilots compared unaided agents with agents using `df22601` or `58df41b`. Six sessions covered a matched pair of assignments and three more diagnosed one hypothetical incident in two turns. Final staffing and acceptance decisions were similar across conditions. In the incident, all three received the same decisive evidence regardless of what they requested. These small exercises showed no clear decision advantage. No underlying assignment ran, so they cannot measure engineering productivity.
 
+### Execution client replay pilot on December 15, 2026
+
+**Both groups chose the same number of repair owners.** Four fresh GPT-6.3-Astra sessions at medium effort each planned a hypothetical client rewrite with 147 flagged blocks. Each variant had one unaided reader and one with Megaswarm at `3dd4742`. Readers could ask up to three questions per round for two rounds. The facilitator supplied only requested evidence from a fixed set. The brief mentioned that a controlled comparison was available.
+
+All four immediately asked which mismatches persisted from verified starting states. When all 146 later flags disappeared, both readers assigned one repair owner. When twelve persisted in two other components, both assigned three owners. The guided reader split review and replay between two more agents. The unaided reader combined those duties under one lead. All four requested the acceptance rule and required uninterrupted replay without state corrections.
+
+Before revealing guide access, the facilitator scored evidence requests, staffing, grouping, reproducible handoff, independent review, clean acceptance, reassignment and capacity planning. Guided and unaided plans scored 7/8 and 6/8 in the first pair, 8/8 and 7/8 in the second. Only the guided plan in the second pair explicitly pinned both revisions. The first unaided plan omitted review and replay limits. Both guided readers reported using [Differential execution](../methods/parallel-implementation.md#differential-execution) before asking questions.
+
+One response per condition cannot establish a reliable advantage. No engineering work ran. A more demanding pilot could omit the hint and let readers discover whether an apparently successful evaluation covered all required work.
+
 ## Evidence attribution review on December 15, 2026
 
 The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
@@ -54,4 +64,4 @@ The [root backlog](../README.md#research-backlog) links to every open item. Star
 
 ### Further adversarial retrieval and selection checks
 
-[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) carries forward the optional pilot, including how to vary the evidence available to each agent.
+[SW-16](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) remains available for a different decision after the [replay pilot](#execution-client-replay-pilot-on-december-15-2026).
