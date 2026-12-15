@@ -150,6 +150,8 @@ Findings go in `research/dst/tempo.md`. Read `research/2026-12-14-git-history.md
 
 ### DST-11 — Applying Commonware to existing actors
 
+**Complete.** [Check whether requests actually competed](tempo.md#dst-11--applying-commonware-to-existing-actors) and whether startup exercised authentication. Both cases are source-derived. No matching run trace or agent handoff was found.
+
 At the pre-series ancestor, inspect `crates/consensus/src/executor/actor/tests/arbitration.rs` and `crates/consensus/src/dkg/manager/actor/tests/startup.rs`. Follow a scheduling or startup question from the test into the production actor. Which capabilities does Commonware supply, which objects does Tempo replace and what would a project adopting the runtime still have to implement?
 
 ### DST-12 — Executor, marshal and restart recovery
