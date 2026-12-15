@@ -34,6 +34,8 @@ Use `coordination.md` to split work, compare Goempo's designated owners with Cur
 
 **Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
 
+For recurring work, [choose the next assignment from measurements](operation.md#choose-the-next-assignment-from-measurements) and [check the evaluator before dispatch](operation.md#protect-the-decision).
+
 **Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. See “Claims, interruptions and recovery” for lost workers and late results.
 
 ## Return an execution strategy
@@ -72,9 +74,9 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
 
-- **Nanocode** — [DST-01 Agent runtime](research/dst/README.md#dst-01--virtual-execution-and-durable-agent-sessions), [DST-02 Worker takeover](research/dst/README.md#dst-02--worker-claims-takeover-and-child-agents), [DST-03 Development gates](research/dst/README.md#dst-03--how-the-simulator-becomes-a-development-gate)
-- **TempoLang** — [DST-04 Differential execution](research/dst/README.md#dst-04--differential-execution-as-a-simulator-oracle), [DST-05 VOPR](research/dst/README.md#dst-05--a-custom-vopr-and-enforced-determinism), [DST-06 Protocol simulations](research/dst/README.md#dst-06--complementary-protocol-simulations), [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories)
-- **Commonware** — [DST-08 Runtime](research/dst/README.md#dst-08--a-reusable-deterministic-runtime), [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus), [DST-10 Storage faults](research/dst/README.md#dst-10--storage-fault-fidelity-and-affordable-exploration)
+- **Nanocode** — [DST-02 Worker takeover](research/dst/README.md#dst-02--worker-claims-takeover-and-child-agents), [DST-03 Development gates](research/dst/README.md#dst-03--how-the-simulator-becomes-a-development-gate)
+- **TempoLang** — [DST-04 Differential execution](research/dst/README.md#dst-04--differential-execution-as-a-simulator-oracle), [DST-06 Protocol simulations](research/dst/README.md#dst-06--complementary-protocol-simulations), [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories)
+- **Commonware** — [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus), [DST-10 Storage faults](research/dst/README.md#dst-10--storage-fault-fidelity-and-affordable-exploration)
 - **Tempo** — [DST-11 Existing actors](research/dst/README.md#dst-11--applying-commonware-to-existing-actors), [DST-12 Restart recovery](research/dst/README.md#dst-12--executor-marshal-and-restart-recovery), [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-14 Antithesis state roots](research/dst/README.md#dst-14--antithesis-and-reth-state-root-checks), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)
 - **Goempo** — [DST-16 Event simulator](research/dst/README.md#dst-16--a-small-go-event-simulator-as-an-acceptance-gate)
 - **Tempoflare** — [DST-17 Host](research/dst/README.md#dst-17--simulated-cloudflare-host), [DST-18 Storage](research/dst/README.md#dst-18--storage-device-and-reopen-checks), [DST-19 Replay with faults](research/dst/README.md#dst-19--recorded-inputs-plus-simulated-adversity)

@@ -6,10 +6,10 @@ Choose an open item that matches the decision you need to make. The [root backlo
 
 ## Take one item in a fresh session
 
-Use the prompt for SW-01 through SW-13. Substitute the desired ID. The checks at the end have separate instructions.
+Use the prompt for an open study. Substitute the desired ID from the [root backlog](../README.md#swarm-research). The checks at the end have separate instructions.
 
 ```text
-Read research/follow-ups.md in Megaswarm. Take SW-01 only. Read the
+Read research/follow-ups.md in Megaswarm. Take SW-03 only. Read the
 relevant current guidance and follow the named evidence. Identify the
 decision a swarm operator could make differently. Trace an actual
 example, look for a failure or counterexample and distinguish team

@@ -6,14 +6,16 @@ The goal is to help an agent design a custom deterministic simulation testing (D
 
 ## Start a fresh session
 
-Start with **DST-01** for a simulator built around agents themselves. **DST-05** and **DST-08** offer contrasting approaches to owning the simulation environment. Pick one item per session. The implementation studies can proceed independently. Keep the comparative work and guidance for the end.
+Pick one open item from the [root backlog](../../README.md#deterministic-simulation-testing-dst). The implementation studies can proceed independently. Keep the comparative work and guidance for the end.
+
+Completed studies cover [Nanocode's interrupted turns](nanocode.md), [TempoLang's VOPR](tempolang.md) and [Commonware's checkpoint recovery](commonware.md).
 
 Use the prompt below for a study. Substitute the desired ID. DST-01 through DST-25 cover nine local projects. DST-26 through DST-29 are related comparisons. The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
 
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
 ```text
-Read research/dst/README.md in Megaswarm. Take DST-01 only. Read the
+Read research/dst/README.md in Megaswarm. Take DST-02 only. Read the
 shared instructions and the matching project section. Use the pinned
 local source first. Trace one concrete path from input to verdict and
 replay. Explain the design rationale, tradeoffs, evidence, limits and
