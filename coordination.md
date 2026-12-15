@@ -85,6 +85,16 @@ Share the objective, applicable constraints, exact starting revision, allowed in
 
 **Complementary work.** Share confirmed facts, interface decisions and coverage boundaries. Alert a worker immediately if a change invalidates its assignment. Goempo describes direct requests. Cursor's February workers communicated through the planner. Our adaptation for decisions affecting multiple groups is to escalate to their common planner and return the resolution only to affected workers.
 
-**Competing ideas.** To obtain independent starts, give each writer the same baseline and criteria without sibling solutions. To build on progress, disclose an audited parent, its measured limitations and selected prior attempts. Record the common ancestry. Check the actual starting tree and prompt before claiming independence. Nanoevolve's rewrite can omit the list of attempts while retaining earlier lessons. See “When agents should build on each other” in `methods/competitive-implementation.md`.
+**Competing ideas.** To obtain independent starts, give each writer the same baseline and criteria without sibling solutions. To build on progress, disclose an audited parent, its measured limitations and selected prior attempts. Record the common ancestry. See “When agents should build on each other” in `methods/competitive-implementation.md`.
 
 **Critique and repair.** Give the critic the artifact, criteria and direct observations. Return the failed criterion and a witness to the writer. A scenario author may need the last stage reached to repair a setup. Keep the verdict logic outside the author's control and reserve any final withheld cases. Once a case informs a repair, count it as known. See “Adapt the loop” in `methods/generator-evaluator.md` and “Did the agent produce the intended state?” in `methods/adversarial-verification.md`.
+
+### What should the next round inherit?
+
+**Who needs the correction?** Send an isolated failure and the reviewer's reason directly to one writer. If the failure exposes a gap in the shared criteria, have the decision owner confirm the rule and an independent reviewer check that the judge catches the violation. Give every worker the corrected requirement, including those starting independently.
+
+**Could the explanation bias discovery?** Give a fresh investigator the symptom while withholding the proposed cause. Check the actual starting tree, prompt and shared notes before claiming independence. Rejecting a patch can still leave its author's advice in the next prompt.
+
+**What would justify another try?** Keep the original revision, workload and full verdict. Before discouraging another attempt, have a reviewer check whether the reason for rejection still applies. When a new baseline, changed check or counterexample undermines that reason, the lead retires the advice and updates pending prompts.
+
+See [how prompts can lose a reviewer's reason and why a team revisited a rejected change](research/2026-12-15-inherited-knowledge.md).
