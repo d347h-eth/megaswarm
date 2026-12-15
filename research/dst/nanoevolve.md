@@ -120,3 +120,41 @@ Give one evaluator maintainer the shortest recording with the trigger and decisi
 Reject the interrupted run even if every row says verified. Keep a complete zero-result case eligible. Withhold ranking until both controls work and rerun the full comparison.
 
 For a simulator failure preserve the configuration, seed, tick budget and allocation probe. Repeat the detailed run and compare prefix hashes to locate the first differing tick. Retain the smallest failing prefix, named violation and clean control. The standalone command derives suite seeds and uses `small()`, so its defaults cannot reproduce the allocation tests (`pipeline_dst.rs:2017–2025,2238–2263,2521–2543,2563–2571`, `engine/src/main.rs:226–255`).
+
+## DST-38 — Slot deadlines and pending work
+
+**What must happen before time runs out?** Does the project promise to admit, examine or finish an eligible item? For admission alone, script arrivals just before and at the cutoff. For completion, observe the result for that same item. Vary arrivals, competing work and clock readings around the real polling loop when their order can change which item finishes. A simulated delay can test scheduling policy. Measuring actual latency still takes a timed run.
+
+Static review, December 15, 2026. Paths below start at `examples/mev/engine/src/` unless specified. Use `rg -a` for `landing/live_loop.rs`, which contains NUL bytes. No upstream code ran.
+
+### Two slots, one burst, no scan
+
+Test C attributes starvation to block replay consuming the slot. Its stated check requires some scanning whenever pending work arrives with time left (`dst/live_pipeline_dst.rs:275–310,391–399`). With `seeds=1`, `slots_per_seed=2` and other defaults, the suite calls `run_slot_dst` with seed `0x4c4956450000`. We calculated the following sequence from source.
+
+1. **Supply time.** The three draws per slot choose a reorg, delay and arrival. The head advances from 100 to 101 and 102. Even a reorg draw cannot produce a gap here. The driver keeps up and both branches advance by one. Each fresh clock advances once, by 500 then 112 ms (`dst/prng.rs:83–95,105–112,122–134`, `dst/live_pipeline_dst.rs:33–47,97–117,329–377`).
+2. **Credit the burst.** `LiveSlotDriver::advance_to` discards the fetched logs and records the injected delay as `sync_ms`. It leaves `pending_scanned` and `slot_elapsed_ms` at zero. Only after return does the harness draw arrival values 5,359 and 1,377 modulo 10,000. The second falls below 3,000. Since 112 is below 11,000 ms, the harness credits 64 scans.
+3. **Change only the deadline to 112 ms.** Now the report records one starvation event and zero scans. Neither delay exceeds the deadline plus 500 ms grace. Both reports have zero violations, so the suite returns `all_passed=true` both times. The per-seed digest stays `75d66f138517ce19`. FNV-1a covers only head, sync time and reset count.
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/landing/live_loop.rs#L778-L874
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/dst/live_pipeline_dst.rs#L352-L450
+
+**The retained test is stricter.** It repeats 25 seeds of 200 slots, compares digests and separately requires some scans and zero starvation on the first run. We calculate 1,472 bursts and 94,208 credited scans without a single scan call. Even the high latency test tops out at 800 ms (`dst/live_pipeline_dst.rs:485–550`).
+
+### What can the live counter establish?
+
+Despite the sharing claim in `landing/live_loop.rs:814–815`, only the simulator calls this driver. `cmd_live` checks wall time against a cutoff 10,500 ms after the head timestamp (12,000 minus 1,500). A newer head can also stop polling (`main.rs:832–837,2686,2925–2928,3344–3365`).
+
+**Possible schedule.** With polling enabled and the same head, start waiting up to 50 ms at +10,499 ms. One eligible item returns at +10,501. The loop adds the filtered count to `pending_scanned`, then sees the cutoff has passed and breaks before simulating that item. Even within budget a cap limits how many filtered items reach simulation (`main.rs:2308–2317,3744–3751`, `landing/ws.rs:853–874`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/engine/src/main.rs#L3878-L3935
+
+**Candidate checks.** Both v2 and `target_live` in evaluator mode select strategy, pipeline smoke and allocation tests, then build for backtests. Neither selects Test C. The v2 manifest lists the driver and tests as protected. Team instructions require separate review of judge changes. I found no saved slot trace or agent handoff in the shallow snapshot (`examples/mev/target_live/evaluate.py:70–88,122–148,368–379`, `examples/mev/target_v2/nanoevolve.json:4–11,99–105`, repository `AGENTS.md:17–23`).
+
+https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/examples/mev/target_v2/evaluate.py#L25-L64
+
+### How to credit a scheduling repair
+
+**Proposed handoff.** Have an independent verifier retain the build, seed, settings, input order and clock readings. Record each item's ID, arrival, eligibility, head, cutoff, start and result time or reason for skipping. Investigate the first differing event if replay diverges on the same build.
+
+If completion is owed, require a timely control to pass. Suppress the call and delay its return past cutoff separately. Require the judge to distinguish missing from late even with identical filtered counts. Give one scheduler maintainer the shortest failing schedule. Credit the repair only when the same eligible item finishes on time after integration under the same workload and cutoff. Keep the controls as regressions.

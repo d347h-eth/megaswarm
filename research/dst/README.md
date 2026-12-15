@@ -252,6 +252,8 @@ Inspect `examples/hl-mev/engine/src/dst/hl_dst.rs`, `examples/hl-mev/engine/src/
 
 ### DST-38 — Slot deadlines and pending work
 
+**Complete.** [Distinguish time left from work finished](nanoevolve.md#dst-38--slot-deadlines-and-pending-work). The two-slot replay is calculated from source. No trace of a scheduling repair was found.
+
 At the Nanoevolve revision above, follow `run_slot_dst` in `examples/mev/engine/src/dst/live_pipeline_dst.rs` into `LiveSlotDriver::advance_to` in `examples/mev/engine/src/landing/live_loop.rs`. How can a verifier distinguish simulated delay, late or skipped work and work actually completed before the deadline? Identify the observation an agent must return to demonstrate a scheduling repair.
 
 ## Nanorust
