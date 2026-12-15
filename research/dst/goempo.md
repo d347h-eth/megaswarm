@@ -69,6 +69,30 @@ Have a worker return the revision, Go 1.26.10 and vendor snapshot, complete conf
 
 Give one owner the failing transition. Have the verifier retain the original test, confirm the fault is still injected after repair, check that removing certificate 9 still fails and rerun the gate on the integrated revision. For a claim about compatibility with another client, exercise both clients where progress depends on the behavior under review.
 
+## DST-33 — Delayed certification in the voter
+
+**Must the same work resume?** A count can show that work continued. To judge a retry, follow one request through the wait, approval and first permitted action. For Goempo's local rule, one voter can receive a valid notarization and retry before timeout (`internal/consensus/voter.go:493–517`). Four signers and message delivery earn their cost when testing agreement after a skipped round.
+
+Goempo reports adopting Commonware's rule to certify before voting to finalize (`docs/HOW-IT-WAS-BUILT.md:206`). The previous voter could vote immediately on notarization. Commit `869e15b` added the application callback and test together. The old interface cannot run this test unchanged. I found no failing trace, agent handoff or independent review of this case.
+
+https://github.com/gakonst/goempo/blob/e4552588f6a1d23ea2c09d3b3cacdba3f41abb52/internal/consensus/voter.go#L582-L599
+
+https://github.com/gakonst/goempo/commit/869e15bf4727a6824c1e8de9340ccfdcdce6eb2e
+
+**Fixed schedule from source at `1e6bc8b`.** No upstream code ran. Bare filenames refer to `internal/consensus`.
+
+1. **Reach the wait.** Four voters start with fixed keys. Before delivery the test sets `Undecided` for all leaders in views 0–15 in a shared map. Other payloads default to `Accept`. In epoch 3, view 1, leader 0 broadcasts its notarize vote. Peers verify the proposal. Three matching votes produce a notarization. Now `Certify` returns `Undecided` and the voter withholds its finalize vote (`voter_test.go:12–52,69–103`, `elector.go:35–44`, `voter.go:160–180,320–349,387–414,640–657,693–705`).
+2. **Cross a timeout.** Broadcasts go to peers in send order. Only an empty queue advances time by 50 ms. At 2,000 ms all four vote to skip view 1. A quorum lets view 2 build on genesis and reach its own pending certification (`voter_test.go:105–146`, `voter.go:132–140,244–254,300–318,719–730,751–782`).
+3. **Release at 3,050 ms.** The test requires zero finalized outputs and checks every broadcast. One premature finalize vote fails even without a quorum. The test switches all entries to `Accept` and calls `Reevaluate` on each voter. Each retries in view order. The prior nullify vote bars signing for view 1. View 2 gets a finalize vote. A quorum produces finalized outputs (`voter.go:733–749`). Each wait allows 4,000 steps.
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/internal/consensus/voter_test.go#L168-L190
+
+https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/internal/consensus/voter.go#L416-L461
+
+**What can pass?** The test records no `Certify` calls and ultimately requires only one finalization per voter. We predict that even if `Reevaluate` omitted `certifyAll`, view 2 could time out at 4,000 ms and a fresh view 3 could satisfy the count. The real validator's `Certify` reuses verification and may request missing blocks. The fake leaves that path untested (`internal/validator/app.go:63–96`).
+
+**Proposed handoff.** Replay `go test -count=1 -v ./internal/consensus -run '^TestVoterCertifyGatesFinalize$'` with Go 1.26.10 and the pinned vendor tree. Have a verifier retain the schedule and record time, deliveries, verdicts and votes by voter, view and digest. Require `Undecided`, then `Accept`, a finalize vote on reevaluation and matching finalizations for the same view 2 proposal. In separate copies, require one early `KindFinalize` vote from voter 0 to fail `voter_test.go:180` and a skipped retry to fail the new check. Send a missing wait to the scenario author and a reproducible violation to the voter owner.
+
 ## DST-34 — Reproducing a mixed-client stall in the validator engine
 
 **What must survive a smaller reproducer?** Give one repair owner the last committed state, the input already usable, the confirmation still missing and the next decision that failed. If only the order matters, withhold that confirmation in a test. When all simulated peers share the defect, a stall can move one step earlier. Keep a working producer so a reviewer can tell whether the receiver mishandled an input or never saw it.

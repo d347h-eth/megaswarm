@@ -194,6 +194,8 @@ Read `AGENTS.md`, `internal/sim/sim.go`, `internal/sim/sim_test.go`, `internal/s
 
 ### DST-33 — Delayed certification in the voter
 
+**Complete.** [Decide whether the same pending work must resume](goempo.md#dst-33--delayed-certification-in-the-voter). The missed retry is a prediction from source. No failing trace was found.
+
 Trace `TestVoterCertifyGatesFinalize` in `internal/consensus/voter_test.go` through `internal/consensus/voter.go`. How can a reviewer tell whether the worker's test reached a pending certification, caught a premature vote and still allowed progress once the application accepted?
 
 ### DST-34 — Reproducing a mixed-client stall in the validator engine
