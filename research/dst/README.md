@@ -110,6 +110,8 @@ Start with `src-tl/store/drivers/state_dst.tl`, `src-tl/store/drivers/r3_dst.tl`
 
 ### DST-40 — Reference-supplied inputs in live simulation
 
+**Complete.** [Separate using an argument from choosing it](tempolang.md#dst-40--reference-supplied-inputs-in-live-simulation). We decoded 4,000 recorded calls. The predicted full replay coverage mismatch remains untested.
+
 At the TempoLang revision above, follow `src-tl/drivers/oracle_live.tl`, `src-tl/oracle/live.tl:51–64,1110–1129` and `src-tl/oracle/gen_nonce.tl:138–144`. Unlike DST-04's ordinary generator, this driver asks the external reference to fill selected arguments. Which histories does that let an explorer reach, and which decisions can a verifier no longer credit to the candidate? Trace one call through recording and replay. Compare the live controls in `tests/oracle/run.sh:395–435` with the saved traces, including what a second agent can reproduce without the reference.
 
 ## Commonware
