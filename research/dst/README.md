@@ -246,6 +246,8 @@ Findings go in `research/dst/reth.md`. Use this local snapshot for both items.
 
 ### DST-24 — Introducing Shuttle into existing concurrency code
 
+**Complete.** [Check whether the original defect can still occur](reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code). The simulated regression replaces a native condition variable with a channel. No failing schedule was found.
+
 Read `crates/concurrency/src/sync/mod.rs`, `crates/concurrency/src/sync/deterministic.rs`, `crates/tasks/src/lib.rs` and `.github/workflows/unit.yml`. Trace how the `fuzz` feature and `--cfg dst` select the simulated runtime. What can escape through native channels, blocking calls or I/O? Check the advisory CI status and incomplete migration. Extract an adoption sequence for a project that cannot replace its whole runtime.
 
 ### DST-25 — Assertions for Bedrock
