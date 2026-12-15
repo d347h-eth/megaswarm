@@ -24,7 +24,7 @@ Consider [a hosted run](../research/dst/tempo.md#dst-14--antithesis-and-reth-sta
 
 **Prove one handoff before scaling.** Have a verifier accept a valid history and reject a known defect for the intended reason. Let a runner distribute seed ranges. Add agents when they can investigate distinct questions, such as which delivery orders expose a failure and whether a restart can hide it. Have each explorer return the build, inputs, scheduling choices, first violation and expected result. If replay diverges on the same build, investigate the first differing event. If the checker misses the defect, challenge the protection below. Send reproduced violations to a repair owner.
 
-Keep [a focused case](../research/dst/nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) for each confirmed failure. Recheck that the triggering conditions still occur after edits, or show why the repair prevents them. Stop extending the model when the remaining decision depends on an external behavior a real run can settle more directly.
+Keep [a focused case](../research/dst/nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) for each confirmed failure. If retries can reorder calls with stable answers, [match recorded answers by request](../research/dst/tempoflare.md#dst-19--recorded-inputs-plus-simulated-adversity) and identify which operation each fault interrupted. Recheck that the triggering conditions still occur after edits, or show why the repair prevents them. Stop extending the model when the remaining decision depends on an external behavior a real run can settle more directly.
 
 ## Did the agent produce the intended state?
 

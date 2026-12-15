@@ -57,3 +57,41 @@ Have the verifier retain the case and assertions. Require the same lost write, t
 **Where to stop.** A second host takes work to keep in sync. The Worker starts blob writes asynchronously and can defer excess fetches that the simulator drops (`host/worker.js:845–890`, `sim.tl:628–645`). For a claim about that scheduling, observe dispatch, completion and readback on the actual host. Tempoflare reports recovery to block 30 after restarting local `workerd`. The optional `E2E=1` gate selects the compiled toy and skips rollback probes available with the hand-written toy. Neither establishes deployed behavior (`scripts/test.sh:41,48,70`, `tests/cf/e2e.mjs:133–149,216–234`).
 
 https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/README.md#L598-L624
+
+## DST-19 — Recorded inputs plus simulated adversity
+
+**What should stay fixed?** Our synthesis is to start with a direct comparison on recorded inputs when checking a port's calculations. If recovery can change the next request, hold the expected result fixed and let production code choose how to batch and retry. The recording must cover the requests those choices generate. If the service can change its answer between attempts, model that change or observe it live.
+
+**Did the fault reach the intended work?** Ask the explorer which operation each fault interrupted. A restart can combine several pending writes into one, eliminating later opportunities to interrupt them.
+
+### One recording, three comparisons
+
+Static review, December 15, 2026. I inspected the saved data and traced the code without running it. Bare test filenames below are under `tests/cf/`. The planner is `src-tl/cf/plan.tl`.
+
+**Reference.** Tempoflare requires its WebAssembly follower to match the x86 follower on blocks 51,774,052–51,774,056. I matched all five heights, hashes and transaction counts across the saved responses, input vectors and x86 output. The five raw block responses also match the vectors. The x86 output reports 12 transactions, `all_ok=5` and `fin_ok=5`. I counted 77 records in `calls.jsonl.gz`, including 44 proof requests. The fixture guide lists 79 calls (`fixtures/README.md:3–14,25–35`).
+
+https://github.com/gakonst/tempoflare/tree/acbcd49d930def407e5e31c7b3da532532581d2a/tests/cf/fixtures/mainnet-51774052-5
+
+1. **Follower alone.** `x86_replay.sh` first feeds the vectors directly to the WebAssembly follower with `--lines`, bypassing request planning. Both targets share follower source, so a common logic error can survive (`README.md:303–314`, `src-tl/cf/step.tl:57–79,95–111`, `replay.mjs:244–264`).
+2. **Plain.** The simulated host delivers replies in order and jumps its clock to the next alarm when idle. It matches calls by method and parameters and can assemble a subset of recorded proof entries. It replaces the recorded finalized height of 51,774,409 (call 7) with 51,774,056. After learning that limit, the planner can fetch all five blocks, gather proofs and commit one window (`replay.mjs:68–128,381–403`, `plan.tl:1285–1344,1898–1927,2191–2222,2342–2389`).
+3. **Rollback prediction.** At seed 1, `--scenario narrow-rollback` targets calls 1, 3, 4 and 6 to `pg_sync`. Three simulated oversized replies cut the window limit from eight blocks to one. The first sync traps on block 51,774,052. The host discards pending writes, logs and actions, then boots over unchanged pages. The limit resets to eight. The host has already sent all three oversized replies. If all five blocks now import together, sync 2 finishes the work. **Only one of four planned rollbacks would occur** (`replay.mjs:192–208,280–308,341–342,356–371`, `plan.tl:39,2295–2338,2357–2375,2479–2488`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/src-tl/cf/plan.tl#L2342-L2375
+
+### What qualifies a failure for repair?
+
+**Judge.** Each expected `blk` line must appear once by height, matching through the verdicts. Order and timing are ignored. The simulated host keeps logs from successful steps. A second line for 51,774,052 would fail even with correct final counters. After three extra ticks the judge checks the last available `tf_status` for height, hash, last line, five successes, five finalizations, zero bad blocks and 12 transactions. Missing answers, unexpected traps, batches over 100 calls and reaching 20,000 steps also fail the run (`replay.mjs:219–242,312–332,356–379`).
+
+The judge reports injected rollbacks without requiring the planned count. A separate test corrupts a certificate on the state core and requires the specific bad block and at least two restarts (`replay.mjs:432`, `bad_ring.sh:10–21`, `bad_ring_check.mjs:7–16`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/tests/cf/replay.mjs#L381-L427
+
+**Gate.** After named cases and individual interruptions, the default script adds 16 seeds combining lost or duplicate replies, shuffled delivery, restarts and other faults. Alternate runs narrow the window, a detail the failure label omits. To replay the first alone, use `--scenario all --seed 1001 --narrow 3`. I found no saved WebAssembly result for this window or record of an agent acting on it (`scripts/test.sh:49–51`, `x86_replay.sh:9–19`, `replay.mjs:271–285,334–354,387–399`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/tests/cf/replay.mjs#L451-L482
+
+**Proposed handoff.** Have a verifier keep the recording, reference and judge. Save the revision, compiler and module hashes, Node version, scenario, flags and seed. Replay unchanged and compare requests, deliveries and syncs up to the first difference. Resolve missing answers or missed injections before giving a writer the failing block, expected result and plain run. Have the verifier recheck the interruption and both outcomes after repair.
+
+**Real host.** Carry the inputs and expected block results into a Worker running the same core. The simulation uses maps and virtual time. Observe actual batch splitting, SQLite rollback and status after reopening, and measure elapsed time there. Keep an uninterrupted run too. The team reports that restarting every 60 blocks in a separate live test hid memory exhaustion after 100–150 blocks (`host/worker.js:517–555,882–929`, `follow_replay.sh:23–25`).
+
+https://github.com/gakonst/tempoflare/blob/acbcd49d930def407e5e31c7b3da532532581d2a/README.md#L917-L925
