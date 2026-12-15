@@ -87,6 +87,8 @@ Follow a failure or reviewer correction into a later prompt. Compare the history
 
 ### SW-08 — Integrating concurrent changes without losing evidence
 
+**Closed December 15, 2026.** “When the base moves” in `methods/parallel-implementation.md` keeps findings where their assumptions hold, checks the entire batch and pauses affected writers during repeated conflicts. `research/2026-12-15-concurrent-integration.md` traces TempoLang's repair and a possible gap in Nanocode's check selection. The Nanocode and Bun incident histories come from earlier comparisons. Cursor's results cannot isolate one change.
+
 The guides distinguish a common decision owner from a universal merger. What happens to the evidence for a worker's patch when the shared base changes repeatedly?
 
 Reconstruct one stale overwrite or mistaken attribution and the subsequent reconciliation. Start with `research/2026-12-14-git-history.md` §§2–3, `sources/nanocode/AGENTS.md` under “Git and swarms”, and Bun's review example in `methods/parallel-investigation.md`. Compare how Cursor handled routine merges and exceptional conflicts in the two reports cited in `coordination.md`. For `methods/parallel-implementation.md`, determine which evidence survives a base change, what requires a fresh combined check and when to pause writers.

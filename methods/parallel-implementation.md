@@ -9,13 +9,23 @@ Choose who distributes work in `coordination.md` under “Choose a topology”. 
 Synthesis for adapting these topologies to an existing project.
 
 1. Have the lead name the shared behavior, who can change each interface, and the first combined observation that could disprove compatibility. Settle a prerequisite decision once. Delay dependent writers until they can target an agreed revision. A stack of dependent changes offers little concurrent work.
-2. Assign independent slices to separate writers. Give each its adjacent consumers, allowed scope, base, local evidence and handoff target. Send a newly discovered conflict to the common owner. Pause affected slices, resolve once and reissue only the obsolete assignments.
-3. Return small reviewable changes with the tested revision and unresolved assumptions. Inspect against the current combined base for stale overwrites. Qualify the combination independently. Tempoflare's scripts pair the real host with a toy core in one test and replay the combined core under Node in another. Neither alone establishes deployed behavior.
+2. Assign independent slices to separate writers. Give each its adjacent consumers, allowed scope, base, local evidence and handoff target.
+3. Return small reviewable changes with the tested revision and unresolved assumptions. Qualify the combination independently. Tempoflare's scripts pair the real host with a toy core in one test and replay the combined core under Node in another. Neither alone establishes deployed behavior.
 4. Reassign freed agents to the next independent gaps. Collapse to one owner when everyone is waiting on the same check, shared decisions churn or review cannot keep up. See `operation.md` for interrupted claims and accounting.
 
 A decision owner need not personally merge every patch. Keep the target project's publication rules. TempoLang's December 2 instructions retired its PR queue despite the older README. Its push run at `2bf936ba` still ran checks and 12 of 20 jobs failed. Commonware had protected main and required checks at the December 14 review. These observations establish neither the cause of the failures nor the fastest safe policy for another swarm.
 
 See `research/2026-12-14-git-history.md` §§2, 3 and 5 for policy history, overwritten changes and integration coverage, and `research/2026-12-14-commonware.md` §6 for the protected branch.
+
+### When the base moves
+
+**Preserve both edits.** Compare the writer's original diff with what the patch adds to the current base. Look for a lost fix even after a clean merge. Keep the reproducer. Reuse a review finding if the relevant code and assumptions are unchanged. Test results and timings stay with the tested tree, build and inputs.
+
+**Check the whole batch.** Select checks from all changes since the last accepted revision. A tool that defaults to the last commit can miss earlier writers. Include affected callers and build modes. TempoLang reports that after a rebase two modes linked a required file only for a substitute driver. Checking both with that driver would miss the broken default. Have the verifier run affected checks and required gates on one combined revision. If the base moves again, reassess the diff and check the new combination before accepting it.
+
+**Pause only affected writers.** Let owners handle routine updates where permitted. If writers keep undoing each other's work or the combination changes faster than it can be checked, pause edits to that area. Give one neutral reviewer the patches and expected results to reconcile. Have the common owner settle any design dispute. Resume from the checked combination and reissue only obsolete assignments.
+
+See `research/2026-12-15-concurrent-integration.md` for the repair, how a check can miss an earlier patch and where Cursor intervened.
 
 ## Differential execution
 

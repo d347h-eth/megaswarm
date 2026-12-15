@@ -57,7 +57,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 - [SW-05 Distributed execution and recovery](research/follow-ups.md#sw-05--launching-and-recovering-distributed-work)
 - [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-07 What later agents inherit](research/follow-ups.md#sw-07--what-later-agents-should-inherit)
-- [SW-08 Concurrent integration and stale evidence](research/follow-ups.md#sw-08--integrating-concurrent-changes-without-losing-evidence)
 - [SW-09 Human supervision and intervention](research/follow-ups.md#sw-09--human-supervision-and-intervention)
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
 - [SW-11 Enforcing shared rules across writers](research/follow-ups.md#sw-11--enforcing-shared-rules-across-independent-writers)
