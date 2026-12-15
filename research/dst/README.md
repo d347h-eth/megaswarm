@@ -272,6 +272,8 @@ The three leads below share the Nanorust revision above. Start at `bin/nanorust-
 
 ### DST-35 — Shared work across machines
 
+**Complete.** [Decide when another worker can reuse a finished result](nanorust.md#dst-35--shared-work-across-machines). The two histories are calculated from source. No matching run trace or agent handoff was found.
+
 Compare `flightsim.rs:375` and `meetsim.rs:469`. When a build owner disappears, what lets another machine take over without duplicating work that already finished?
 
 ### DST-36 — Startup and forwarding

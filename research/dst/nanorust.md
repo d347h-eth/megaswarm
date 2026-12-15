@@ -52,3 +52,33 @@ https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c
 1. Let a runner distribute seeds. Ask the explorer to save the original input, calls, revision, toolchain (`rust-toolchain.toml:1–3`), plugin, target, flags, skips and first difference. The printed replay gives seed, check and canary. Copy the reproducer out of temporary storage (`main.rs:433–443,517–540`).
 2. Have the verifier replay both sizes on the unchanged build. If the operation, implementation or first disagreement changes, keep the original and tighten the reduction rule. Give one writer the reproduced discrepancy. Reserve changes to the reference and acceptance checks for independent review.
 3. Before accepting the repair, the verifier should rerun both cases on the integrated build, retain a focused regression and confirm the planted discrepancy still fails for the expected reason.
+
+## DST-35 — Shared work across machines
+
+**What may the replacement repeat?** Nanorust aims to compile a shared action once. It also limits waiting and lets builds proceed when another checkout's output cannot be restored (`docs/DESIGN.md:64–68`). For a simple ownership dispute, its server test already claims with two identities, expects a conflict, renews and releases (`tests/ui/store/c36_o1_cas_sharded_scale.rs:254–264`). Simulate competing arrivals, expiry and publication when their order decides whether to rebuild. If repeating the effect is unsafe, test whether the old holder can still write after takeover.
+
+**Static review, December 15, 2026.** These are calculated histories of simulated builds. The shallow clone contains one commit. I found no matching run trace or agent handoff and ran no upstream code. Driver files below are under `bin/nanorust/src/`, simulator files under `bin/nanorust-sim/src/`.
+
+### What does the next build see?
+
+Both simulators use the driver's client decisions. They order events by virtual milliseconds, then insertion order. Each mixes the seed differently and draws more inputs during scheduling (`crates/sim-core/src/prng.rs:7–49`, `flightsim.rs:99–137,361–414`, `meetsim.rs:119–171,449–522`, `lease.rs:209–225`, driver `mirror.rs:682–709`).
+
+**Shared file lock, seed 157.** Unit 3 stores key 1, version 0 at 868,973 ms. Unit 4 wakes 12 ms later, looks up that pair and restores it. Unit 2 arrives at 1,486,548 ms and compiles the same pair again. `Flight` requests a lookup only when a waiter sees a free or stale lock. The simulation skips the wrapper's initial cache lookup (`flight.rs:161–197,214–235`, `flightsim.rs:187–199,215–230,249–262,344–359`, `wrapper.rs:3022–3041`).
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust/src/flight.rs#L214-L235
+
+**Three machines, seed 2.** Unit 8 claims key 0, version 0 on table 0 at 934,591 ms and crashes at 937,766 before renewing. Its nested build for key 3, version 1 renews at 945,836, consuming a random draw. The original lease expires at 964,591. Two waiters take turns claiming the key. Each must restore a match. Both miss, release and start compiling without leases. Unit 0 starts at 964,606 and unit 2 at 964,654. Unit 2 uploads first at 975,125, then unit 0 at 990,650. **Both can pass.** Nanorust deliberately avoids making each unsuccessful waiter hold up the next (`meet.rs:6–14,187–205,231–268,341–403`, `meetsim.rs:240–260,299–307,332–374,417–465`).
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust-sim/src/meetsim.rs#L332-L374
+
+**How much takeover is checked?** Either client can compile unleased after ten minutes of waiting. A local crash drops the lock. After advancing wall time beyond the 30-minute break threshold, the simulator requires a lease without polling for a new version of every key. It counts holders only on the current inode. Remotely, even a hung build can renew until the server refuses. A separate record detects overlapping grants per table. After draining events, the simulator probes only missing pairs from one random machine each. It requires a lease without polling only if that route has service. The probe can reach a different table (`flight.rs:4–10,84–98`, `flightsim.rs:203–212,344–359,415–465`, `meetsim.rs:128–136,188–219,434–447,522–566`).
+
+### Would a release prove publication?
+
+The simulator and driver share the upload-before-release order. The simulator checks whether **any** upload made the pair visible in one global set. A previous upload can hide an early release. The real push can log `push-failed` and still attempt release. A tier waits only until a deadline for forwarding and can decide locally with `LeaseShard`. The simulator uses `meet::Table` and fixed routes (`meet.rs:417–422`, `meetsim.rs:128–136,188–193,235–238,377–423,456–460`, driver `mirror.rs:482–507,609–630`, `serve.rs:6–12,1761–1825`).
+
+https://github.com/nanocodexyz/nanorust/blob/e14ead20c838ed6e62a6a0d3bb73130e58c636b8/bin/nanorust/src/mirror.rs#L482-L507
+
+**Suggested handoff.** Require a clean `nanorust-sim --seed 2 --check keys` on the pinned revision and toolchain. Repeat with `--canary meet-serializes-misses`. Expect `MeetSerializesMisses` for unit 0 after 112 polls. For seed 157, compare the clean run with `--canary flight-recompiles-coalesced`. Expect `FlightRecompiledCoalesced` for unit 4. The automated canary sweep tries up to 128 seeds from zero and credits a failed process reporting any `StoreKeys` violation across eleven checks (`main.rs:33–36,485–497,517–540,817–845`, `crates/sim-core/src/canary.rs:545,561–566,711–717,732–737`).
+
+Have the explorer retain the event order, table, holder, pair, lookup and first violation. The report omits the history (`meetsim.rs:28–35`). If replay diverges or the control misses, investigate the harness first. Assign one writer a reproduced violation such as compiling after a confirmed match. Have an independent verifier keep that case, control the checks and repeat the comparisons after integration. For a disputed upload, track the publishing attempt and verify the bytes from the waiting machine before expanding the seed sweep.
