@@ -10,7 +10,7 @@ Pick the uncertainty that blocks the next decision. Withholding an event tests w
 
 **Start with a promise the project makes.** What could an independent observer see that would break it? If a fixed input or a scripted interruption settles the question, give that case to one owner. Consider deterministic simulation testing (DST) when agents need to explore different event sequences and another agent must be able to replay the decisive one.
 
-**Our synthesis.** Run the production code that makes the disputed decision. Supply the inputs that can change it through the simulator, such as clock readings, message order or storage responses. Derive allowed faults, recovery assumptions and limits from the target project. A failure outside those assumptions can prompt a new question but cannot by itself disqualify a candidate.
+**Our synthesis.** Run the production code that makes the disputed decision. Supply the inputs that can change it through the simulator, such as clock readings, message order or storage responses. For a priority test, [confirm both requests reached the actor](../research/dst/tempo.md#dst-11--applying-commonware-to-existing-actors) before it could choose. A late arrival can produce the same order. Derive allowed faults, recovery assumptions and limits from the target project. A failure outside those assumptions can prompt a new question but cannot by itself disqualify a candidate.
 
 Consider [a hosted run](../research/dst/tempo.md#dst-14--antithesis-and-reth-state-root-checks) when a local runner cannot vary the timing that matters. Require evidence of which request the verifier checked. A retry may sample a different case.
 

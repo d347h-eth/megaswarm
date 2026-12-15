@@ -1,5 +1,43 @@
 # Tempo
 
+## DST-11 — Applying Commonware to existing actors
+
+**Did the requests actually compete?** Our synthesis is to check queue replacement directly, as Tempo does in `executor/actor/tests/mod.rs:175–257`. To judge priority, run the production actor. Hold the engine's reply until a verifier sees both requests reach the actor. The expected order can occur even if one arrives too late to compete.
+
+**Source review, December 15, 2026.** These fixed cases at `7587e586` predate [the proposed recovery harness](#dst-12--executor-marshal-and-restart-recovery). Paths start at `crates/consensus/src`. No upstream code ran. I found no matching failure trace or agent handoff.
+
+### Which request gets the engine next?
+
+Commonware schedules tasks and supplies a clock and metrics. Tempo replaces engine calls and chain reads to keep production block types, scheduling and convergence logic intact. It starts the real executor and mailbox with a fake engine, substitute marshal (block service) and finality recorder. For later reads to reflect earlier decisions, the fake maintains a block tree and canonical index (`executor/mod.rs:39–49,321–338`, `executor/actor/tests/harness.rs:1–12,590–627,1203–1249`, production `consensus/engine.rs:196–208`).
+
+The opening comment in `arbitration.rs` says only the newest queued request survives. The tests require both replies in either arrival order. In production a build replaces a queued build. Verifications wait separately by round and candidate (`executor/actor.rs:1333–1346,1372–1410`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/crates/consensus/src/executor/actor/tests/arbitration.rs#L1-L115
+
+1. **Hold finalization.** Start at genesis under `deterministic::Runner::default()`. Script two valid `new_payload` replies for block P, first delayed, then immediate. A third call for P fails. Announce and deliver P at height 1. Wait for its digest in the call log, allowing 5,000 attempts with 1 ms sleeps (`executor/actor/tests/harness.rs:55–60,398–429,695–755,1267–1283`).
+2. **Submit both.** Request a view 2 build on P, then verification of candidate C on P in view 3. Both replies must still be pending after 50 ms of runner time. The actor can read its mailbox while finalization holds the engine (`executor/actor.rs:519–534,572–575,1729–1745`).
+3. **Release P.** After finality work, the build delivers P again before verification probes C. The fake accepts C because it now knows P. The test requires payload calls `[P, P, C]`, acknowledgment, a forkchoice update with build attributes, the expected proposal hash and a valid verdict. A separate test keeps the build result pending while verification proceeds (`executor/actor.rs:1747–1795,2554–2585,2620–2628`, `executor/actor/tests/scheduling.rs:55–102`).
+
+### Can the snapshot authenticate itself?
+
+The distributed key generation harness normally creates a trusted identity newer than the tip. If the certificate predates that identity, `verify_finalized_tip` treats the tip as historical and skips the signature check. The stale state test exercises recovery under this default (`dkg/manager/actor/tests/harness.rs:174–215`, `dkg/manager/actor/tests/mod.rs:620–662`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/crates/consensus/src/startup.rs#L27-L84
+
+Tempo uses Commonware randomness, threshold signatures and storage with substitute header, marshal and epoch services. An explicit startup case trusts the epoch 1 key. It preloads the snapshot's epoch 2 key and presents a tip signed by that key at height 22 (`test_utils.rs:38–94`, `dkg/manager/actor/tests/harness.rs:65–86,277–309`, `dkg/manager/actor/tests/startup.rs:42–55`).
+
+https://github.com/tempoxyz/tempo/blob/7587e586b0bd22341b9ef7b1409e34cca6d210d3/crates/consensus/src/dkg/manager/actor/tests/startup.rs#L352-L431
+
+Initialization checks the tip against the configured or newer stored identity before the actor can recover from the snapshot header at height 19. The test requires “failed verification”, zero execution header reads and no epoch events. Reopening the same simulated partition must show the prior epoch and output or remain empty. A companion case trusts the epoch 2 key, starts the actor and checks the recovered output after stopping. Neither exercises disk crashes or marshal's choice of tip (`dkg/manager/actor/mod.rs:167–235,571–614`, `dkg/manager/actor/state.rs:87–96,521–565`, `consensus/engine.rs:264–285`).
+
+### Proposed priority repair assignment
+
+Let an explorer vary arrival and release times. Pending replies alone cannot establish receipt. Have a verifier record both requests at the actor before release. A separate Tempo test waits for the actor's verification counter in `executor/actor/tests/metrics.rs:140–167`. Delaying verification until the build starts should disqualify the setup. Reversing priority with both present should fail on `[P, C, P]`.
+
+Replay `cargo test --locked -p tempo-consensus --lib a_newer_verification_leaves_a_queued_build_alone` twice with the same revision, toolchain, features, runner and script. Check the test ran and locate the first difference in arrivals, releases, calls or verdicts. Tempo enables `external` on Commonware 2026.11.0 and times probes with `std::time::Instant`. [DST-08](commonware.md#when-work-happens-outside-the-executor) describes pacing at a different revision. Exact timing remains unverified (`executor/actor.rs:82–88,2663–2677`, repository `crates/consensus/Cargo.toml:55`, `Cargo.lock:3575–3578`).
+
+Give one writer the reproduced priority failure. Have the verifier keep the checks fixed and require `[P, P, C]` and both challenge outcomes after integration. CI selects consensus library tests. The same owners cover tests and actor. Passing runs and independent acceptance remain unverified (repository `.github/workflows/test.yml:209–221,247–250`, `.github/CODEOWNERS:16`).
+
 ## DST-12 — Executor, marshal and restart recovery
 
 **Which parts of recovery must run for real?** Our synthesis is to keep the production code that decides what has survived. A small test with a prepared gap can check that decision in isolation. If agents need to discover whether normal execution can create the gap, split the events a substitute might combine, such as announcing a result, storing its prerequisites and making progress durable. Use the real component when the substitute would have to reproduce the very decision under investigation.
