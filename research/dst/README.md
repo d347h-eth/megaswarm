@@ -346,7 +346,9 @@ https://github.com/commonwarexyz/monorepo/pull/4997
 
 ### DST-27 — Commonware's false stall and planted stall
 
-Read `research/2026-12-14-commonware.md` §3. PR 6237 merged into `fuzzing`. Its reviewed branch snapshot `49e1e2e2c8a5824f9545304de334f215de90f18d` is absent locally. Reconstruct the observation race and the control that deliberately withholds an owed delivery. What would let a worker distinguish a faulty progress check from a system failure and demonstrate that a fix retained detection power?
+**Complete.** [Check what was still owed when the wait began](commonware.md#dst-27--commonwares-false-stall-and-planted-stall). The planted case survives in source. No original crash input or matching run trace was found.
+
+Read `research/2026-12-14-commonware.md` §3. The reviewed `fuzzing` snapshot in `sources/commonware-stall` is `49e1e2e2c8a5824f9545304de334f215de90f18d`. Its parent `ae28317360911438ba27169bd7f77e208300f9e9` landed PR 6237. Reconstruct the observation race and the control that deliberately withholds an owed delivery. What would let a worker distinguish a faulty progress check from a system failure and demonstrate that a fix retained detection power?
 
 https://github.com/commonwarexyz/monorepo/pull/6237
 
