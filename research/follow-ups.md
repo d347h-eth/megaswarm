@@ -83,6 +83,8 @@ Start with `sources/nanocode/docs/board.md`, `sources/nanocode/crates/runtime/su
 
 ### SW-06 — Authority across workers, judges and publishers
 
+**Closed December 15, 2026.** [Where should delegation stop?](../coordination.md#where-should-delegation-stop) covers who directs the judge and what authorizes publication. [The evidence](2026-12-15-delegated-authority.md) traces a Nanocode helper's result and a Centaur workflow that can publish an agent's text. We inspected pinned source and test fixtures without running upstream code or verifying deployed permissions.
+
 Separate sessions can still share credentials, writable state or the power to publish. What enforces the separation when a worker delegates again?
 
 Trace one delegated action from caller to child to result consumer. Compare `sources/nanocode/crates/runtime/subagents/src/authority.rs` and `sources/nanocode/crates/core/board-fold/src/access.rs` with Centaur's principal and workflow boundaries in `research/2026-12-14-swarm-riding.md` §9 and `research/2026-12-14-git-history.md` §7. Identify which permissions are inherited, explicitly granted or merely described in a prompt. For `coordination.md`, establish who may propose, verify, approve and publish, including where delegation must stop.

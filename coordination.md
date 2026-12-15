@@ -77,6 +77,16 @@ Use this when a judge can rank alternatives repeatedly and earlier results can i
 
 Nanoevolve's native runner supports migration between populations. Its external wave planner supports optimizer rotation with a different parent selection rule. Check which path the controller uses. See “When agents should build on each other” in `methods/competitive-implementation.md`.
 
+## Where should delegation stop?
+
+**May a writer assign a helper?** If a reproduction can proceed alongside a proposed patch, let the writer delegate it. At each handoff, check the helper's account, inherited roles, tools and writable files. A request to avoid edits relies on cooperation unless the workspace enforces it. If you cannot keep the next step within the assignment, return it to the lead.
+
+**Can that helper judge the patch?** Use its findings for repairs. If the writer can redirect the review or choose which results reach the approver, assign an independent judge outside the writer's control. Have the judge [verify the combined revision](operation.md#protect-the-decision) and report directly to the decision owner. For blind review, also check which peer reports the judge can see.
+
+**What triggers publication?** A workflow that posts every draft lets the writer choose the message without holding the posting credential. Where approval is required, the publisher must match the decision owner's approval to the exact artifact and destination. Check that publication stops if approval is missing or the artifact changes. For a single patch, one independent lead can verify, approve and publish if authorized for all three.
+
+See [who can redirect a review in Nanocode and what Centaur does with a completed report](research/2026-12-15-delegated-authority.md).
+
 ## What each agent sees
 
 Share the objective, applicable constraints, exact starting revision, allowed inputs and edits, how the result will be judged, the decision owner and the budget. Then choose what else to reveal according to the decision. Separate sessions can still read one another's work through files, prompts and shared histories.

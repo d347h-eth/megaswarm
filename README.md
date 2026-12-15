@@ -33,7 +33,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 
 ## Organize the agents
 
-Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other topologies, and decide what each agent sees.
+Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other topologies, decide [where delegation should stop](coordination.md#where-should-delegation-stop) and choose what each agent sees.
 
 **Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
 
@@ -57,7 +57,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
-- [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
 - [SW-11 Enforcing shared rules across writers](research/follow-ups.md#sw-11--enforcing-shared-rules-across-independent-writers)
 - [SW-12 Product decisions with weak checks](research/follow-ups.md#sw-12--product-decisions-under-weak-automated-checks)
