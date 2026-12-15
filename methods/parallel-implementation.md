@@ -15,6 +15,16 @@ Synthesis for adapting these topologies to an existing project.
 
 Let authorized owners integrate routine changes when they can reconcile their own scopes. Where the project requires central approval, give that owner the evidence for each batch and limit simultaneous writers to what the owner can judge. [TempoLang](../research/2026-12-14-git-history.md#which-integration-policy-is-current) required local checks before direct pushes and ran further checks afterward. [Commonware](../research/2026-12-14-commonware.md#6-review-and-measurement-under-frequent-integration) required checks on a protected branch. Neither policy alone establishes a quality advantage.
 
+### Which rules belong in every assignment?
+
+Tell every affected writer which assumptions peers are building on, why they matter and who can change them. Point each writer to the rules specific to their component. Let them choose the implementation within those limits.
+
+**When is a check worth adding?** A focused review may suffice for a single unusual case. If the same violation can recur across assignments and a cheap check can decide it, run that check before integration. Verify that it loads the agreed rules, covers the batch and blocks acceptance on failure.
+
+**Could the wrong behavior still pass?** If two changes can obey the same rule yet affect a peer differently, have the verifier exercise that peer's code on a case that distinguishes the outcomes. Require the agreed result on the combined revision.
+
+**Who handles a rejection?** Let writers repair their own patches within the rule. If [a proposed fix would widen the rule for peers](../research/2026-12-15-shared-rules.md), have the lead bring the narrowest exception, its reason and the affected assignments to the rule owner for one decision. Update affected instructions and checks, then verify one case under that ruling before [resuming dependent work](#when-the-base-moves).
+
 ### When the base moves
 
 **Identify what the evidence depends on.** Compare what each writer intended to preserve with what the combined patch does. Keep reproducers. Reuse a review finding while its code and assumptions still hold. Test results and timings describe only the tested tree, build and inputs. When two writers make incompatible assumptions, have their common decision owner settle the disputed behavior before they resume affected edits.
