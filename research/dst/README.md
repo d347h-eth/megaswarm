@@ -137,6 +137,8 @@ At the pre-series ancestor, inspect `crates/consensus/src/executor/actor/tests/a
 
 ### DST-12 — Executor, marshal and restart recovery
 
+**Complete, December 15, 2026.** [Tempo's restart regression](tempo.md#dst-12--executor-marshal-and-restart-recovery) traces the missing parent and two gaps in the recovery checks. The original 480 schedules were unavailable for independent verification.
+
 Compare the local commits `80ec6669`, `2d2f4454`, `38adc35b`, `5fcb18e8` and `220f9b58`. Start at `crates/consensus/src/dst/executor.rs`, then `crates/consensus/src/dst/executor/marshal.rs` and the later `crates/consensus-dst-harness/README.md`. Trace a byte input, scheduler seed, fault and restart. Contrast scripted peers with the actual marshal. Reconcile the author's reported 140 failures in 480 schedules before repair and zero afterward with the production wiring and pre-restart observations the harness could miss. The stacked PRs share work.
 
 https://github.com/tempoxyz/tempo/pull/9917
