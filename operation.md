@@ -79,11 +79,24 @@ https://github.com/tempoxyz/tempolang/commit/056e1c9cc71c5904eb423fd118ae22a22e8
 
 Count distinct accepted outcomes, missed obligations and later reversals. Report time to a defensible result, total spend and reviewer minutes alongside them. If nothing qualified, report the spend and zero wins. Distinguish a faster submission from a faster accepted result. Expand only if another independent contribution can be judged and the gain matters under the binding constraint.
 
-- **Repository construction.** On random NL2Repo and ProgramBench tasks, solo matched or led at equal spend. In 10 of 30 ProgramBench cases the sign of the gain changed on a repeat with GPT-5.6 Sol. Probing the reference recovered much of that model's advantage from delegation. On three selected hard tasks with extended budgets, fresh solo contexts helped early and teams could pull ahead late. Try repeat runs before buying more workers.
-  https://arxiv.org/html/2611.33893v1 (findings 1–3)
-- **Nanocode, December 4, preliminary.** On 49 common Terminal-Bench CPU tasks with GPT-6.2 Sol at max effort, disabling subagents scored 66.2% versus 64.1% stock. Reported arm costs per pass were $1.73 versus $3.18. The disabled arm had 181 of 260 trials. The later public Sol run has 200 passes, 109 failures and one error over 310 slots (recounted). It supplies no paired on/off arms to settle the earlier comparison.
-  https://nanocode.xyz/experiments/measuring-the-harness
-  https://github.com/nanocodexyz/nanocode-eval-results/blob/69c8a2938515cecd828bb4acededd970a3b6958d/data/nanoeval/runs/731a3429-nanocode-gpt-6.2-sol/attempts.jsonl
-- **Leave time to combine results.** In Konstantopoulos's recursive harness calibration, even 30 of 31 workers returning could earn zero when the lead ran out of time. Three cases exhausted its budget. An unchanged binary was attributed to changing source trees. This was a failed long-context calibration, with no held-out coding result. Budget for the slowest necessary reply and reconciliation.
+### What the cost comparisons measure
+
+**Repository construction.** The entrypoint's ranges come from four comparisons of solo agents with teams using the same model. The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored saved snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. Solo led at $3 in all four comparisons. A different budget can change the ordering.
+
+On 10 of 30 ProgramBench tasks the gain changed sign across two GPT-5.6 Sol comparisons. Worker reasoning effort also changed on 15 tasks. On harder tasks, prompting one agent to probe the reference recovered much of the gain with GPT-5.6 Sol, with little benefit on the later models. In extended runs, restarting solo sessions from the same code helped early. Of three selected hard cases, the clearest late team advantage at equal cost came on `delta`, chosen in part for its large earlier gain.
+
+https://arxiv.org/html/2611.33893v1 (sections 2–5, tables 3–5, appendices C and E.1)
+
+**Nanocode, December 4, 2026, preliminary.** The team reports 66.2% with subagents off versus 64.1% stock on 49 common Terminal-Bench CPU tasks with GPT-6.2 Sol at max effort. The reported $1.73 versus $3.18 per pass are figures for the respective runs. The article gives no cost comparison restricted to those 49 tasks. The disabled run had reached 181 of 260 trials.
+
+https://nanocode.xyz/experiments/measuring-the-harness (Subagents and Effort)
+
+We counted 200 passes, 109 failures and one error across 310 distinct task and repeat pairs in the later public Sol run. This is one configuration on 62 tasks. It cannot settle the earlier on/off comparison.
+
+https://github.com/nanocodexyz/nanocode-eval-results/blob/69c8a2938515cecd828bb4acededd970a3b6958d/data/nanoeval/runs/731a3429-nanocode-gpt-6.2-sol/attempts.jsonl
+
+### What activity counts miss
+
+- **Leave time to combine results.** The Nanocodex recursive harness notes report three zero scores when the lead ran out of time, once with 30 of 31 workers finished. The calibration missed its target and recorded changing source revisions for an unchanged binary. This was long-context classification, with no held-out coding result. Budget for the slowest necessary reply and reconciliation.
   https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/THREAD_NOTES.md#L336-L444
 - **Misleading scale.** Commonware's four nearly simultaneous PRs formed a dependency chain. Sixteen PR descriptions shared one session reference. Neither PR count nor co-author trailers measure parallel agents. See `research/2026-12-14-commonware.md` under “Assistant use, parallel work and organizational practice” and its linked Git evidence.

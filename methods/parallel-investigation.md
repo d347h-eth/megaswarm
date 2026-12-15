@@ -17,9 +17,11 @@ A useful pass can end with one writer implementing the result. Switch to paralle
 
 **Discovery.** Bun's reviewers saw the proposed change without the implementer's reasoning and looked for discrepancies against shared rules. The author checked the reviewers' work and sampled the code directly.
 
-**Validation.** Once a reviewer names a defect, give a fresh reader that precise claim to challenge. Anthropic's public Claude plugin instructs four reviewers to search in parallel, then requests separate checks of bug findings and filters unvalidated reports. The hosted Code Review team separately reports parallel inspection, verification, severity ranking and human approval. Its March report describes an increase in PRs receiving substantive comments from 16% to 54%. That measures comment coverage. Neither the production agent count nor a causal defect reduction follows from the public prompt.
+**Validation.** Once a reviewer names a defect, give a fresh reader that precise claim to challenge. Anthropic's public plugin instructs four reviewers to work in parallel, two on instruction compliance and two on bugs. Step 5 specifically requests validation of the bug reviewers' findings before filtering.
 
 https://github.com/anthropics/claude-plugins-official/blob/5d3e5a8b03bcf2b1bcac9e814d85779788f2871a/plugins/code-review/commands/code-review.md#L28-L59
+
+**Hosted review.** Anthropic's March 2026 report describes varying the team size with the change, verifying and ranking findings, and leaving approval to humans. The share of its own PRs with substantive comments rose from 16% to 54% after adoption. This measures comment coverage. The report establishes neither a fixed four-agent topology nor a causal reduction in defects.
 
 https://claude.com/resources/articles/code-review
 
@@ -33,9 +35,11 @@ https://github.com/oven-sh/bun/commit/b60244054391f2a61a41ef043f5b04c534cc749c
 
 ## What supports this division?
 
-**Measured planning.** In a controlled ProgramBench study, workers could discover behavior by probing an executable before the lead wrote code. With homogeneous GPT-5.6 Sol teams, directing delegation to planning matched the reward of allowing delegation across all stages at about half the cost. That comparison is between team configurations. In a separate team-size sweep, planning kept benefiting from additional probes while implementation and verification plateaued beyond four workers. Direct messaging brought no clear reward gain there. Hidden behavior gave investigators fresh information to collect. A fixed worker count or a general ban on messaging would exceed the evidence.
+**Measured planning.** In a ProgramBench study, workers could probe an executable before the lead wrote code. With GPT-5.6 Sol in both roles, delegating only planning yielded similar mean reward to allowing delegation at all stages at about half the cost. Both configurations used teams.
 
-https://arxiv.org/html/2610.17471v1 (sections 3, 5, 7 and 8)
+The size experiment paired a Sol lead with 2, 4, 8 or 16 Luna workers. Planning continued to benefit while implementation and verification plateaued beyond four workers. A separate messaging experiment found no clear reward gain from adding direct messages. These results give a reason to try parallel discovery when the reference hides important behavior. They establish no general worker limit or rule against communication.
+
+https://arxiv.org/html/2610.17471v1 (sections 3, 5, 7 and 8, appendix C)
 
 **Implemented review.** Centaur's `ctx.run_agents` names separate sessions, limits concurrent execution and returns an ordered outcome per request even on partial failure. The example assigns different review questions. The limits are runtime settings, with no evidence here that more reviewers improve quality. See `research/2026-12-14-git-history.md` §7 for the corresponding Rust implementation.
 

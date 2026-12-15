@@ -10,11 +10,11 @@ Can another agent make independent progress or judge something the writer may mi
 - **Unclear intent?** Return the decision to its owner. Investigate only uncertainties independent evidence can resolve.
 - **Scarce compute or review?** Reserve capacity to confirm and integrate. If only one attempt can be judged, use one writer.
 
-On sampled repository builds, teams gained roughly 1–5 percentage points on hidden tests at 2.6–3.8× the cost. At equal cost a solo agent matched or beat them. See `operation.md` under “Is the swarm helping?” for the study, harder cases and limits.
+In one repository-building study, teams using the same model throughout gained 1.2–4.7 percentage points on hidden tests at 2.6–3.8× the estimated inference cost when allowed to finish. Solo agents led at the study's $3 checkpoint. See “Is the swarm helping?” in `operation.md` for the comparison and limits.
 
 ## Choose by what comes back
 
-Read **one** guide for the next result. Selection advice is our synthesis. Sources appear alongside claims.
+Read **one** guide for the next result. The advice on selecting and combining methods is our synthesis. Each guide identifies the reports, code or measurements behind it.
 
 - **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
 - **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration. For rewrites or serial debugging with a trusted reference see “Differential execution”. For migrations see “Repeating a change at scale”. Goempo, Anthropic, Bun and Microsoft.

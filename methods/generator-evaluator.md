@@ -8,13 +8,15 @@ With no agreed audience or owner of tradeoffs, stop at the unresolved decision. 
 
 ## What teams tried
 
-**Anthropic, frontend and application experiments.** The author gave both roles the criteria, calibrated the evaluator with worked scoring examples, and let it inspect the running result directly. Its critique went back to the generator, which could refine or change direction. Runs took 5–15 iterations and up to four hours. Scores plateaued, wording steered different outputs toward the same style and the author sometimes preferred an intermediate attempt. Criteria alone helped on the first pass.
+**Anthropic's frontend experiment.** The author gave both roles the criteria, calibrated the evaluator with worked examples and let it inspect the running result. Its critique went back to the generator. Runs took 5–15 iterations and up to four hours. Scores plateaued and the author sometimes preferred an intermediate attempt. He also preferred prompted first drafts to unprompted ones before the critic intervened. Give the solo control the same criteria to isolate the value of critique.
 
-For a longer build, a planner expanded the brief. Generator and evaluator agreed what the next increment must demonstrate before implementation. A failed criterion returned the work for repair. One reported comparison spent $200 over six hours versus $9 over 20 minutes solo. Scope, budget and harness all changed. Later, moving from Opus 4.5 to 4.6, the author dropped per-increment grading in favor of a final pass and found even that redundant on easier work.
+**Longer builds.** Starting from the same game-maker prompt on Opus 4.5, a planner expanded the scope to 16 features over ten sprints. Generator and evaluator agreed on each increment and a failed criterion triggered repair. The author reports six hours and $200 for the full harness versus 20 minutes and $9 solo. Play worked only in the full build, which still had defects. Scope and spend differed, so the result cannot isolate the evaluator's contribution.
+
+With Opus 4.6, grading moved from each sprint to the end of a build. The author found it redundant on easier work. On a harder audio workstation task he reports three build and review rounds, with the critic catching missing core interactions. End-of-build review can still trigger another build.
 
 https://www.anthropic.com/research/harness-design-long-running-apps (frontend experiment and updated harness)
 
-**Limits.** In Anthropic's separate 12-hour game-building simulations, changing prompts from self-organization to prescribed roles or a lead hierarchy did little for the poor results. Even high merge rates could coexist with a poor product. In a four-project frontend study, Rizk and colleagues report that judging consumed more tokens than generation. Budget for the critic explicitly. These experiments leave open whether a team beats a strong solo agent at equal spend on real user preferences.
+**Related evidence.** Anthropic's separate 12-hour game-building simulations varied coordination prompts. The authors judged the results poor even when teams merged most changes. Rizk and colleagues report higher token use for final judges than for generators across three architectures on four frontend projects. Those judges evaluated outputs separately from the internal repair loop. Neither study estimates the benefit of this critic at equal spend on real user preferences.
 
 https://www.anthropic.com/research/multiagent-systems (Measuring coordination)
 
