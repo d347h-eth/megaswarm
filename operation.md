@@ -6,7 +6,9 @@ Use `coordination.md` to split the assignment, choose a topology and decide what
 
 Give each worker one decision it can advance, the evidence to return and a stopping condition. On return, ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and the next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check what the other results have already resolved or invalidated.
 
-For example, Goempo's replay exposed a fee discrepancy after block 3,662. The precompile worker received that problem. After the next recorded improvement the first mismatch concerned token creation at 3,858. The next assignment followed from the new measurement. See `research/2026-12-14-repository-evidence.md` under “Goempo turned a disagreement into a handoff”.
+Goempo's progress notes record sending a fee discrepancy at block 3,663 to agent 5. After a correction the next reported mismatch concerned token creation at 3,858. The new measurement identified a concrete next task. See `research/2026-12-14-repository-evidence.md` under “Goempo turned a disagreement into a handoff”.
+
+https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db0
 
 ## Adapt a running swarm
 
@@ -26,7 +28,7 @@ Trace the agreement back to its source. Repeating a shared assumption adds no in
 
 ### Planners reverse one another or the lead falls behind
 
-For contradictory decisions, pause the affected work and have the common planner settle the question once. Send the ruling to both groups and check the first combined change. For a backlog of unrelated decisions, give a planner an area it can resolve independently. If completed patches are waiting for one integrator, let owners reconcile local changes where permitted and reserve shared review for interactions. Cursor encountered all three problems in different experiments. See “Recursive planners and workers” in `coordination.md`.
+For contradictory decisions, pause the affected work and have the common planner settle the question once. Send the ruling to both groups and check the first combined change. For a backlog of unrelated decisions, give a planner an area it can resolve independently. If completed patches are waiting for one integrator, let owners reconcile local changes where permitted and reserve shared review for interactions. This combines lessons from distinct Cursor experiments. See “Recursive planners and workers” in `coordination.md`.
 
 ### The evaluator or reviewer cannot keep up
 
@@ -44,20 +46,22 @@ Identify which workers supplied distinct evidence that changed a decision. Drop 
 
 When workers pull from a changing pool, separate **who may work** from **what passed**.
 
-1. Make only dependency-ready assignments claimable. Nanocode's `nc-board run` claims before launching inference, renews at one-third intervals and stops the child on renewal failure. It checks ownership again before closing. A hard-killed launcher can leave work waiting for lease expiry.
-2. Choose completion semantics deliberately. The default launcher treats exit zero as done. The published agent example releases unresolved work on exit. Set bounded attempts and backoff for transient failures. A finished investigation with a rejected candidate is a legitimate result. Releasing it for endless retries hides that result.
+1. Make only dependency-ready assignments claimable. Nanocode's `nc-board run` claims before launching the command and renews every third of the lease. On renewal failure it signals the direct child and waits for exit. Detached jobs can survive. A hard-killed launcher can leave work waiting for lease expiry.
+2. Choose completion semantics deliberately. If it still holds the claim when the command exits, the launcher defaults to marking exit zero as done. The published agent example selects release on exit for unresolved claims. Bound retries for transient failures. A completed investigation can legitimately reject its candidate.
 3. Persist the claim, attempted revision, job identity and output location outside the conversation. On takeover, check whether execution survived, reconcile partial effects and retrieve results before retrying. If the outcome is uncertain, report it and pause dependent actions. Keep outputs separate by attempt. At acceptance check the current claim and tested revision together.
 4. Check the returned patch against the current base. A lease on a task does not protect shared files. Nanocode's history includes a reverted stale overwrite, with the actor unproven.
 
-**Expiry allows takeover.** In Nanocode's board, a lapsed claim is eligible for replacement. It can also still finish under its current ID, subject to the other checks. Once a new claim takes over, the old ID fails the holder check. This protects board completion. A detached job can still write elsewhere. Checking its actual output at acceptance is our recommendation.
+**Expiry allows takeover.** Nanocode's board permits a lapsed claim to finish under its current ID, subject to the other checks, until another claim takes over. Then the old ID fails the holder check. This protects board completion. Checking the actual output at acceptance remains the caller's responsibility.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/SKILL.md#L22-L64
+
+https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L1370-L1465
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/stage.rs#L76-L81
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/crates/core/board-fold/src/lib.rs#L629-L700
 
-**Session recovery and job recovery differ.** Goempo recorded background replays surviving a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode's delegation guide describes a concurrency cap and, with durability enabled, resuming children from checkpoints while retaining accepted replies. For remote execution its controller keeps the model loop and journal. A disconnect mid-command can leave the outcome unknown. Resuming the conversation cannot decide whether that command took effect. For the separate board and incident diffs see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
+**Session recovery and job recovery differ.** Goempo reports that background replays survived a loss of agents (`research/2026-12-14-swarm-riding.md` §2.3). Nanocode's delegation guide describes an optional concurrency cap and, with durability enabled, resuming children from checkpoints while retaining accepted replies. Its remote execution report describes recording an unknown outcome on mid-command disconnect. Resuming the conversation cannot decide whether that command took effect. For the separate board and incident diffs see `research/2026-12-14-git-history.md` §3. Use of this board by Goempo is unverified.
 
 https://nanocode.xyz/docs/guides/subagents
 
@@ -67,7 +71,7 @@ https://nanocode.xyz/experiments/hands
 
 Keep the required cases, answer source, verdict logic, thresholds and evidence collection under independent control. A separate agent sharing the writer's editable evaluator gives weak protection. Read the actual verdict for each expected result. A missing result stays visible even when the launcher succeeds. If the evaluator is wrong, suspend selection, review the change separately, rerun the old candidate or known failure under the new rule, then compare afresh.
 
-Nanocode's benchmark policy counts failed attempts and requires separate review of scoring changes. TempoLang had to fix a runner that silently lost expected results. These precedents matter when the same swarm can propose both code and a more permissive definition of success.
+Nanocode's agent instructions require counting failed attempts and separate review of scoring changes. Check compliance in the actual run. TempoLang fixed a runner that silently lost expected results. These precedents matter when the same swarm can propose both code and a more permissive definition of success.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L41-L49
 
