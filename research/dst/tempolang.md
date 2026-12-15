@@ -1,5 +1,47 @@
 # TempoLang
 
+## DST-04 — Differential execution as a simulator oracle
+
+**What can the swarm trust the reference to decide?** Our synthesis is to give the verifier two distinct questions. Did the new backend preserve the interpreter's behavior? Compare the outcome and resulting state of each call. Did both paths apply the right rule? If writers can change that rule, require an independent expectation for the affected state. Both paths could agree on the wrong account.
+
+**Which histories merit simulation?** For a known stale value, try a two-call fixture first. Set a value, skip its assignment on the next call and check exactly what changed. Generate sequences when the preceding calls that matter are unknown. Preserve the lifetime of the production state between calls. Starting a fresh process for each would hide TempoLang's example.
+
+Static review of `sources/tempolang` at `2bf936ba925554f72f92a017c396aa3cfaeee8b7`. Bare filenames in DST-04 refer to `src-tl/dst/`. We ran no upstream code.
+
+### When success hides the wrong balance
+
+TempoLang describes the interpreter as its independent reference for `gen0`, the backend the node uses. The team reports finding a miscompile when it switched the simulator to that backend. A local variable declared inside a skipped branch could retain a previous call's value. The project records the fix as `f4f2327c` (`docs/BUGS.md:754`).
+
+The driver parses the program once. A separate host runs the generated module. The team reports about 0.2 seconds to build that host per program and estimates 2.4 seconds to rebuild the whole simulator each time. Each call costs a pipe round trip. The host build omits the node bindings. Both paths limit list walks to 4,096 links. This leaves node storage and longer walks outside the comparison (`stdin.tl:1–14`, `main.tl:1145–1168`, `native_g0.tl:269–331`, `scripts/dst-host.sh:18–27`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/ARCHITECTURE.md#L11272-L11304
+
+**Seed 1, mode 0.** This is our prediction from the retained `stale` mutant. We found no saved run of this failure. SplitMix64 chooses calls and arguments in sequence. The generator can adjust an amount using a bound evaluated by the interpreter. A change in interpreter state can therefore change later inputs even at the same seed. Host process scheduling remains uncontrolled (`rng.tl:5–56`, `main.tl:174–235,419–446,736–755,876–965`, `modes.tl:426–470,541–567,613–650,684–700,742–814`, `store.tl:79–94`).
+
+1. **Set the local.** In `tests/dst/stale.tl:1–18`, `f(2, x)` sets `y = x` and adds it to balance 2 and the total. The first call uses `x = 0x6f9b6dae6f4c57a887b341d690d7a28a`, the low 128 bits of draws 14–17 selected by the initial upper bound.
+2. **Revert, then skip.** `f(0, max_u256)` reverts with `Big` before assigning `y`. Next, `f(1, 0)` skips the assignment. The interpreter clears locals on entry. The mutant removes the generator's `g0_zlets` call, leaving the first amount in the module's persistent word. Both paths report success on this third call. Only the mutant adds that amount to balance 1 and the total. Even twice the amount fits under the cap, and the balances still sum to the total (`src-tl/interp.tl:1118–1139`, `src-tl/gen0.tl:1100–1122,1531–1538`).
+3. **Catch the difference.** The host receives the simulator's writes and the call. It undoes the call's writes on failure if rollback is enabled, then returns the outcome and final values of written cells. The driver rejects faults and compares success or the exact revert name, then every scalar and map cell over the key pool, even after a revert. Expect exit 1 at zero-based `op#2`, reporting `cells differ after op f` at `bal[1][0]`. The diagnostic identifies the cell but omits its values (`native_g0.tl:199–263,342–384`, `g0host.tl:264–330`, `main.tl:820–874,979–1051`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/dst/main.tl#L979-L1051
+
+### What if both paths agree?
+
+**A separate rule can catch a shared mistake.** Once cells agree, the driver checks each path's state invariants. Both skip transition invariants (`src-tl/interp.tl:1374–1398`, `store.tl:603–651`). A separate language test credits `bal[b]` while recording shares for `a`. Both paths consume the same edited program. The checked-in expectation records failure of the per-account conservation rule at `op#5` on seed `0x5eed0001` (`tests/lang2/hand_cons_mutant.tl:1–21`, `hand.tl:1–11,216–234`, `scripts/lang2-test.sh:75–85`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/golden-tl/lang2/hand_cons_mutant.hand.out#L1-L2
+
+**Frozen output checks repeatability.** The TIP-20 cases pin stdout hashes from the former Rust DST. The FNV-1a trace includes seed, operation indices and `ok` or error names. Arguments and cell values are absent. Two histories can match the same summary while crediting different accounts (`src-tl/tests/dst.run:1–14`, `scripts/test.sh:634–661`, `rng.tl:58–95`, `main.tl:1052–1110,1201–1234`).
+
+**An independent recording can settle specific effects.** Recorded `tl-ref` sessions provide expected outcomes and selected cells for TIP-20. Replay compares both paths, then loads reference values into both stores. Later matches after a correction describe calls from restored state. The trace control changes one outcome and one cell and requires two divergent operations on each path. Live comparison requires `TL_REF` (`tests/oracle/traces.txt:1–10`, `src-tl/oracle/replay.tl:25–41,553–561,695–745,969–1025`, `tests/oracle/run.sh:196–205,259–277,395–409`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/oracle/run.sh#L259-L277
+
+### Who gets the repair?
+
+Upstream directs agents to run affected groups before pushing. The regular driver retains four seeds of 5,000 operations for `stale`. The core group plants the bug for one seed and requires exit 1 plus `cells differ after op f`. Its dropped-limb mutant accepts any DST failure at the chosen seed. We found no evidence of a separate judge or an agent assignment for either failure (`AGENTS.md:3–12`, `src-tl/tests/dst.run:28–29`, `scripts/test.sh:742–767`).
+
+**Suggested handoff.** Let an explorer supply the program, revision, compiler and host builds, mode, seed and call prefix. For the planted failure, a verifier can give the altered driver `tests/dst/stale.tl` on stdin and arguments `1 1 5000 0 1` to print calls and native outcomes (`main.tl:985–1007,1169–1186`). If the calls differ, check whether the interpreter state used to generate them already diverged. If they match, verify the skipped declaration should read zero and capture both balances. Give the confirmed discrepancy to the backend owner. Keep the expected balance and control with the verifier. Require the integrated build to pass the original history. Check that reintroducing the error still fails at the same cell.
+
 ## DST-05 — A custom VOPR and enforced determinism
 
 **When is a stall a failure?** Our synthesis is to give scenario authors the project's permitted faults and give the verifier the conditions under which progress is owed. If a pause is allowed while a dependency is unavailable, check safety throughout the interruption, restore the required conditions and measure progress from that point. If service must continue through the fault, waiting for recovery would miss the violation.

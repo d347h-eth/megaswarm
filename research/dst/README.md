@@ -88,6 +88,8 @@ Findings go in `research/dst/tempolang.md`.
 
 ### DST-04 — Differential execution as a simulator oracle
 
+**Complete.** [Decide when agreement needs an independent expectation](tempolang.md#dst-04--differential-execution-as-a-simulator-oracle). The team reports a local variable retaining its previous value. We calculated the seed 1 prefix from source. No matching run trace or agent handoff was found.
+
 Follow `src-tl/dst/main.tl`, `src-tl/dst/modes.tl`, `scripts/dst-host.sh`, `src-tl/tests/dst.run` and the mutant checks in `scripts/test.sh`. Trace a generated operation through the interpreter and generated native code. What state and outcomes are compared? What could both implementations get wrong together? Distinguish frozen traces, independent references and planted compiler errors.
 
 ### DST-05 — A custom VOPR and enforced determinism
@@ -103,6 +105,10 @@ Compare `src-tl/drivers/simplex_dst.tl`, `src-tl/drivers/simplex_long_dst.tl`, `
 ### DST-07 — Storage and restart histories
 
 Start with `src-tl/store/drivers/state_dst.tl`, `src-tl/store/drivers/r3_dst.tl`, `tests/store/state_dst.sh` and `src-tl/tests/ndb_dst.tl`. Map the related storage drivers, then trace one interrupted operation through reopen and comparison. Identify the independent expectation and the state the harness must remember across a crash. Compare with the historical defect checks in `tests/bugrev/run.sh` and `research/2026-12-14-git-history.md` §2. Establish which checks actually use simulation.
+
+### DST-40 — Reference-supplied inputs in live simulation
+
+At the TempoLang revision above, follow `src-tl/drivers/oracle_live.tl`, `src-tl/oracle/live.tl:51–64,1110–1129` and `src-tl/oracle/gen_nonce.tl:138–144`. Unlike DST-04's ordinary generator, this driver asks the external reference to fill selected arguments. Which histories does that let an explorer reach, and which decisions can a verifier no longer credit to the candidate? Trace one call through recording and replay. Compare the live controls in `tests/oracle/run.sh:395–435` with the saved traces, including what a second agent can reproduce without the reference.
 
 ## Commonware
 

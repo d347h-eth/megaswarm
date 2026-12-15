@@ -41,6 +41,8 @@ See [the integration study](../research/2026-12-15-concurrent-integration.md) fo
 
 **Playbook for a reference-driven build.** Use a trusted implementation to turn the first disagreement into the next assignment. This is our adaptation of Goempo's build and Anthropic's compiler experiment.
 
+**Could both paths agree on the same mistake?** If writers change a rule both versions consume, have the verifier [derive an expected effect independently](../research/dst/tempolang.md#what-if-both-paths-agree). Check the affected state even when both calls report success.
+
 1. **Set the first milestone.** The lead pins the reference, inputs, required observations and allowed exceptions. Give an independent evaluator control of the comparison and reserve time for a clean replay. If the replacement cannot run yet, assign owners only where reference inputs and outputs already let them demonstrate a slice. Give the first missing shared boundary to one writer.
 2. **Establish strict progress.** Run both versions from equivalent starting state. Record the last agreement, first disagreement, differing field and both revisions. Give that first gap to its component owner. Keep the failing run intact.
 3. **Look past the blocker.** On a separate diagnostic copy, the evaluator can restore reference state after a mismatch or substitute known-good components to isolate other failures. Record every intervention and exclude these runs from acceptance. If the reference cannot supply the relevant state, leave one writer on the blocker.
