@@ -2,7 +2,11 @@
 
 ## DST-08 — A reusable deterministic runtime
 
-**Recover a checkpoint to continue a history. Copy its storage to start independent experiments.** Only the first preserves elapsed time and the random stream. Either can reproduce a wrong answer, so check the recovered value separately.
+**Can workers share the cost of setup?** Our synthesis is to ask whether two runs with identical stored data but different elapsed time would test the same claim. If an outstanding deadline matters, continue the original history or replay its prefix. Preserve the remaining time, relevant scheduling state and the verifier's observations. A fresh clock could turn a missed deadline into a pass.
+
+If the claim depends only on durable contents at the split, prepare that state once and give each explorer an isolated copy. Assign different subsequent operations or fault choices. Identical copies with the same default random stream can repeat the same exploration. Have the verifier compare the recovered value with an expectation recorded before the interruption.
+
+**When is a shared runtime worth using?** A storage adapter that fails one specific operation can settle a question about write order. A deterministic runtime becomes useful when task scheduling, time and storage interact and the production code delegates those choices to it. Check which inputs can still escape that control before dividing the search.
 
 Source review, December 15, 2026. Paths and line numbers refer to this revision. No upstream code was run.
 
@@ -35,6 +39,10 @@ While the root remains pending, each batch advances simulated time one cycle (de
 - **Continue one history.** The runner drops tasks, applies the crash policy to unsynced changes and snapshots durable contents. A propagated panic resumes after cleanup without returning a checkpoint. Recovery preserves the clock, cycle, absolute deadline, RNG position, auditor, DNS mappings, fault and panic settings. Metrics and shutdown state reset. Pending tasks, alarms and connections disappear (`runtime/src/deterministic.rs:687–745,1023–1075`).
 - **Reuse expensive setup.** `checkpoint.fork_storage()` (tests or `test-utils`) gives each attempt an independent copy with default faults, epoch time, seed 42, a fresh auditor and no timeout. Deleting a blob in one fork leaves it in the next. A fork would erase a nearly exhausted deadline (`runtime/src/deterministic.rs:263–273,486–496,2348–2365`).
 
+Commonware's sync test reuses a prepared store and varies the interruption point on each copy. It checks reopened state against recorded values before retrying. A loop runs those attempts. This shows how to isolate exploration without requiring an agent per attempt.
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/storage/src/qmdb/current/sync/tests.rs#L802-L899
+
 ### When work happens outside the executor
 
 With `external`, each cycle sleeps in real time. Idle jumps and automatic stall detection disappear. Tests expect a receiver waiting on a one-second host thread to stall without the feature and complete with it. Optional `pace` holds early results until a virtual target and blocks the executor for late ones. That can deadlock if completion needs the same thread. External values and unpaced arrival times still need control (`runtime/src/deterministic.rs:23–35,374–405,445–460,1437–1502,2988–3006,3029–3046`, `runtime/src/lib.rs:1362–1383`).
@@ -45,7 +53,7 @@ Commonware directs agents to start narrow and add a failing test before claiming
 
 **Proposed handoff.** Replay the search with `just test -p commonware-storage test_interrupted_destroy_keeps_newest_generation`. Record the seed, generation count and surviving name at the scan. Include the revision, lockfile, toolchain, features, runtime settings and expected versus observed value. Compare digests at matching stages on unchanged code. Give the implementer one failing case. Have a reviewer retain it, check that reversing deletion order breaks the assertion and require the one-copy observation again for both placements after repair.
 
-For this property alone, fail the second removal in a storage adapter and reopen. Add a seeded executor when task order or deadlines also matter. Confirm filesystem or thread behavior separately.
+For this property alone, a worker could fail the second removal in a storage adapter and reopen. Confirm filesystem or thread behavior separately if the claim depends on it.
 
 Fast CI includes an `external` runtime job (`.github/workflows/fast.yml:332–338,587–591`). The saved successful run provides only aggregate outcomes, leaving per-seed execution and agent involvement unverified (Megaswarm `research/evidence/2026-12-14-commonware.json:171–180`).
 

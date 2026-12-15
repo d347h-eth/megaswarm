@@ -2,7 +2,11 @@
 
 ## DST-01 — Virtual execution and durable agent sessions
 
-**Keep the client’s memory outside the crash.** A runtime can forget a turn, accept the same prompt again and still produce the right final answer. Nanocode checks what survived **before** the client resubmits. It also counts external effects independently of the agent’s transcript. These two observations distinguish lost work from repeated work.
+**When does the system owe the caller a result?** Our synthesis is to have the verifier record the request ID and the event that makes the work binding, outside the component that can crash. Interrupt just before and just after that event. Inspect reopened state before resubmission can hide a loss.
+
+If the project guarantees recovery only after acknowledgment, a lost unacknowledged request alone does not establish a violation. A stronger promise covering every submission needs an earlier observation. If an external action may already have run, check its receipt independently. A duplicate detector can pass when the action never happened. Where completion is required, check that separately. Without reliable receipts, [report the uncertainty before retrying](../../operation.md#claims-interruptions-and-recovery).
+
+**How much machinery is necessary?** Start by dropping and reopening the component if only the write policy matters. Add a seeded executor when the ordering of concurrent tasks decides which writes survive. Nanocode's simulator checks both attempted submissions and acknowledged turns, and counts external effects independently of the transcript.
 
 Static review of the shallow local snapshot, December 15, 2026. Simulator Rust paths are relative to `bin/nanocode-sim/src/`. No upstream code ran.
 
@@ -38,9 +42,11 @@ Keep the full invocation, shape, virtual timestamps, crash and reopen lines, fir
 
 **Evidence limits.** `bin/nanocode-sim/cfo.sh:110,165-166,1341-1348` declares a 16-seed canary with a random start and retains seed 48 for a lost snapshot answer. I found no matching runtime failure trace. `r2.log:11-18` reports 64 passes for `write_set --subject runtime`, a different workload. None of this measures agent productivity, real storage durability or live provider behavior.
 
-**Transfer.** Start with a drop-and-reopen check if only the write policy matters. Despite the simulator-only instruction, an explicit test target already contrasts a missing default prompt with a surviving `Running` turn (`crates/runtime/agent/Cargo.toml:10,56-57`, `crates/runtime/agent/tests/gatelog_parity.rs:393-440`). Add a seeded executor when task ordering matters. Preserve an independent client ledger and a tool receipt lookup. Without reliable receipts, surface uncertainty before anyone retries.
+**A narrower check exists.** Despite the simulator-only instruction, an explicit test target contrasts a missing default prompt with a surviving `Running` turn (`crates/runtime/agent/Cargo.toml:10,56-57`, `crates/runtime/agent/tests/gatelog_parity.rs:393-440`).
 
-Nanocode instructs concurrent writers to own separate scopes, pair new invariants with mutations and run focused checks. Its benchmark review rule does not establish separate ownership of this simulator’s judge (`AGENTS.md:11,22,33-36,39-48`). For a swarm, let one agent search seeds, give the writer only the reproducible turn and implementation scope, and have a reviewer hold the scenario and assertions fixed. Accept a repair only after reproducing the original failure, seeing the same interruption pass and checking that the planted omission still fails for the intended reason.
+Nanocode instructs concurrent writers to own separate scopes, pair new invariants with mutations and run focused checks. Its benchmark review rule does not establish separate ownership of this simulator’s judge (`AGENTS.md:11,22,33-36,39-48`).
+
+**Proposed handoff.** Give a missing record to the verifier first if a failed read could explain it. For a confirmed loss, give one writer the reproducible turn and implementation scope. The reviewer retains the scenario and assertions, reproduces the loss, sees the same interruption pass after repair and checks that the planted omission still fails for the intended reason.
 
 ## DST-03 — How the simulator becomes a development gate
 

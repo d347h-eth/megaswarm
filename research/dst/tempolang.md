@@ -2,7 +2,11 @@
 
 ## DST-05 — A custom VOPR and enforced determinism
 
-**Keep the vote ledger outside the voter.** A restarted voter can be internally consistent and still vote twice. TempoLang's simulator remembers the first vote even if the journal loses it.
+**When is a stall a failure?** Our synthesis is to give scenario authors the project's permitted faults and give the verifier the conditions under which progress is owed. If a pause is allowed while a dependency is unavailable, check safety throughout the interruption, restore the required conditions and measure progress from that point. If service must continue through the fault, waiting for recovery would miss the violation.
+
+Decide whose progress counts and what proves it. Catching up to old work may satisfy a recovery goal while leaving new work blocked. If the search budget runs out before the required observation, return an unresolved case. A simulator's step limit alone supplies no project deadline.
+
+**Which behavior needs simulation?** A scripted crash, a replaceable storage hook and an observer that survives the crash can expose an early acknowledgment. Vary peer order and timers when they determine whether the error becomes visible. TempoLang's VOPR keeps the real voter and remembers votes even if the voter forgets them. Its compiler restricts sources of nondeterminism. The driver still has to control their values and check the outcome.
 
 Source review of `sources/tempolang` at `2bf936ba925554f72f92a017c396aa3cfaeee8b7`. Driver citations refer to `src-tl/drivers/vopr.tl`. No upstream code was run.
 
@@ -44,10 +48,10 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 ### What to hand off
 
-`vopr seed 1 3` exits 1 on check 4. `vopr replay 1 3` succeeds if two in-process runs match on event hash, steps and verdict, even if both fail. The hash covers event kind, node and two fields. It omits the separate timestamp printed by `vopr trace 1 3`. Compare fresh-process traces at the first differing line. The team reports seed 174's hash `b0aead4f14834a80` and repeatable cross-process outputs. The lists pin no hash (driver 175–194, 945–968, 1060–1088).
+For the reported check 4 failure, the driver would return exit 1 from `vopr seed 1 3`. Yet `vopr replay 1 3` succeeds if two in-process runs match on event hash, steps and verdict, even if both fail. The hash covers event kind, node and two fields. It omits the separate timestamp printed by `vopr trace 1 3`. Compare fresh-process traces at the first differing line. The team reports seed 174's hash `b0aead4f14834a80` and repeatable cross-process outputs. The lists pin no hash (driver 175–194, 945–968, 1060–1088).
 
 Upstream directs agents to run affected local checks and push directly. The light workflow omits the general driver group. A standing seed campaign is proposed. I found no VOPR dispatch record, protected judge or evidence of agents resolving these failures (`AGENTS.md:3–12`, `.github/workflows/light-gate.yml:3–7,125–179`, `docs/EXEC_ENGINE.md:922–938`).
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/AGENTS.md#L3-L12
 
-**Suggested division of work.** Start with a scripted crash between acknowledgement and the next write, a replaceable storage hook and an external vote ledger. Add randomized scheduling when peer order or timeouts matter. For an unplanted failure, give one worker the revision, compiler and driver hashes, command, verdict and trace through the conflicting votes. Have a separate evaluator retain the case and judge, check that the repair survives the same crash, and require the mutant to trip the intended check. A changed draw order can make a seed pass by missing the crash.
+**Suggested division of work.** If recovery stalls, have the scenario author show that the required peers, messages and timers became available. A missing prerequisite may implicate the simulator. For a reproduced violation, give the repair owner the revision, compiler and driver hashes, command, verdict and trace through the violation. The evaluator retains the case and judge, checks that the repair survives the same crash and requires the mutant to trip the intended check. A changed draw order can make a seed pass by missing the crash.
