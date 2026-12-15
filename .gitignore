@@ -1,2 +1,5 @@
 # Keep the verbatim transcript with local machine paths on this machine.
 /archive/2026-12-14-swarm-riding.md
+
+# Local upstream checkouts for the deferred DST studies.
+/sources/

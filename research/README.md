@@ -44,6 +44,10 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 
 ## Deferred follow-up candidates
 
+### Deterministic simulation testing for coding swarms
+
+Start with `research/dst/README.md`. It holds the open work items, pinned local sources and a prompt for a fresh session. Begin with DST-01 or pick one independent question. The eventual goal is to help an agent design a project-specific simulator whose results can drive further assignments. The implementation reviews, comparison and guidance are all deferred.
+
 ### Further adversarial retrieval and selection checks
 
 If a future question warrants another pilot, vary one decisive fact or disclose only the evidence each agent requests from a predetermined set. Check whether that changes the recommendation for a reason supported by the guides. Retain only actionable retrieval or selection findings. Leave the underlying engineering assignments unexecuted.
