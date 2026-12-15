@@ -128,6 +128,8 @@ Read `AGENTS.md`, `runtime/TESTING.md`, `runtime/src/deterministic.rs` and `docs
 
 ### DST-09 — Simulated networks and consensus
 
+**Complete, December 15, 2026.** [Check what can still arrive during a partition](commonware.md#dst-09--simulated-networks-and-consensus) and which events the monitor can see. The schedule follows the source. No matching run trace was found.
+
 Read `p2p/TESTING.md`, `p2p/src/simulated/network.rs`, `consensus/src/simplex/mod.rs` and `consensus/fuzz/README.md`. Trace one adverse link schedule and the invariant checked across participants. Separate runtime determinism, input generation and the network model. Compare the claim about per-commit simulation in `docs/blogs/commonware-the-anti-framework.html` with available gate evidence. Identify what a worker must return to reproduce the failure.
 
 ### DST-10 — Storage fault fidelity and affordable exploration

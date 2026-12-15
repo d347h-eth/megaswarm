@@ -59,6 +59,50 @@ Fast CI includes an `external` runtime job (`.github/workflows/fast.yml:332–33
 
 https://github.com/commonwarexyz/monorepo/actions/runs/49353335305
 
+## DST-09 — Simulated networks and consensus
+
+**What can still arrive during a partition?** To check whether all validators stop finalizing and then recover, we would keep the production voters, signature checks and retries. Let the explorer control the links carrying votes and certificates. Commonware's mock applications can still share blocks through an in-memory relay. Include that path if missing blocks matter. To test the monitor alone, one reporter and two valid certificates suffice.
+
+Source review, December 15, 2026, at the DST-08 revision. The schedule follows the Ed25519 test. No upstream code ran. Paths beginning with `simplex/` are under `consensus/src/`.
+
+### What crosses the cut?
+
+1. **Schedule ten validators.** Each production engine runs a batcher, voter and resolver. Channels 0, 1 and 2 carry votes, certificates and requests for missing certificates. The mock application always approves certification. This fixed case uses the [DST-08 runtime](#what-repeats) with seed 42. Shuffling ready tasks and sampling link delays share a random stream. Virtual time advances in 1 ms cycles with idle jumps (`simplex/mod.rs:1023–1071,1190–1248,4170–4286`, `simplex/engine.rs:216–294`, `runtime/src/deterministic.rs:263–273,539–547`).
+2. **Isolate two groups of five.** Once every reporter has seen a finalized view of at least 50, the test removes 50 directed links one at a time. Each side alone lacks the seven votes for a fresh certificate (`simplex/mod.rs:51–81,1290–1335`, `simplex/scheme/ed25519.rs:1–17`, `utils/src/faults.rs:78–96`).
+3. **Follow a vote from 0 to 5.** Both remain tracked. The network processes earlier sends before removing that link. A link task already waiting to deliver a vote can finish after removal. Subsequent sends on that route drop until reconnection. Intact links use a 10 ms mean delay, 1 ms jitter and no random loss (`simplex/actors/voter/actor.rs:369–389`, `p2p/src/simulated/ingress.rs:282–297`, `p2p/src/simulated/network.rs:706–716,818–845,852–923,939–979`, `p2p/src/simulated/transmitter.rs:241–251,280–304`, `simplex/mocks/application.rs:449–482`, `simplex/mocks/relay.rs:48–89`).
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/p2p/src/simulated/network.rs#L1546-L1593
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/consensus/src/simplex/mod.rs#L4288-L4362
+
+### What does a quiet minute establish?
+
+The test allows ten seconds for outstanding work, then subscribes to each reporter for 60 seconds. Suppose validator 5 reports a verified finalization two seconds into that watch. This would trigger “engine should not notarize or finalize anything”. A verified notarization alone would escape. The voter reports both events, but only finalization updates the subscription (`simplex/actors/voter/actor.rs:1013–1040`, `simplex/mocks/reporter.rs:147–157,190–218,376–381`).
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/consensus/src/simplex/mocks/reporter.rs#L277-L310
+
+After reconnection each validator must reach a finalized view at least 50 above its own new baseline before the run's 900-second virtual deadline. Skipped views count toward that distance. The test also rejects reported faults, invalid signatures and blocked connections. It never compares finalized block digests across validators.
+
+**Proposed handoff.** Commonware names one reviewer team for all files (`.github/CODEOWNERS:1–4`). Have a verifier retain the test and feed each valid certificate separately to the reporter. If both must trigger the alarm, require the revised check to reject each event and accept a quiet minute.
+
+Replay twice with `just test --profile slow -p commonware-consensus test_partition_ed25519`. Return the revision, lockfile, toolchain, features and seed. Record link removals and deliveries by validator and virtual time through the first alarm or missed target. Resolve any replay divergence first. For validator 5, trace the certificate's view and signers back to their votes. If the certificate predates the split, ask the explorer to account for its delayed arrival. If recovery fails twice, give the engine owner the retained case and first missing vote or retry. Recheck the split and recovery after integration (`p2p/TESTING.md:45–49`, `AGENTS.md:43–55,64`, `justfile:146–163`).
+
+### What gates a change?
+
+In December 2024 Commonware reported running simulations on every commit. At this snapshot, pull requests, merge groups and pushes to main trigger Linux Coverage. It selects the `all` profile including this slow test. Its `Upload` job requires successful coverage partitions. On pull requests the job named `Slow-Tests` checks Fast's test matrix, which omits slow tests on that event. Merge groups and main pushes add them on macOS (`macros/impl/src/lib.rs:378–394`, `nextest.toml:6–19`, `.github/workflows/fast.yml:3–12,65–69,261–275,295–317,709–724`, `.github/workflows/coverage.yml:3–14,41–64,84–93`).
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/docs/blogs/commonware-the-anti-framework.html#L138
+
+https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/.github/workflows/coverage.yml#L132-L154
+
+Generated cases have different replay inputs. Retain the test name and `MINIFUZZ_BRANCH` token or the cargo-fuzz target and crash file (`consensus/fuzz/README.md:46–56,86–89`). The separate Slow workflow skips its fuzz jobs on draft pull requests (`.github/workflows/slow.yml:87–115`).
+
+The [saved sample](../evidence/2026-12-14-commonware.json) records successful Fast and Slow runs on one push and lists `Upload` as required at a later head. The sample supplies no partition trace, per-commit history or agent handoff.
+
+https://github.com/commonwarexyz/monorepo/actions/runs/49353335305
+
+https://github.com/commonwarexyz/monorepo/actions/runs/49353335347
+
 ## DST-10 — Storage fault fidelity and affordable exploration
 
 **Could retry hide the defect?** Commonware's replica must reopen at a consistent commit even when synchronization fails. A retry could repair a stale key index. We would keep production sync, startup and reads in the test. Share only the preparation that precedes the first operation at risk. Give the verifier expected values for each permissible commit before explorers interrupt storage.
