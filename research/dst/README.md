@@ -170,6 +170,8 @@ https://github.com/tempoxyz/tempo/pull/9920
 
 ### DST-14 — Antithesis and Reth state-root checks
 
+**Complete.** [Decide when a hosted run can settle a disputed read](tempo.md#dst-14--antithesis-and-reth-state-root-checks). The example is derived from source. No matching hosted trace was found.
+
 At the pre-series ancestor, inspect `contrib/antithesis/README.md`, `contrib/antithesis/reth-state-root/src/main.rs`, `contrib/antithesis/trie-shapes/src/harness.rs` and `.github/workflows/antithesis-reth-state-root.yml`. Trace how generated work, an independent model and recovery assertions interact. Separate local workload logic, image publication, platform behavior and evidence of actual hosted runs. Compare with Reth's own tools in DST-24 and DST-25.
 
 ### DST-15 — Antithesis and multi-node zones
