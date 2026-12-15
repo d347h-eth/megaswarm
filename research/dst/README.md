@@ -81,6 +81,8 @@ Follow `src-tl/dst/main.tl`, `src-tl/dst/modes.tl`, `scripts/dst-host.sh`, `src-
 
 ### DST-05 — A custom VOPR and enforced determinism
 
+**Complete.** `research/dst/tempolang.md` traces a lost vote record through restart and replay. The original campaign traces and any agent handoff remain unverified.
+
 Start with `docs/HILLCLIMB.md` under “VOPR”, `src-tl/tl0c/det.tl`, `src-tl/world/sim.tl`, `src-tl/drivers/vopr.tl` and `src-tl/tests/vopr.run`. Separate compiler restrictions from replay checks. Trace a four-validator run from faults to recovery and bounded progress. Investigate the reported 20,000 seeds, planted failures and two simulator bugs. The driver's `swarm` command sweeps seeds. Look separately for evidence of agents acting on those results. Explain which parts of the real voter run and what the simplified blocks and missing signatures leave untested.
 
 ### DST-06 — Complementary protocol simulations
