@@ -74,7 +74,7 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
 
-- **Nanocode** — [DST-02 Worker takeover](research/dst/README.md#dst-02--worker-claims-takeover-and-child-agents), [DST-03 Development gates](research/dst/README.md#dst-03--how-the-simulator-becomes-a-development-gate)
+- **Nanocode** — [DST-02 Worker takeover](research/dst/README.md#dst-02--worker-claims-takeover-and-child-agents)
 - **TempoLang** — [DST-04 Differential execution](research/dst/README.md#dst-04--differential-execution-as-a-simulator-oracle), [DST-06 Protocol simulations](research/dst/README.md#dst-06--complementary-protocol-simulations), [DST-07 Storage and restart](research/dst/README.md#dst-07--storage-and-restart-histories)
 - **Commonware** — [DST-09 Network and consensus](research/dst/README.md#dst-09--simulated-networks-and-consensus), [DST-10 Storage faults](research/dst/README.md#dst-10--storage-fault-fidelity-and-affordable-exploration)
 - **Tempo** — [DST-11 Existing actors](research/dst/README.md#dst-11--applying-commonware-to-existing-actors), [DST-12 Restart recovery](research/dst/README.md#dst-12--executor-marshal-and-restart-recovery), [DST-13 Four validators](research/dst/README.md#dst-13--four-validators-in-the-proposed-harness), [DST-14 Antithesis state roots](research/dst/README.md#dst-14--antithesis-and-reth-state-root-checks), [DST-15 Antithesis zones](research/dst/README.md#dst-15--antithesis-and-multi-node-zones)

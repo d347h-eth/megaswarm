@@ -69,6 +69,8 @@ Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` a
 
 ### DST-03 — How the simulator becomes a development gate
 
+**Complete** — [Nanocode’s development gate](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) traces a late completion and its canary. Source-derived plans include stale scenario names. No matching failure trace or full run was found.
+
 Read `AGENTS.md`, `scripts/check`, `bin/nanocode-sim/sweep.sh` and `bin/nanocode-sim/cfo.sh`. Trace one new invariant through a passing scenario, a deliberately broken variant, seed retention and the full release check. The surveyed default table contained 175 pass rows and 848 canary rows before runtime filtering and discovery. Reconcile declared checks with checks selected and actually run. Explain how focused checks keep agent iteration affordable.
 
 ## TempoLang

@@ -41,3 +41,47 @@ Keep the full invocation, shape, virtual timestamps, crash and reopen lines, fir
 **Transfer.** Start with a drop-and-reopen check if only the write policy matters. Despite the simulator-only instruction, an explicit test target already contrasts a missing default prompt with a surviving `Running` turn (`crates/runtime/agent/Cargo.toml:10,56-57`, `crates/runtime/agent/tests/gatelog_parity.rs:393-440`). Add a seeded executor when task ordering matters. Preserve an independent client ledger and a tool receipt lookup. Without reliable receipts, surface uncertainty before anyone retries.
 
 Nanocode instructs concurrent writers to own separate scopes, pair new invariants with mutations and run focused checks. Its benchmark review rule does not establish separate ownership of this simulator’s judge (`AGENTS.md:11,22,33-36,39-48`). For a swarm, let one agent search seeds, give the writer only the reproducible turn and implementation scope, and have a reviewer hold the scenario and assertions fixed. Accept a repair only after reproducing the original failure, seeing the same interruption pass and checking that the planted omission still fails for the intended reason.
+
+## DST-03 — How the simulator becomes a development gate
+
+**Check the plan before assigning a repair.** Nanocode asks concurrent writers to pair each new invariant with a mutation, rebase and rerun affected checks before pushing to master. It designates `scripts/check --full` as the release gate (`AGENTS.md:5,10-11,22,33-36`). Even a focused check here can fail on stale scenario names. A canary can pass for the wrong reason.
+
+Static review, December 15, 2026. No builds or runs. Simulator paths below start at `bin/nanocode-sim/`. Citations to `nc-build` and `build-opt` refer to `bin/nc-build/src/check.rs` and `crates/runtime/build-opt/src/check.rs`.
+
+https://github.com/nanocodexyz/nanocode/tree/7cf552eee843cf9b06a1258b0f3ab511665b9c13
+
+### A late child completion must preserve the answer
+
+1. **Control.** Each `request_close` seed runs 12 cases. In `WaitRead`, the real SDK, Claude client, turn inbox and GateLog use in-memory gates and a scripted transport. The root delegates two lookups, releases the second child and calls `wait_agent` for each. Once both markers appear in history the model answers with both. A subsequent root call gets “one more detail” (`src/requestclose.rs:36-47,170-183,253-297,555-624,807-815,870-889`).
+2. **Vary the order.** The seed and label `request_close WaitRead 0` drive the choice of ready tasks. Time advances when none is ready. This case sets no deliberate hang. Crashes or stalls trigger retries within six total epochs (`src/executor.rs:195-249`, `src/requestclose.rs:49-51,457-478,835-912`).
+3. **Plant the defect.** With no active or resuming delegates, pending messages or ongoing restoration, `TurnInbox::children` preserves the live answer while completions drain. The mutation `late_pass_replaces_answer` lets a later completion replace it. If the addendum wins, expect `WaitRead` to fail with both markers missing (`src/requestclose.rs:78-108`, `crates/runtime/agent/src/turn_inbox.rs:1828-1855,1911-1976`, `bin/nanocode-sim/Cargo.toml:23`, `crates/nanocode/Cargo.toml:77-78`).
+4. **Observe.** A fresh open must see `Completed`. Separately the host’s last published result must contain `found-alpha` and `found-bravo`. This permits extra text and repeated publications. It leaves real provider behavior and disk persistence open (`src/requestclose.rs:393-416,798-805,927-953,1031-1040`).
+
+`cfo.sh:346-357` retains seeds 3 and 8 as ordinary pass rows alongside a 100-seed canary. I found no trace tying either seed to a catch. This proposed comparison uses one build. Repeat for seed 8 and any failing seed.
+
+```text
+nanocode-sim --scenario request_close --seed 3 --verbose --twice
+nanocode-sim --scenario request_close --seed 3 --verbose --mutation late_pass_replaces_answer
+```
+
+`--twice` repeats only a passing first run. It checks the second verdict and a digest of case names and counts of epochs, crashes and model calls. Different schedules can agree. Repeat failures separately and compare `NANOCODE_SIM_POLLS` output. **Any** failing case, even a store setup error in another case, can produce `CAUGHT` and exit zero under mutation (`src/requestclose.rs:815-829,1073-1160`, `src/main.rs:1727-1733,2380-2400,2524-2532`).
+
+### Which checks would run?
+
+I reconstructed default Linux plans from source, assuming metadata and builds succeed. `scripts/check:59-68` delegates to Rust, which reads the table as text. `--plan` lists jobs. `--no-sim` skips simulation (`nc-build:128-144,967-1016`).
+
+- **Full.** Start with 175 pass and 848 canary rows (`cfo.sh:47-1111`). The 74 names in the usage string omit `cold_resume_wire`, `log_query`, `nested_meta` and `prompt_cache`, dropping 8 passes and 87 canaries. Add ordinary and `--twice` passes for 19 unlisted names. That gives **205 pass and 761 canary jobs** with 964 distinct names because two rows repeat (`cfo.sh:424-427`, `build-opt:109-135,239-335`). Even accounting for special shell handling, the parser rejects 13 fallback names including `backend_facts`. Their 26 pass jobs would fail before simulation (`src/main.rs:352,454,642-715,2216-2229,2268-2270`).
+- **Focused.** The diff and untracked files select crates and dependents. The planner follows textual module references and keeps names lacking an entry module. Changing only `src/requestclose.rs` reaches `request_close`, `host_interrupt` via its shared pump and those 13 missing entries. That gives **32 pass and 25 canary jobs**. Editing the table itself selects every scenario (`crates/runtime/build-opt/src/plan.rs:33-55`, `nc-build:374-405,470-505`, `build-opt:137-236`, `src/hostinterrupt.rs:47-53`, `cfo.sh:346-379`).
+- **Cost.** Focused checks use a fast build and eight seeds per pass by default. Full checks use a release build and 64. Rows can set minima. A trailing `--seed` overrides the runner’s range, so each pinned row above repeats one seed across eight release batches. The 100-seed canary starts with `0..1` and `1..8`, then batches of up to 16. Workers skip queued batches after a catch. I count **121 focused versus 6,737 full batches** before skips (`src/main.rs:457-463,640`, `build-opt:5-8,311-388`, `nc-build:82-84,149-153,506-516,573-607,630-659`).
+
+The release gate also checks compilation for native and Wasm targets, runs eight packages’ unit tests, tidy, state machine walks and canaries, and memory checks. Downstream checks depend on a configured consumer list (`nc-build:68-77,261-267,666-693,934-942,1017-1068`).
+
+### What the lead can accept
+
+The Rust gate rejects nonzero exits on pass jobs. A single canary batch with exit zero and a `MUTATION … caught by` line suffices, even for `canary:16:16`. A miss means no qualifying batch. A timeout or bad invocation can cause it. Preserve the build, flags, `output/check/sim-jobs.txt`, `output/check/sim.log` and the target directory’s `check-sim/sim-times.txt` before another check clears the logs. The report records a catching range and planned batch count. Only finished batches supply timings (`cfo.sh:183`, `build-opt:318-323,390-489`, `nc-build:536-555,630-659,694-699,828-830`).
+
+`sweep.sh:10-22` sums reported failures, including caught seeds, discards the log and can miss a crashed batch with no result. Only the continuous runner here consults `--mutations`. It would add both Linux DNS canaries, weight random batches by time, enforce the 16-catch floor and record up to 32 failing pass seeds per job. Its tracked file ends inside a quoted block (`cfo.sh:1166-1216,1262-1300,1338-1349,1438-1530`, `src/main.rs:1482-1485`, `src/dns.rs:61-85`).
+
+**Saved evidence.** `r2.log:11-19` reports 64 ordinary passes, eight with `--twice` and two mutations caught by 5 and 14 seeds for `backend_facts`, now rejected. The log identifies no build revision. No full run or agent speedup is established.
+
+**Megaswarm recommendation.** A direct test suffices to choose between two stored answers. Add seeded scheduling when arrival order controls which survives. Route stale names and unrelated catches to the gate owner. Give one writer a reproducible unmutated failure and the inbox code. The reviewer keeps the judge fixed and requires a trace showing the answer followed by the late addendum on both builds. Edits can change the order under the same seed. Accept only if the repair preserves the answer and the planted replacement still fails specifically in `WaitRead`.
