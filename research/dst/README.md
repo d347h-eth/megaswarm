@@ -172,7 +172,17 @@ Findings go in `research/dst/goempo.md`.
 
 ### DST-16 — A small Go event simulator as an acceptance gate
 
+**Complete.** [Decide when an event queue suffices](goempo.md#dst-16--a-small-go-event-simulator-as-an-acceptance-gate) and how to expose a contribution other participants could mask. The snapshot lacks a per-event trace of the reported simulation runs.
+
 Read `AGENTS.md`, `internal/sim/sim.go`, `internal/sim/sim_test.go`, `internal/sim/verify.go` and `scripts/verify.sh`. Trace the fixed seeds 1, 7 and 11 for four, five and seven validators. Where does the simulator control message order, loss, time and outages? What can the independent verifier establish? Use `docs/HOW-IT-WAS-BUILT.md` to distinguish the R6 simulation milestone from historical differential replay and subsequent mixed-client runs.
+
+### DST-33 — Delayed certification in the voter
+
+Trace `TestVoterCertifyGatesFinalize` in `internal/consensus/voter_test.go` through `internal/consensus/voter.go`. How can a reviewer tell whether the worker's test reached a pending certification, caught a premature vote and still allowed progress once the application accepted?
+
+### DST-34 — Reproducing a mixed-client stall in the validator engine
+
+Start with the halt at height 3,590 in `docs/DEVNET.md` and `TestEngineBuildsOnNotarizedUnfinalizedParent` in `internal/validator/engine_test.go`. Which observations let an agent reproduce the failure with the in-memory cluster, and which parts of the repair still require execution against Rust peers?
 
 ## Tempoflare
 
@@ -276,7 +286,7 @@ https://antithesis.com/blog/2026/mutation-testing/
 
 ### DST-31 — Compare the implementation studies
 
-In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for DST-01 through DST-25, marking any blocked or partial items. Use DST-26 through DST-29 where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
+In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for the implementation studies, including DST-33 and DST-34, marking any blocked or partial items. Use DST-26 through DST-29 where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
 
 For each proposed principle, identify the evidence, the design choice it changes, the cost, a condition under which it fails and a simpler alternative. Preserve disagreements, negative results and cases where an external runtime or narrower evaluator suffices. Separate what makes a simulation reproducible from what makes its verdict trustworthy and actionable by another agent.
 
