@@ -2,7 +2,13 @@
 
 ## DST-16 — A small Go event simulator as an acceptance gate
 
-**Check agreement and the evidence for it.** Every simulated validator must advance on a common chain. A fresh verifier then checks one validator's blocks and certificates using the same code Goempo uses for mainnet. A later stall shows why a lead still needs a network where the candidate's votes matter.
+**When is a small event queue enough?** Our synthesis is to ask where the competing choices occur. If production components accept explicit time and messages, let a queue choose the next delivery or deadline, resolve ties reproducibly and record the choices. A single invalid input can usually be checked with a fixture. If tasks race inside a component, a queue around it may expose the symptom without controlling the order needed to reproduce it. Consider [controlling task execution](commonware.md#what-repeats) there.
+
+**Make the candidate's contribution observable.** If the rest of the system can finish without a worker's implementation, a passing run gives weak evidence for that contribution. Ask the scenario author to make the contribution necessary or have a separate observer verify it directly. Compare participants' observations for agreement and check the resulting artifact against the project's rules. If the participant and verifier share the disputed implementation, seek an independent reference for that part.
+
+### What the Goempo checks establish
+
+Every simulated validator must advance on a common chain. A fresh verifier then checks one validator's blocks and certificates using the same code Goempo uses for mainnet. The later mixed-client runs show how other validators could mask a defect.
 
 Static review, December 15, 2026. Bare Go filenames are under `internal/sim`. Other paths are relative to Goempo's root, including `README.md` and `FRONTIER.md`. No upstream code was run.
 
@@ -59,8 +65,6 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 ### Suggested handoff
 
-For a single malformed certificate, start with a fixture. If delivery order competes with deadlines, give the production component explicit time and messages. Drive both from one seeded event queue.
-
 Have a worker return the revision, Go 1.26.10 and vendor snapshot, complete configuration, first failing check and affected height or node. Replay with `go test -count=1 -v ./internal/sim -run '^TestFaultyNetworkStaysSafeAndLive$'`. Record events through the first failure. The built-in summaries follow successful run and verification checks and provide no schedule digest. Compare time, sequence, recipient and payload on unchanged code. A changed send order shifts later random draws.
 
-Give one owner the failing transition. Have the lead retain the original test, confirm the fault still occurs after repair, check that removing certificate 9 still fails and rerun the full gate on the integrated revision. Require a mixed run for client compatibility.
+Give one owner the failing transition. Have the verifier retain the original test, confirm the fault is still injected after repair, check that removing certificate 9 still fails and rerun the gate on the integrated revision. For a claim about compatibility with another client, exercise both clients where progress depends on the behavior under review.
