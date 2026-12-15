@@ -338,7 +338,9 @@ These are separate follow-ups. Use them where they resolve a design question. Th
 
 ### DST-26 — Commonware's experimental StateLens workflow
 
-Start with `research/2026-12-14-commonware.md` §4 and `methods/adversarial-verification.md`. PR 4997 was a draft against `fuzzing`. Its snapshot `69a9aaa00eb42e809b51dc4acbf35709695dfad5` is absent from the local main clone. Trace the handoff from an agent-written prefix to independently controlled continuation and replay. What evidence distinguishes setup reached, behavior checked and coverage still valid after repairs? Identify what depends on the simulator and what the controller adds.
+**Complete.** [Check what the runner inherits at handoff](commonware.md#dst-26--commonwares-experimental-statelens-workflow). The reported controls used hand-written setups. No matching replay logs or verified agent handoff were found.
+
+Start with `research/2026-12-14-commonware.md` §4 and `methods/adversarial-verification.md`. PR 4997 was a draft against `fuzzing`. Its snapshot `69a9aaa00eb42e809b51dc4acbf35709695dfad5` is in `sources/commonware-statelens`. Trace the handoff from an agent-written prefix to independently controlled continuation and replay. What evidence distinguishes setup reached, behavior checked and coverage still valid after repairs? Identify what depends on the simulator and what the controller adds.
 
 https://github.com/commonwarexyz/monorepo/pull/4997
 

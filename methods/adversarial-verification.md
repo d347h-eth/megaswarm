@@ -39,7 +39,7 @@ Keep [a focused case](../research/dst/nanocode.md#dst-03--how-the-simulator-beco
 
 **Prototype limits.** StateLens was a draft against the research branch `fuzzing` at review. The controller checks edits against a permitted module and returns stage evidence to the author. Those checks provide no guarantee of sandbox isolation. The prototype allows a narrow exception to the control when no earlier harness event exists and witnesses meet stronger requirements. Record whether the control ran and justify any exception.
 
-`REACHED` judges the setup. Separately, the instrumentation campaign can finish `READY` after building targets and running its test gate, before fuzzing. A repair that changed audited files can leave coverage `UNVALIDATED`. Require a fresh audit before crediting those checks.
+`REACHED` judges the setup. [Check when the final observation was made and what pending work the runner inherits](../research/dst/commonware.md#dst-26--commonwares-experimental-statelens-workflow). Separately, the instrumentation campaign can finish `READY` after building targets and running its test gate, before fuzzing. A repair that changed audited files can leave coverage `UNVALIDATED`. Require a fresh audit before crediting those checks.
 
 https://github.com/commonwarexyz/monorepo/pull/4997
 

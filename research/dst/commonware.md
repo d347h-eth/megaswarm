@@ -140,3 +140,44 @@ PR 5832 reports cutting 716 history builds to three and test time from 18.44 to 
 https://github.com/commonwarexyz/monorepo/pull/5832
 
 **Proposed handoff.** Let one runner sweep the allowances. Record the revision, build, replica length, allowance, first refused operation and blob, and the expected and observed values at first reopen. Replay twice with `just test -p commonware-storage test_current_sync_interrupted_persist_is_retried`. If the refused operation differs, resolve that first. Give the writer one reproducible failure. Have a reviewer retain the case, check that substituting the previous commit's value fails before retry, and require intermediate recovery again after repair.
+
+## DST-26 — Commonware's experimental StateLens workflow
+
+**What does the runner inherit?** To check that a replica can verify and certify its first block on genesis, use Commonware's single-validator test (`consensus/src/marshal/standard/mod.rs:3079–3148`). If agents can vary the history and leave work pending, we would also check the transition as the runner takes over and compare pending replies against a known setup. Each check caught a mistake the other missed.
+
+Source review, December 15, 2026. PR 4997 was a [draft against `fuzzing`](../evidence/2026-12-14-commonware.json) at review. Paths below refer to this draft. No upstream code ran.
+
+https://github.com/commonwarexyz/monorepo/tree/69a9aaa00eb42e809b51dc4acbf35709695dfad5
+
+### Two controls on the same setup
+
+The TS-9002 comparison starts the existing marshal scenario and a hand-written reconstruction in separate deterministic runners, each given 64 zero bytes. The reconstruction stores the first block as verified, calls verify and certify on that block and checks the replies. Its final observation requires successful certification with no fetch or local wait. The ordinary control withholds the initial write (`statelens/differential/src/tests.rs:126–194`, `statelens/differential/src/cards/ts9002.rs:39–48,72–173`).
+
+**Reported at `392b116687` with uncommitted changes.** All four TS-9002 variants reached 5/5 and matched the reference after settling. Two deliberately changed versions tell us what each check missed.
+
+- Preparing the final witness too early still produced the same settled state. The validator reported `PARTIAL 4/5`. The handoff mark must immediately follow the read. The helper timestamps witness construction, so a reviewer still needs to check whether the values came from a fresh read (`statelens/docs/SPEC.md:7666–7672`).
+- Leaving an extra reply ready for the next fetch still earned `REACHED 5/5`. Only the comparison of resolver state caught it (`statelens/differential/src/digest.rs:166–171,217–227`).
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/docs/SPEC.md#L7509-L7546
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/runtime/target_states.rs#L629-L666
+
+**Replay limit.** Both sides run the same implementation, and settling can erase a timing difference. The fixture calls `done` itself, without the trusted runner's actor reports at release and end. The pinned script sends the fixture logs to `reach-verdict`, which now requires both reports. We predict `NO CONTINUATION` for an otherwise successful replay at this revision (`statelens/scripts/differential.sh:145–159`, `statelens/scripts/statelens.py:7202–7218,7578–7582,12241–12260`, `statelens/docs/SPEC.md:7548–7571`).
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/scripts/test_statelens.py#L7300-L7352
+
+### What can the reviewer credit?
+
+**Draft workflow.** The prompt assigns the agent setup and witness code. The controller connects them to the existing driver, which reclaims control and checks safety over a fixed window in the same simulation. It never waits for progress (`statelens/prompts/synthesize.md:3–22,50–61`, `statelens/scripts/statelens.py:6468–6504`).
+
+The controller replays empty input, then repeats with one earlier setup event withheld. It checks identities, order, the handoff and whether the control distinguishes the target. It allows up to three revisions and replays the retained version once more. Changed stage lines can leave `REACHED` annotated `nondeterministic` (`statelens/scripts/statelens.py:6913–6951,7050–7065,7120–7124,7430–7505,7616–7620,10847–10857,11072–11088,11235–11254`).
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/scripts/test_statelens.py#L7534-L7546
+
+**Separate experiment at `653279b8af` with uncommitted changes.** On three standard marshal bases, hand-written TS-0002 setups printed `reach 4/4` and passed both actor checks. The controller returned `UNVERIFIED 3/4` because of the final stage's entity bindings and control declaration. The authors leave real-agent synthesis unverified. We found no matching raw replay logs (`statelens/docs/SPEC.md:5248–5249,5417–5421`, `statelens/.gitignore:1–2`).
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/docs/SPEC.md#L5286-L5295
+
+**After edits.** The controller replays all retained cases for shared setup changes. A module-only edit rechecks siblings that name it and flags the rest. A build repair can change an audited predicate while its name and location still pass lint. The instrumentation campaign marks that coverage `UNVALIDATED` (`statelens/scripts/statelens.py:8291–8315,8939–8955,11327–11364,11391–11417,11520–11564`).
+
+**Our handoff.** Give an independent reviewer the instrumented base, build, saved attempt diff (`statelens/scripts/statelens.py:10912–10931`), input and all three replay logs. Resolve the first divergent observation before assigning a repair. After integration, rerun any skipped case the decision depends on and renew any stale audit.
