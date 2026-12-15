@@ -84,3 +84,9 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 - **Reth** — [DST-25 Bedrock assertions](research/dst/README.md#dst-25--assertions-for-bedrock)
 - **Related comparisons** — [DST-26 StateLens](research/dst/README.md#dst-26--commonwares-experimental-statelens-workflow), [DST-27 False and planted stalls](research/dst/README.md#dst-27--commonwares-false-stall-and-planted-stall), [DST-28 TigerBeetle](research/dst/README.md#dst-28--tigerbeetles-vopr-as-a-design-reference), [DST-29 Antithesis](research/dst/README.md#dst-29--antithesis-as-an-external-execution-environment)
 - **After the studies** — [DST-31 Compare implementations](research/dst/README.md#dst-31--compare-the-implementation-studies), then [DST-32 Write the framework guide](research/dst/README.md#dst-32--write-guidance-for-building-a-project-specific-dst-framework)
+
+## License
+
+Megaswarm's original content is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`). See `LICENSE` for the full terms.
+
+Third-party material quoted or referenced in this repository remains subject to its original terms.
