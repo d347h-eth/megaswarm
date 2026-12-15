@@ -374,6 +374,8 @@ https://antithesis.com/blog/2026/mutation-testing/
 
 ### DST-41 — Sharing a ready Bedrock guest
 
+**Complete.** [Fork before dispatch](comparisons.md#dst-41--sharing-a-ready-bedrock-guest) when tests need the same running guest. The missing scheduled command is a prediction from source. No matching run trace was found.
+
 `sources/bedrock` at `1d75d79122a6204efb61cbf1026513e655f38586`, the revision locked by Reth in [DST-25](reth.md#dst-25--assertions-for-bedrock).
 
 https://github.com/oss-garage/bedrock
