@@ -216,6 +216,8 @@ Findings go in `research/dst/nanoevolve.md`. Keep the simulator of the search ma
 
 ### DST-20 — Simulating the search controller
 
+**Complete.** [Decide whether a timed-out writer can supply the next parent](nanoevolve.md#dst-20--simulating-the-search-controller). The timeout digest is calculated from source. No matching run trace was found.
+
 Inspect `src/dst.rs`, `src/main.rs`, `src/pool.rs` and `src/bandit.rs`. Follow a modeled timeout, evaluator crash, rejection or duplicate diff into attempt accounting and the replay digest. Which production selection structures are exercised? Which failures are synthetic classifications? Check whether any real agent, evaluator or checkout lifecycle participates before claiming end-to-end coverage.
 
 ### DST-21 — Candidate acceptance in the MEV example
