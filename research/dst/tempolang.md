@@ -97,3 +97,39 @@ Upstream directs agents to run affected local checks and push directly. The ligh
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/AGENTS.md#L3-L12
 
 **Suggested division of work.** If recovery stalls, have the scenario author show that the required peers, messages and timers became available. A missing prerequisite may implicate the simulator. For a reproduced violation, give the repair owner the revision, compiler and driver hashes, command, verdict and trace through the violation. The evaluator retains the case and judge, checks that the repair survives the same crash and requires the mutant to trip the intended check. A changed draw order can make a seed pass by missing the crash.
+
+## DST-40 — Reference-supplied inputs in live simulation
+
+**Who must choose the input?** With an unused hash and an empty slot, one fixed call tests the 300-second expiry boundary. If early rejections block exploration of later effects, let the reference supply a valid argument. Credit the candidate for what it does with that argument. If selecting it matters, test the candidate's caller separately.
+
+We inspected TempoLang at `2bf936ba925554f72f92a017c396aa3cfaeee8b7` and decoded saved reference traffic. We ran no upstream code and found no corresponding candidate log or agent handoff. Bare filenames refer to `src-tl/oracle/`.
+
+### Reaching the last slot
+
+TempoLang needs a slot argument (`idx`) to look up the expiry of a hash in a ring. Its `check_and_mark_expiring_nonce` operation requires that index to equal its stored pointer. The production node reads the pointer to supply the argument. The test build removes those bindings (`examples/precompiles/nonce.tl:30–35,149–175,209`, `tests/oracle/run.sh:96–108`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/node/pc_lg_nonce.tl#L387-L398
+
+**Recorded evidence.** We expanded the v3 reply deltas in `tests/oracle/nonce-T15.trc.gz` (`docs/ARCHITECTURE.md:11753–11776,11902–11916`). Using the recorded pointers and key lists, our SplitMix64 calculations for T15 seeds 1 and 2 matched all 4,000 calls, 1,301 time settings and 106 storage edits. Each of 2,624 `WITNESS` replies supplied the current pointer, changing the zero placeholder 2,380 times.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/oracle/nonce-T15.trc.gz
+
+1. **Set up the wrap.** The driver keeps just the first and last six slots under observation. After call 239 of seed 1, an `ENV` edit moves the pointer from 6 to 2,999,995. Four successful marks advance it to the last slot, bypassing millions of ordinary writes (`live.tl:51–64,111–130,1364–1401`, `gen_nonce.tl:1–18,71–144`).
+2. **Supply the index.** On the 255th call (zero-based replay step 267 including 13 edits), `EXTERNS2` supplies timestamp 1,750,003,471. The generator chose a hash of 32 `0x44` bytes and an expiry 300 seconds later. `WITNESS` returns index 2,999,999. The driver copies the returned arguments into `OP`. Rust calls its own implementation with just hash and expiry (`oracle/src/proto_programs.rs:59–64,192–211`, `oracle/src/precompiles/nonce.rs:174–184`).
+3. **Check the writes.** The reference returns `OK`. Three of 58 observed cells change. The expiry becomes 1,750,003,771, the empty last slot receives the hash and the pointer wraps to zero (uncompressed bytes 123624–124247 from `WITNESS` through `CELLS`, starting at byte zero).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/oracle/live.tl#L1110-L1149
+
+### What the next agent can judge
+
+`oracle_live` sends requests serially to `tl-ref` and optionally records both directions. Offline replay feeds those pairs to the same comparator. The interpreter and linked native module use the pending `WITNESS` reply in preference to `OP` arguments. Each must match the outcome, including any rejection reason, and the listed cells. Both stores then receive reference values, so later agreement can depend on a correction (`src-tl/drivers/oracle_live.tl:126–147`, `live.tl:514–560`, `replay.tl:695–745,811–827,891–945,969–1055,1155–1175`).
+
+**Proposed control.** The team reports no surviving nonce mutations, counting compiler rejections and excluding witness checks (`docs/ARCHITECTURE.md:12003–12023`, `scripts/mutate.sh:518–520`). Call the operation directly from the state before call 255, changing only the index to zero. Require `WitnessMismatch` and unchanged cells. Editing only `OP` would leave the effective argument intact.
+
+**Which test catches the planted bug?** The planted `n-expiry-lt` changes `<= 300` to `< 300`. If executed on the recording, expect the first difference at step 5. The sixth call reuses a live hash at the boundary. The mutant would report `InvalidExpiringNonceExpiry` where the recording says `ExpiringNonceReplay`. The offline gate expects a compiler rejection, recorded as a skipped replay. With `TL_REF`, the interpreter test retries selected diagnostic failures without the conflicting clauses and accepts exit 1 alone. It uses seed `0x7e577000` for 1,500 steps. The unmodified live nonce test checks both paths over two 400-step seeds (`tests/oracle/mutants.txt:45,188`, `tests/oracle/static.txt:1–5,27–29`, `scripts/test.sh:980–989`, `tests/oracle/run.sh:69–74,157–169,322–348,395–453`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/oracle/run.sh#L412-L435
+
+**Check the scope.** The default 400 calls include both examples. If full replay (`TL_HEAVY=1`) reaches its coverage check with every call matching, we predict `2/3` against a required `2/2`. The recording never calls the current program's third operation, `get_nonce` (`tests/oracle/traces.txt:18`, `tests/oracle/run.sh:45,230–257`, `src-tl/node/pc_lg_nonce.tl:18–26`, `replay.tl:1081–1100`).
+
+**Suggested handoff.** Have the verifier retain the trace and control the comparison. Send the program and compiler revisions, both summaries and the first differing result or cell with the failing prefix. The operation owner can replay the decompressed trace without Rust. Require the verifier to repeat that check on the integrated build (`src-tl/drivers/oracle_replay.tl:7–21`). Pin the generator and `tl-ref` builds for fresh histories. For a disputed index, reproduce its selection through the node entry point before assigning a caller repair.
