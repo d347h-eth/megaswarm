@@ -140,3 +140,41 @@ PR 5832 reports cutting 716 history builds to three and test time from 18.44 to 
 https://github.com/commonwarexyz/monorepo/pull/5832
 
 **Proposed handoff.** Let one runner sweep the allowances. Record the revision, build, replica length, allowance, first refused operation and blob, and the expected and observed values at first reopen. Replay twice with `just test -p commonware-storage test_current_sync_interrupted_persist_is_retried`. If the refused operation differs, resolve that first. Give the writer one reproducible failure. Have a reviewer retain the case, check that substituting the previous commit's value fails before retry, and require intermediate recovery again after repair.
+
+## DST-27 — Commonware's false stall and planted stall
+
+**Was delivery still owed when the wait began?** Before assigning a stall to the sender, check for completion during the verifier's own reads. A fixed history can test the verdict. To discover whether delivery can interrupt those reads, schedule the production actor alongside the checker. Commonware runs one actor with a mock application and certificates, saving the cost of consensus and leaving agreement between nodes untested.
+
+Source review, December 15, 2026. [The earlier account](../2026-12-14-commonware.md#a-false-stall-caused-by-when-the-test-looked) describes the race. PR 6237 changed only `store.rs` on `fuzzing` at `ae28317`. The [reviewed snapshot](../evidence/2026-12-14-commonware.json) at `49e1e2e` follows it with the same file. No original crash input, run trace or agent handoff was found. No upstream code ran.
+
+### Why did the checker expect another delivery?
+
+In parent `013e77f`, the progress check SF-1 sees no pending acknowledgment. It awaits the processed height `p`, the reported block by digest and block `p+1` by height. During those queries the application can receive `p+1` and hold its acknowledgment. That delivery enters the starting count. The actor allows only one outstanding acknowledgment, so waiting for further progress produces a false stall.
+
+https://github.com/commonwarexyz/monorepo/blob/013e77ffede76b2597afe243a0e98d896cd55a86/consensus/fuzz/experimental/marshal/src/marshal/store.rs#L1274-L1321
+
+SF-1 already required a floor set since restart, a report covering every such floor's round, a local reported block at or below `p` and a stored successor. The fix checks that the tip announced to the application covers `p+1` and rechecks pending acknowledgments. If none are pending, it records the count and submits the report without yielding. On `Feedback::Ok` it allows five 20 ms virtual sleeps, each followed by a mailbox query. A rise in `p` or a new delivery above `p` suffices. A duplicate at `p` no longer counts (`store.rs:399–423,1069–1084`).
+
+https://github.com/commonwarexyz/monorepo/blob/ae28317360911438ba27169bd7f77e208300f9e9/consensus/fuzz/experimental/marshal/src/marshal/store.rs#L1300-L1364
+
+### Which deliveries distinguish the cases?
+
+The actor waits for storage sync and never dispatches above its finalized tip. A tip announcement can precede sync. If the actor omits the announcement, SF-1 can miss a stall entirely (`consensus/src/simplex/marshal/mod.rs:314–339`).
+
+https://github.com/commonwarexyz/monorepo/blob/ae28317360911438ba27169bd7f77e208300f9e9/consensus/src/simplex/marshal/core/actor.rs#L1963-L2007
+
+The tests extend a 29-step script including a graceful restart. `FuzzRng` uses the byte `[0]` to shuffle ready tasks. The harness delays archive syncs eight scheduler turns (`store.rs:768–848,1106–1115`, `runtime/src/deterministic.rs:582–615`).
+
+- **No obligation.** Supply block 2 without a finalization covering it. The actor must wait.
+- **Delivery due.** Report finalization 15, acknowledge blocks through 13 and prune away block 9. Setting a floor at 9 now waits for that block. Reporting finalization 13 should clear the wait and release the stored block 14 (`store.rs:433–438,851–866`, `consensus/src/simplex/marshal/core/actor.rs:2778–2845`).
+- **Planted stall.** Repeat the second script in buffered mode. The reporter retains block updates from 14 onward with their acknowledgments and returns success. The application never sees those blocks (`store.rs:82–129`).
+
+The first two scripts need only finish without panic in buffered and unbuffered modes. The plant expects `SF-1 violated` without checking which height triggered it or whether the hook intercepted it. The test trace omits SF-1's decision (`store.rs:974–1041`).
+
+https://github.com/commonwarexyz/monorepo/blob/ae28317360911438ba27169bd7f77e208300f9e9/consensus/fuzz/experimental/marshal/src/marshal/store.rs#L2668-L2767
+
+**Proposed handoff.** Keep the `exp_marshal_actor_standard_store_cert_mock` crash file, build, features and decoded operations. Replay twice on the failing revision. Resolve the first difference in query replies, delivery order or acknowledgments. Send a stale baseline to the checker author. Before assigning a missed delivery to the actor owner, independently confirm the stored finalization, completed sync, cleared floor and available capacity (`consensus/fuzz/experimental/README.md:74–80,115–117`).
+
+After integration, have an independent verifier reproduce delivery during the queries without an alarm and run both `sf1_` tests. For the buffered pair, record SF-1 waiting for 14 in both, then normal receipt in one and interception with the matching alarm in the other. Keep that detail with the review. After a storage model change shifted schedules, Commonware chose to assert just the invariant name in permanent planted tests.
+
+https://github.com/commonwarexyz/monorepo/commit/1dca1a8d773304c32a5e690a17d6be3e403d9c76

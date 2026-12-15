@@ -53,7 +53,7 @@ https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf357096
 
 https://github.com/commonwarexyz/monorepo/pull/5832
 
-PR 6237 merged into `fuzzing`. A checker could wait for a delivery that had already happened. The authors added a case that withholds a genuinely owed delivery and expects the specific stall alarm. The check still depends on the actor reporting a high enough tip. See `research/2026-12-14-commonware.md` §§2–4 for the code and branch history.
+PR 6237 merged into `fuzzing`. A checker could wait for a delivery that had already happened. The authors paired a normal delivery with a case that withholds it. Before accepting a checker repair, [verify that the same delivery was due in both runs](../research/dst/commonware.md#dst-27--commonwares-false-stall-and-planted-stall) and that withholding it triggered the specific stall alarm. The check still depends on the actor reporting a high enough tip. See `research/2026-12-14-commonware.md` §§2–4 for the code and branch history.
 
 https://github.com/commonwarexyz/monorepo/pull/6237
 
