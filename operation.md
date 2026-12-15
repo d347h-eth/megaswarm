@@ -12,10 +12,10 @@ https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db
 
 ## Choose the next assignment from measurements
 
-1. **Resolve blockers first.** Compare the report with the raw observation. Send a disagreement between them to the measurement owner. Send a reproducible failure of a required case to the component owner.
-2. **Turn a signal into a bounded experiment.** When required cases pass, look for repeated target misses or regressions. Several misses can share one cause. Have the lead pick a case that limits the whole operation, name the suspected cause and budget, and record who takes it.
-3. **Set the acceptance rule before dispatch.** Require complete results and enforce each mandatory check and resource limit. For an optimization, require an agreed end-to-end gain beyond noise. A higher local score may simply move the bottleneck.
-4. **Measure again on the accepted revision.** Once a target holds, retire the assignment and keep the regression check. Drop stale proposals when the bottleneck moves. After a rejection, keep the incumbent and record what new evidence could justify another attempt.
+1. **What changed?** Compare the report with the raw observation on the named revision. Send a disagreement to the measurement owner. A reproducible violation of a required case goes to the component owner. If a count has no preferred direction, flag the change for review and stop there.
+2. **Is an experiment worth assigning?** An improvement over the last accepted result may still miss the target. A regression may still meet it. Check mandatory constraints first. Use projected gains to propose experiments. Let the lead decide which gap limits the whole workload and is worth the cost of verifying a change.
+3. **How many workers can make progress?** If several misses may share a cause, ask one investigator to distinguish them. [Split independent repairs](coordination.md#decompose-the-assignment) when each has a reproducible case. If ideas compete for one outcome, [compare alternatives](methods/competitive-implementation.md#run-a-bounded-comparison) only when verification capacity permits. Record each owner, hypothesis and budget.
+4. **When should the loop stop?** Set the acceptance rule before dispatch. Require complete results and enforce mandatory checks and resource limits. For optimization, confirm an end-to-end gain beyond noise. Remeasure on the accepted revision. Retire resolved or stale assignments and keep regression checks. After rejection, keep the incumbent until new evidence justifies another attempt.
 
 See [the measurement study](research/2026-12-15-recurring-assignments.md) for a possible reporting error in Nanocode, Uphill's grouped proposals, Goempo's reported dispatch and TempoLang's rejected local gain.
 
@@ -66,15 +66,17 @@ Identify which workers supplied distinct evidence that changed a decision. Drop 
 
 ## Protect the decision
 
-**Before dispatch, test the judge.** For automated selection, have an independent verifier freeze the cases, expected effects and thresholds. Run a known solution and a plausible shortcut through the same submission and reporting path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the comparison still declares a winner, assign the verifier to repair it before funding a search.
+**What may the swarm accept automatically?** Within the project's approval rules, limit automation to claims the verifier can establish independently. Derive required cases, expected effects and thresholds from the assignment. Freeze them before dispatch. If a check covers only part of a claim, let workers use it for feedback and reserve the decision for a reviewer.
 
-**Give the verifier control over acceptance.** Where the project permits automation, make advancement depend on a verifier's verdict for the submitted revision. Compare required cases with those actually exercised. A missing verdict leaves that contribution open. Check whether the writer or its code can change the reference, cases, scoring or recorded observations. Where that is possible, withhold automatic acceptance and have a reviewer reproduce the result against independently retained checks.
+**Could skipping work improve the result?** Run a known solution and a plausible shortcut through the same submission, scoring and selection path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the affected candidate can still win, assign the verifier to repair the check before funding a search.
+
+**Who can change the verdict?** If the writer or its code can alter the reference, cases, scoring or recorded observations, withhold automatic acceptance. Have a reviewer reproduce the result with independently retained checks. At selection, match the cases actually exercised against the frozen list. Require a passing verdict for each mandatory case on the submitted revision. Keep incomplete candidates out of selection, including [selection as parents for later agents](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
 
 If quality depends on judgment, [calibrate a critic with the decision owner](methods/generator-evaluator.md#adapt-the-loop) and reserve disputed choices for that owner. A worker can propose a change to the criteria. Only the authorized owner can adopt it.
 
-**Keep control through scoring.** Match each planned attempt to its revision, raw observations and verdict. Distinguish wrong results from timeouts and missing evidence. Count every attempt and its cost. Use selective retries for diagnosis. To replace a score, repeat the full set on one build. If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh. See [how omitted work and selective retries change a score](research/2026-12-15-independent-evaluation.md).
+**What does a retry establish?** Match each planned attempt to its revision, observations and verdict. Separate wrong results, timeouts and missing evidence. Use retries to diagnose failures and decide what still needs work. To compare strategies, keep first attempts visible and count all costs. If retries are part of the strategy, compare under the same budget and declared retry rules. To replace a run's score, repeat the full set on one build. See [how omitted work and selective retries change a score](research/2026-12-15-independent-evaluation.md).
 
-Nanocode's agent instructions require counting failed attempts and separate review of scoring changes. Check compliance in the actual run. TempoLang fixed a runner that silently lost expected results. These precedents matter when the same swarm can propose both code and a more permissive definition of success.
+If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh. Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L41-L49
 

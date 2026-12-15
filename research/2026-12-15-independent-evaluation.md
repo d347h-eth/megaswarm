@@ -2,7 +2,9 @@
 
 December 15, 2026 · SW-02 · Supports “Protect the decision” in `operation.md`.
 
-**Test the judge before funding a search.** The reference should pass, a shortcut should fail for a known reason and missing evidence should block selection. If full checks are expensive, start with one representative case and limit automated decisions to what it covers.
+**What may this judge decide for the swarm?** Our synthesis is to follow one obligation from the assignment to the final selection. Can the verifier establish independently what work was required, what the candidate actually did and whether the selector saw that verdict? A check that answers only part of the question can still guide a writer. Reserve the remaining decision for another check or an accountable reviewer.
+
+**Would a cheaper shortcut win?** Hold the worker's apparent success fixed and change the observed effect. Then remove a required input or result. The verifier should reject the wrong effect for the expected reason and the selector should withhold approval when evidence is missing. If full evaluation is expensive, try these controls on one representative case before dispatching a wave.
 
 This follows up on §10 of `research/2026-12-14-swarm-riding.md`. We inspected source and published accounts without running upstream code.
 
@@ -38,11 +40,13 @@ https://github.com/tempoxyz/tempo-evals/blob/dc04576312835b6f9060abca42be8e57f7f
 
 ## Follow the verdict into the report
 
-**Check both status and score.** Limits are 900 seconds for the worker, 300 for the verifier and 180 per submission command. If the grader catches a command timeout or missing submission output, the wrapper writes zero scores, skips quality grading and exits 0. The suite guide says missing quality configuration produces no reward. The wrapper and tests specify a file containing zero scores and exit 1, just as for a grader failure without internal scores. How Harbor handles that exit or a killed verifier remains unverified.
+**Check both status and score.** Limits are 900 seconds for the worker, 300 for the verifier and 180 per submission command. When the grader records a command timeout or missing submission output as a zero reward, the shell check exits 1. The outer Python wrapper sees the scores file, writes zero scores, skips quality grading and exits 0. The suite guide says missing quality configuration produces no reward. The wrapper and tests specify a file containing zero scores and exit 1, just as for a grader failure without internal scores. How Harbor handles that exit or a killed verifier remains unverified.
 
 https://github.com/tempoxyz/tempo-evals/blob/dc04576312835b6f9060abca42be8e57f7fb427f/shared/tempo/verifier/src/result.js#L65-L73
 
 https://github.com/tempoxyz/tempo-evals/blob/dc04576312835b6f9060abca42be8e57f7fb427f/tasks/tempo-v1/transfer-batched/tests/correctness/verify-tempo.sh#L37-L73
+
+https://github.com/tempoxyz/tempo-evals/blob/dc04576312835b6f9060abca42be8e57f7fb427f/tasks/tempo-v1/transfer-batched/tests/test.sh#L1-L9
 
 https://github.com/tempoxyz/tempo-evals/blob/dc04576312835b6f9060abca42be8e57f7fb427f/shared/global/rewardkit-lib/stable_bench_rewardkit/tempo/verifier.py#L45-L92
 
@@ -82,13 +86,17 @@ https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/guard.rs#L79-L136
 
-**Retries.** Nanoeval can retain a valid reward after an agent timeout. A verifier timeout discards it. Its authors report a scripted local run with 7 passes in 24 attempts. On retry, 4 of 10 failures and 1 of 7 errors passed. Their combined comparison replaced the retried rows, yielding 12/24 after 41 attempts. Nanocode's instructions separately require counting every attempt and rerunning a whole arm on one build to replace a score. Keep the original result and all costs.
+**Retries.** Nanoeval can retain a valid reward after an agent timeout. A verifier timeout discards it. Its authors report a scripted local run with 7 passes in 24 attempts. On retry, 4 of 10 failures and 1 of 7 errors passed. Their combined comparison replaced the retried rows, yielding 12/24 after 41 attempts. The combined view also excludes the original costs of replaced attempts. Nanocode's instructions separately require counting every attempt and rerunning a whole arm on one build to replace a score.
+
+For a lead asking which cases still need work, the latest results can guide reassignment. For a lead comparing swarm strategies, preserve the first attempts and all costs. The five additional successes show what retries recovered in this example. They establish no improvement in first-attempt performance.
 
 https://github.com/nanocodexyz/nanoeval/blob/e6180b8ab86b78a77760545524cea34925d9c53a/src/Verdict.ts#L167-L223
 
 https://github.com/nanocodexyz/nanoeval/blob/e6180b8ab86b78a77760545524cea34925d9c53a/src/Result.ts#L106-L111
 
 https://github.com/nanocodexyz/nanoeval/blob/e6180b8ab86b78a77760545524cea34925d9c53a/src/Compare.ts#L149-L161
+
+https://github.com/nanocodexyz/nanoeval/blob/e6180b8ab86b78a77760545524cea34925d9c53a/src/Compare.ts#L168-L245
 
 https://github.com/nanocodexyz/nanoeval/blob/e6180b8ab86b78a77760545524cea34925d9c53a/DECISIONS.md#L3363-L3377
 

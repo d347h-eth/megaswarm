@@ -36,7 +36,7 @@ Use `coordination.md` to split work, compare Goempo's designated owners with Cur
 
 **Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
 
-For recurring work, [choose the next assignment from measurements](operation.md#choose-the-next-assignment-from-measurements) and [check the evaluator before dispatch](operation.md#protect-the-decision).
+[Check what the evaluator can accept](operation.md#protect-the-decision) before dispatch. For recurring work, [decide whether a measurement warrants another assignment](operation.md#choose-the-next-assignment-from-measurements).
 
 **Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
 

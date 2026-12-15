@@ -2,9 +2,19 @@
 
 December 15, 2026 · SW-01 · Supports “Choose the next assignment from measurements” in `operation.md`.
 
-**Which worker should get the next task?** Nanocode's memory measurements illustrate the choice between investigating a product defect and repairing the report. Goempo records who actually received a failure. TempoLang shows when to stop pursuing a local gain.
+**Should this measurement create an assignment?** Our synthesis depends on what the project requires. A reproducible violation of a required behavior warrants a repair. An unmet improvement target suggests an experiment. A change in a count with no preferred direction may warrant review alone. If the report contradicts the raw observation, resolve that disagreement before assigning writers.
+
+**How many owners does a report justify?** One cause can move several scores and one score can hide several causes. Ask one investigator to separate the contributing cases. Split repairs only when each can proceed with its own evidence. Recheck the combined workload before spending the next round on the old ranking.
 
 ## What Uphill can propose
+
+Uphill's instructions ask agents to report individual misses with reasons, check that deliberately worsening a metric lowers its score and track some counts for review without setting a target. For sizes and counts, the baseline records accepted values separately from targets. This lets a lead distinguish a regression from remaining room for improvement. Timings require a separate comparison.
+
+https://github.com/wevm/uphill/blob/a70548c6661b0cda189a37cc7208735c6f2cc4d2/SKILL.md#L18-L28
+
+https://github.com/wevm/uphill/blob/a70548c6661b0cda189a37cc7208735c6f2cc4d2/SKILL.md#L53-L64
+
+https://github.com/wevm/uphill/blob/a70548c6661b0cda189a37cc7208735c6f2cc4d2/docs/guides/baselines.md#L3-L9
 
 Nanocode asks contributors to compare performance on interleaved runs and record accepted sizes and counts. Its generated rules come from metric descriptions. The memory script reads simulator rows and writes measurements per backend and mode to `$UPHILL_METRICS`. The configuration takes the maximum retained-memory ratio and records the invariant verdict separately.
 
@@ -26,7 +36,7 @@ https://github.com/wevm/uphill/blob/a70548c6661b0cda189a37cc7208735c6f2cc4d2/doc
 
 **Worked calculation from saved values.** Four Codex modes exceed the 1.05 ratio target, yet the saved invariant verdicts pass. The simulator also allows per-message and fixed overhead. Assume the eight recorded cases recur and the six local memory metrics have equal weight.
 
-Improving only `codex/paged` to target moves the maximum from 1.20 to 1.15. Uphill's curve moves the metric from 84 to 86, worth a third of a category point. Bringing all four to target scores 90, worth one point. That yields one grouped opportunity. A lead might ask one worker whether the modes share excess allocations.
+Improving only `codex/paged` to target moves the maximum from 1.20 to 1.15. Uphill's curve moves the metric from 84 to 86, worth a third of a category point. Bringing all four to target scores 90, worth one point. That yields one grouped opportunity. The grouping follows the score calculation. It provides no evidence that the modes share excess allocations. A lead could give one worker that question before commissioning any changes.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/.agents/uphill/uphill.baseline.yaml#L142-L170
 

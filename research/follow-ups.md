@@ -29,7 +29,7 @@ stop, including if evidence runs out.
 
 ### SW-01 — From measurements to recurring assignments
 
-**Closed December 15, 2026.** See “Choose the next assignment from measurements” in `operation.md` and `research/2026-12-15-recurring-assignments.md`. Route verified failures first. Uphill's rankings suggest experiments. Judge changes on the full workload and retire stale proposals. Goempo reports a directed handoff. We found no evidence that Uphill dispatched workers.
+**Closed December 15, 2026.** [Decide whether to dispatch](../operation.md#choose-the-next-assignment-from-measurements) and how many independent assignments a measurement supports. [The evidence](2026-12-15-recurring-assignments.md) includes a directed handoff at Goempo. We found no evidence that Uphill dispatched workers.
 
 The playbooks start with a chosen goal. How does the lead choose the next goal without rewarding a local improvement that makes the whole system worse?
 
@@ -39,7 +39,7 @@ For `operation.md`, identify which measurements may trigger work, which must blo
 
 ### SW-02 — Independent evaluation before the first worker starts
 
-**Closed December 15, 2026.** “Protect the decision” in `operation.md` now requires a passing reference, a specific rejection and a check that incomplete evidence blocks selection. `research/2026-12-15-independent-evaluation.md` traces Tempo's batch verifier and Nanoeval's reported retry comparison. The missing-input case is a source-based prediction. No upstream task ran here.
+**Closed December 15, 2026.** [Decide which results can advance automatically](../operation.md#protect-the-decision) and what a retry proves. [The evidence](2026-12-15-independent-evaluation.md) traces Tempo's verifier and Nanoeval's reported retry comparison. The missing-input case is a source-based prediction. No upstream task ran here.
 
 We tell leads to protect the judge. How can a lead tell whether a proposed check distinguishes a solution from a shortcut before spending inference on it?
 
