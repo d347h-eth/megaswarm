@@ -238,7 +238,23 @@ Findings go in `research/dst/nanorust.md`.
 
 ### DST-23 — Generated programs, independent comparisons and reduction
 
+**Complete.** [Decide which comparisons must survive reduction](nanorust.md#dst-23--generated-programs-independent-comparisons-and-reduction). The example follows a planted discrepancy in source. No run log or agent handoff was found.
+
 Inspect `AGENTS.md`, `crates/sim-core/src/canary.rs`, `bin/nanorust-sim/src/main.rs`, `bin/nanorust-sim/src/ir/reduce.rs`, `bin/nanorust-sim/sweep.sh` and `.github/workflows/ci.yml`. Trace one generated program across the interpreter, native code and external compiler references. How do optional backends, reduction and canaries change what an agent can claim? Separate deterministic input generation from control of the execution schedule.
+
+The three leads below share the Nanorust revision above. Start at `bin/nanorust-sim/src/main.rs:485–496` and follow `check` in the named files alongside it.
+
+### DST-35 — Shared work across machines
+
+Compare `flightsim.rs:375` and `meetsim.rs:469`. When a build owner disappears, what lets another machine take over without duplicating work that already finished?
+
+### DST-36 — Startup and forwarding
+
+In `nodesim.rs:455`, which observations distinguish a slow startup from a lost request when a process exits during forwarding?
+
+### DST-37 — Cache isolation for concurrent clients
+
+In `cas_sim.rs:953` and `swarm.rs:844`, how can a verifier tell that concurrent clients sharing a cache each received the right result after an edit or eviction?
 
 ## Reth
 
