@@ -9,7 +9,7 @@ Choose an open item that matches the decision you need to make. The [root backlo
 Use the prompt for an open study. Substitute the desired ID from the [root backlog](../README.md#swarm-research). The checks at the end have separate instructions.
 
 ```text
-Read research/follow-ups.md in Megaswarm. Take SW-03 only. Read the
+Read research/follow-ups.md in Megaswarm. Take SW-10 only. Read the
 relevant current guidance and follow the named evidence. Lead with a
 decision another swarm operator could make. Explain which constraint
 favors one approach, what enforces quality and what change would favor
@@ -52,6 +52,8 @@ https://github.com/tempoxyz/tempo-evals
 https://github.com/nanocodexyz/nanoeval
 
 ### SW-03 — Proofs and compiler-enforced guarantees
+
+**Closed December 15, 2026.** [Decide when a proof can settle acceptance](../methods/adversarial-verification.md#when-can-a-proof-settle-acceptance) and which assignments still need executable checks. [The evidence](2026-12-15-proof-obligations.md) traces an independently supplied statement and a compiler change that leaves TempoLang's saved translation results stale. We checked source and hashes without running upstream code.
 
 When can agents search freely within a fixed specification? Compare one independently supplied proof obligation with one compiler restriction or translation check. Identify who can change the statement, which assumptions remain trusted, and whether a proof or counterexample can become a reusable assignment.
 

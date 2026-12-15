@@ -54,6 +54,14 @@ PR 6237 merged into `fuzzing`. A checker could wait for a delivery that had alre
 
 https://github.com/commonwarexyz/monorepo/pull/6237
 
+## When can a proof settle acceptance?
+
+**Our synthesis.** Invite competing rewrites when an independent verifier can check each against the same approved statement. For complementary proofs, assign distinct lemmas and have the verifier check the assembled proof against the full claim. Keep definitions, preconditions, allowed assumptions and the checker under the project owner's control. If a worker needs a stronger precondition, send the owner the proposed change and the cases it would exclude.
+
+**Could a candidate skip required work?** A theorem about every successful compilation can still hold when the compiler refuses a required input. Check completion separately before ranking candidates. Recheck the proof or compiler guarantee on the combined revision. Match the exact statement and code, establish that callers meet the preconditions and check whether the verdict proves or refutes the claim.
+
+**Would a cheaper check decide it?** One confirmed counterexample can reject a universal claim. Keep the input, expected effect and failing build as a regression assignment. One runner can settle a fixed case or exhaust a small agreed domain. If coverage falls short, narrow the conclusion and return the remaining decision to the owner. [See how compiler changes and counterexamples affect acceptance](../research/2026-12-15-proof-obligations.md).
+
 ## Would the protection reject the wrong behavior?
 
 **Playbook for historical defects.** Our adaptation of TempoLang's `bugrev` work. Use a past mistake to find where the same class could still escape. The work product is evidence for a particular protection and the next gap worth investigating.
