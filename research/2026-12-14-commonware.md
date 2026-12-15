@@ -6,7 +6,7 @@ Research update, December 14, 2026
 
 A second useful practice has already landed in Commonware. A recovery test prepares the expensive part of its history once, makes independent copies of durable state, then interrupts each run at a different point. The authors report cutting test time by 73% while preserving 358 attempts.
 
-For a worked ArtGod example, see `playbooks/artgod-validation-control.md`. The Git and GitHub measurements are summarized in `research/evidence/2026-12-14-commonware.json`.
+The Git and GitHub measurements are summarized in `research/evidence/2026-12-14-commonware.json`.
 
 ## What Commonware's public evidence supports
 

@@ -4,8 +4,6 @@ Reviewed December 14, 2026. The first study is preserved in `research/2026-12-14
 
 **Start with one named failure and a way to tell when it is gone.** Let several agents propose explanations or compete on implementation. Give a separate evaluator control over what counts. TempoLang has a particularly useful example of running candidate development in parallel while measuring one candidate at a time. It also has a comparison error worth understanding before borrowing its setup.
 
-For ArtGod, the first practical exercise is in `playbooks/artgod-first-campaign.md`.
-
 ## What the investigation established
 
 I fetched non-shallow Git histories over SSH for the five original projects, Goempo, Nanoevolve and Uphill. I inspected the source and history of selected paths, fetched four Tempo pull request heads, and checked public Actions runs and job logs through the authenticated GitHub API. The clones used Git object filters to avoid transferring unused content. The links below pin source files and diffs to commits.

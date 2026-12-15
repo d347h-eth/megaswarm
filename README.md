@@ -47,7 +47,7 @@ Explain which project constraint drives the choice. Cite the evidence, its limit
 
 Specify the first assignments, what each worker may see or edit and who can accept the combined result. Name the observation that would disqualify it and how acceptance is blocked if evidence is missing. Combine roles where judgment stays independent. Say when to reassign, shrink or stop within the time, spend and review limits.
 
-See [evidence and corrections](research/README.md) for the original studies, historical application exercises and how to update the guidance.
+See [evidence and corrections](research/README.md) for the original studies and how to update the guidance.
 
 ## Research backlog
 
