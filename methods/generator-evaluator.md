@@ -6,6 +6,12 @@ Choose this when one agent can revise an artifact but tends to rationalize its o
 
 With no agreed audience or owner of tradeoffs, stop at the unresolved decision. A convincing critic cannot supply missing intent. If independent evidence could narrow the choice, use `methods/parallel-investigation.md`. If the owner can supply example judgments and evaluate a proposed outcome, try a bounded loop.
 
+## Would another critic help?
+
+**Our synthesis from [three firsthand accounts](../research/2026-12-15-product-judgment.md).** Add a critic if it can independently observe behavior the writer may miss. If a rule admits several interpretations, ask the product owner which actions to allow and which to block, even when all critics agree. Give one writer the ruling and have the reviewer check both cases in the running product. If product corrections keep arriving after integration, settle those edge cases with the owner before dispatch and put the answers in the next assignments.
+
+When judges favor different designs, ask which parts the owner wants to keep. Budget a fresh review for any combination. If the owner must compare competing designs but has time to assess only one, start with one writer.
+
 ## What teams tried
 
 **Anthropic's frontend experiment.** The author gave both roles the criteria, calibrated the evaluator with worked examples and let it inspect the running result. Its critique went back to the generator. Runs took 5–15 iterations and up to four hours. Scores plateaued and the author sometimes preferred an intermediate attempt. He also preferred prompted first drafts to unprompted ones before the critic intervened. Give the solo control the same criteria to isolate the value of critique.

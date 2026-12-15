@@ -135,6 +135,8 @@ Trace one rule from `sources/goempo/AGENTS.md` through `sources/goempo/tiger.lay
 
 ### SW-12 — Product decisions under weak automated checks
 
+**Closed December 15, 2026.** [Would another critic help?](../methods/generator-evaluator.md#would-another-critic-help) covers when to return a decision to the owner and what to check next. [Three firsthand reports](2026-12-15-product-judgment.md) trace a human override of two reviewers, changes to agent assignments after late product objections and a combined design approved for release. None measures user preference or compares equivalent solo work.
+
 The generator–evaluator guide has experiments and cost caveats. Find one shipped case where users or accountable reviewers judged competing or revised outputs. Trace how disagreements changed the agents' next instructions, which decisions stayed human and whether a comparable solo attempt was measured. Start from `methods/generator-evaluator.md` and “Preference targets” in `methods/competitive-implementation.md`. If only model scores or demos are available, preserve that limitation. Keep the inquiry on swarm judgment.
 
 ### SW-13 — When teams abandoned a swarm
