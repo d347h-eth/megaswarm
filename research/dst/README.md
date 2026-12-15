@@ -198,6 +198,8 @@ Trace `TestVoterCertifyGatesFinalize` in `internal/consensus/voter_test.go` thro
 
 ### DST-34 — Reproducing a mixed-client stall in the validator engine
 
+**Complete.** [Keep a working producer when the receiver is under test](goempo.md#dst-34--reproducing-a-mixed-client-stall-in-the-validator-engine). The reported stall on old code lacks a trace of the receiver's decision.
+
 Start with the halt at height 3,590 in `docs/DEVNET.md` and `TestEngineBuildsOnNotarizedUnfinalizedParent` in `internal/validator/engine_test.go`. Which observations let an agent reproduce the failure with the in-memory cluster, and which parts of the repair still require execution against Rust peers?
 
 ## Tempoflare
