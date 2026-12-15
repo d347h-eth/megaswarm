@@ -141,6 +141,8 @@ The generator–evaluator guide has experiments and cost caveats. Find one shipp
 
 ### SW-13 — When teams abandoned a swarm
 
+**Closed December 15, 2026.** Before [shrinking a swarm](../operation.md#spending-rises-while-accepted-progress-stalls), check whether the smaller team still catches the failure that justified the split. [Three team reports](2026-12-15-abandoned-swarms.md) cover Sonar replacing a two-agent repair workflow, HoneyBook reducing parallel review and Gitar retiring agents for comment filtering. The effect of agent count alone remains unresolved.
+
 Our examples favor surviving systems. Seek a firsthand account or revision history where a team reduced, replaced or stopped a multi-agent workflow. Start with Cursor's changes in `coordination.md`, the recursive calibration in `operation.md` and the Sandblaster draft in `research/2026-12-14-commonware.md` §4. Each is a lead. Dropping a role, missing an experiment target or abandoning an optimizer alone does not establish abandonment of a swarm. Identify what replaced it and what evidence changed the decision. Preserve an unresolved result if necessary.
 
 ## Follow-up checks

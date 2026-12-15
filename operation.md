@@ -65,7 +65,11 @@ Check whether the evaluator still distinguishes candidates from the incumbent. I
 
 ### Spending rises while accepted progress stalls
 
-Identify which workers supplied distinct evidence that changed a decision. Drop redundant roles first. For example, retain parallel probes with one writer if only discovery helped, or use one final critique if repeated rounds added little. Compare the smaller arrangement with solo work under the same constraint before expanding again. See “What supports this division?” in `methods/parallel-investigation.md` and “What teams tried” in `methods/generator-evaluator.md`.
+**Which contributions changed a decision?** Trace each accepted change or rejection to the evidence a worker supplied. If only discovery benefited from parallel work, keep [independent probes](methods/parallel-investigation.md#what-supports-this-division) and use one writer. Try [one final critique](methods/generator-evaluator.md#what-teams-tried) if repeated reviews added little. Stop dispatching if even the strongest remaining candidate cannot be checked in time.
+
+**Can we drop a reviewer?** Compare both reviews of the same revision. Have the acceptance owner judge [new findings and those the smaller team missed](research/2026-12-15-abandoned-swarms.md#which-findings-disappeared). One missed blocker can outweigh several new suggestions. Restore the check or reviewer that caught it and verify the repair before accepting the patch.
+
+**Can one agent now finish?** Replay the failure that justified the handoff. If a solo writer used to [lose an early clue](research/2026-12-15-abandoned-swarms.md#could-the-writer-also-find-the-fault), check whether it can now carry that clue through to a tested repair. Retire the handoff for similar work if [a broader comparison](#is-the-swarm-helping) shows that one agent meets the same requirements and saves time or money where the team is constrained. Keep acceptance independent.
 
 ## Claims, interruptions and recovery
 

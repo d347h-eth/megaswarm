@@ -57,7 +57,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
-- [SW-13 Abandoned swarms](research/follow-ups.md#sw-13--when-teams-abandoned-a-swarm)
 
 ### Follow-up checks
 
