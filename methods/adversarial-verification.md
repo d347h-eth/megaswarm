@@ -13,25 +13,33 @@ This division of labor is synthesis. A runner can perform the independent check.
 
 ## Did the agent produce the intended state?
 
-**Commonware's StateLens is a draft against a research branch.** Its target-state agent writes setup within a restricted module. A controller inspects edits, builds the case, controls replay, checks stage witnesses and hands control back to the existing runner for judgment. Repair attempts receive progress evidence. A later edit can invalidate an earlier audit.
+**Commonware's StateLens was a draft against the research branch `fuzzing` at review.** The prototype assigns setup to an agent and checks edits against a permitted module. The controller builds and replays the case, checks stage witnesses and returns progress evidence for repair. The existing runner takes over after setup. The edit checks describe a division of responsibility, with no guarantee of sandbox isolation.
 
-For a controllable history, have the controller withhold one earlier event in a matched run. Require evidence of the preceding stages in the control and that the target still holds at the ordinary handoff. If both reach the state, the proposed cause is unproven. If the control never reached the prerequisite, the comparison is inconclusive. The prototype has a narrow exception when there is no earlier controllable event and stronger witness requirements hold. Missing output and partial histories cannot earn full coverage.
+For a controllable history, withhold one earlier harness event in a matched replay. Check that preceding stages agree and that the target still holds at the ordinary handoff. If the control reaches that state for the same entities, the proposed cause is unproven. If it misses a prerequisite, the comparison is inconclusive. StateLens allows a narrow exception when no earlier harness event exists and witnesses meet stronger requirements.
 
-**Execution capacity.** Commonware's merged storage test reused prepared state across 358 interruption attempts. For a swarm, share expensive preparation only if each explorer gets an independent copy and a repeatable starting point. This optimization gives no evidence of StateLens deployment or swarm speedup.
+Read the specific verdict. `REACHED` judges the setup. Separately, the instrumentation campaign can finish `READY` after building targets and running its test gate, before fuzzing. A repair that changed audited files can leave coverage `UNVALIDATED`. Require a fresh audit before crediting those checks.
 
 https://github.com/commonwarexyz/monorepo/pull/4997
 
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/README.md#L210-L244
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/README.md#L507-L528
+
 https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/scripts/statelens.py#L7430-L7635
 
-See `research/2026-12-14-commonware.md` §§2–4 for the merged test, control logic and a separate false alarm. In PR 6237 on the research branch, the checker waited for a delivery that could already have happened. Withholding a genuinely owed delivery showed the corrected checker could still detect a stall.
+**Separate Commonware examples.** PR 5832 merged into main. Its storage test copies prepared state and the authors report 358 interruption attempts. This illustrates how to give explorers independent starting copies. It supplies no evidence of StateLens deployment or swarm speedup.
+
+https://github.com/commonwarexyz/monorepo/pull/5832
+
+PR 6237 merged into `fuzzing`. A checker could wait for a delivery that had already happened. The authors added a case that withholds a genuinely owed delivery and expects the specific stall alarm. The check still depends on the actor reporting a high enough tip. See `research/2026-12-14-commonware.md` §§2–4 for the code and branch history.
 
 https://github.com/commonwarexyz/monorepo/pull/6237
 
 ## Would the protection reject the wrong behavior?
 
-**TempoLang's bugrev** turns old mistakes into repeatable challenges. Its catalog groups defects by cause and names a worker for classes still missing a rule. For example, the records worker owns stale reads. A class marked “enforced” needs at least one real historical defect rejected at compile time. That leaves room for other instances to escape. The catalog separately identifies test-only and planted-only evidence. The reviewed tree's 320 mutation descriptions include overlapping cases.
+**TempoLang's bugrev** turns old mistakes into repeatable challenges. Its catalog assigns classes to workers, including stale reads to the records worker. A class marked “enforced” needs at least one real historical defect rejected at compile time. Other instances can escape. The catalog distinguishes test-only and planted-only evidence. Its results describe `d340ce2c`. The later tree at `2bf936ba` contains 320 mutation descriptions, which can overlap.
 
-- Establish the normal result, reinstate the specific error in isolation and demand its expected rejection at the relevant boundary. Restore the original and recheck. In one sampled run a compiler budget error prevented an intended root mismatch. That is missing evidence for the property.
+- Establish the normal result, reinstate the specific error in isolation and demand its expected rejection. Restore the original and recheck. In the push run at `2bf936ba`, case `xe_seam_noacc_cc_refck` expected a root mismatch. The job log records compiler error 136 for an instruction budget. That gives no credit for detecting the intended violation.
 - If a mutation survives, distinguish an unreached path, invisible effect, weak rule, equivalent change or a different protection intercepting it. Give the next worker that question. Withholding an event probes the **setup**. Injecting the wrong behavior probes the **detector**.
 - Check the campaign itself. TempoLang records selected cases before dispatch, demands one named verdict per case and clears inherited sharding for the inner check. A lost worker or omitted test could otherwise mimic successful coverage.
 
@@ -39,9 +47,13 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/run.sh#L283-L300
 
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/xe_seam_noacc_cc_refck.rev#L15-L22
+
+https://github.com/tempoxyz/tempolang/actions/runs/49313535977/job/151737226187
+
 ## Keep generating useful work
 
-TempoLang gives each line of work its own measurement file and ratchet, a limit that future contributions must preserve. The non-blocking push workflow runs the mutation cases across six shards. A separate nightly execution workflow can open a failure issue. These are sources of assignments. The evidence stops short of automatic dispatch and resolution by agents.
+TempoLang's ledger asks contributors to add each measurement in a separate file with a ratchet, a limit that future contributions must preserve. The non-blocking push workflow splits mutation cases across six shards. A separate nightly execution workflow can open an issue on failure. Issue 1189 records such a failure. Automatic dispatch to agents and resolution remain unverified.
 
 **Synthesis.** Give the class owner the surviving example and the specific protection that should catch it. Ask a different worker to find another occurrence the new rule still misses. Tighten the recorded limit only after a confirmed improvement. If the check itself failed, restore trustworthy verdicts before distributing product fixes. See `research/2026-12-14-git-history.md` §2 for the sampled failures and issue.
 
@@ -51,6 +63,6 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/xe-nightly.yml#L41-L59
 
-**Separate agent experiment.** Antithesis reports 19 injections across 46 runs, falsifying 11 of 13 inferred properties on deliberately defective variants. Two remained unresolved. This supports the feedback loop. It supplies no comparison of parallel versus solo investigators.
+**Separate agent experiment.** Antithesis reports one agent adapting mutations, workloads and checks on deliberately faulty rqlite variants. Across 19 injections and 46 runs, it exposed violations of 11 of 13 inferred properties. Two remained unresolved. This measures an iterative campaign. It gives neither a fixed suite's detection rate nor a comparison of parallel versus solo investigators.
 
 https://antithesis.com/blog/2026/mutation-testing/
