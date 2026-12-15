@@ -119,6 +119,8 @@ Trace requested versus actual model, effort and harness through one matched comp
 
 ### SW-11 — Enforcing shared rules across independent writers
 
+**Closed December 15, 2026.** [Decide which rules to give writers](../methods/parallel-implementation.md#which-rules-belong-in-every-assignment) and when a repair needs the rule owner's approval. [The evidence](2026-12-15-shared-rules.md) traces Goempo's import check, Nanocode's counted exceptions and Commonware's maintainer decision. We predicted the import rejection from source. We found no record of that rejection or who could grant an exception.
+
 Which constraints need to travel in every worker's instructions, and which can a project enforce before integration?
 
 Trace one rule from `sources/goempo/AGENTS.md` through `sources/goempo/tiger.layers.yaml` and `sources/goempo/scripts/verify.sh`. Compare Nanocode's TigerStyle guidance in `sources/nanocode/TIGER_STYLE.md` with `sources/nanocode/scripts/check-dependency-boundaries.mjs` and Commonware's short entrypoint in `research/2026-12-14-commonware.md` §1. Look for a real rejection and who could grant an exception. For `methods/parallel-implementation.md`, identify what different writers can safely decide independently and when the lead must intervene. Exclude generic style advice.

@@ -59,7 +59,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 - [SW-03 Proofs and compiler guarantees](research/follow-ups.md#sw-03--proofs-and-compiler-enforced-guarantees)
 - [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-10 Model choice and harness changes](research/follow-ups.md#sw-10--choosing-models-and-testing-changes-to-the-swarm)
-- [SW-11 Enforcing shared rules across writers](research/follow-ups.md#sw-11--enforcing-shared-rules-across-independent-writers)
 - [SW-12 Product decisions with weak checks](research/follow-ups.md#sw-12--product-decisions-under-weak-automated-checks)
 - [SW-13 Abandoned swarms](research/follow-ups.md#sw-13--when-teams-abandoned-a-swarm)
 
