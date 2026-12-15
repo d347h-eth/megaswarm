@@ -44,14 +44,13 @@ See [evidence and corrections](research/README.md) for the original studies, his
 
 ## Research backlog
 
-These are open questions for fresh sessions. Pick **one** item. Each backlog includes a handoff prompt and starting evidence. Start with SW-01 for recurring work, SW-02 for evaluation or DST-01 for simulation.
+These are open questions for fresh sessions. Pick **one** item. Each backlog includes a handoff prompt and starting evidence.
 
 ### Swarm research
 
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
 - [SW-01 Measurement-driven assignments](research/follow-ups.md#sw-01--from-measurements-to-recurring-assignments)
-- [SW-02 Independent task evaluation](research/follow-ups.md#sw-02--independent-evaluation-before-the-first-worker-starts)
 - [SW-03 Proofs and compiler guarantees](research/follow-ups.md#sw-03--proofs-and-compiler-enforced-guarantees)
 - [SW-04 Reducing evidence for the lead](research/follow-ups.md#sw-04--reducing-evidence-before-it-reaches-the-lead)
 - [SW-05 Distributed execution and recovery](research/follow-ups.md#sw-05--launching-and-recovering-distributed-work)

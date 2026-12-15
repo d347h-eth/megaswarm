@@ -2,7 +2,7 @@
 
 **Deferred, December 15, 2026.** A comparison of the original studies with the guides at `ecb672d` surfaced three different kinds of gaps. Some techniques stayed in the archive. Some operating recommendations lack a worked account of how a team enforced them. Other questions need new evidence. These are leads to investigate. A useful answer may narrow an existing recommendation or show that no addition is warranted.
 
-Start with **SW-01** if the swarm keeps asking a human what to try next, **SW-02** if workers can influence their own scores, or **SW-05** if the lead cannot keep work moving across machines. The [root backlog](../README.md#research-backlog) also lists the separate [DST studies](dst/README.md).
+Choose an open item that matches the decision you need to make. The [root backlog](../README.md#research-backlog) also lists the separate [DST studies](dst/README.md).
 
 ## Take one item in a fresh session
 
@@ -34,6 +34,8 @@ Trace one measured shortfall through assignment, rejection or acceptance and the
 For `operation.md`, identify which measurements may trigger work, which must block acceptance and when to retire a target. Verify who actually chose and dispatched the task before claiming automation.
 
 ### SW-02 — Independent evaluation before the first worker starts
+
+**Closed December 15, 2026.** “Protect the decision” in `operation.md` now requires a passing reference, a specific rejection and a check that incomplete evidence blocks selection. `research/2026-12-15-independent-evaluation.md` traces Tempo's batch verifier and Nanoeval's reported retry comparison. The missing-input case is a source-based prediction. No upstream task ran here.
 
 We tell leads to protect the judge. How can a lead tell whether a proposed check distinguishes a solution from a shortcut before spending inference on it?
 

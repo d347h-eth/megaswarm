@@ -69,7 +69,11 @@ https://nanocode.xyz/experiments/hands
 
 ## Protect the decision
 
-Keep the required cases, answer source, verdict logic, thresholds and evidence collection under independent control. A separate agent sharing the writer's editable evaluator gives weak protection. Read the actual verdict for each expected result. A missing result stays visible even when the launcher succeeds. If the evaluator is wrong, suspend selection, review the change separately, rerun the old candidate or known failure under the new rule, then compare afresh.
+**Before dispatch, test the judge.** For automated selection, have an independent verifier freeze the cases, expected effects and thresholds. Run a known solution and a plausible shortcut through the same submission and reporting path. Require the solution to pass and the shortcut to fail for the predicted reason. Then withhold a required input or verdict. If the comparison still declares a winner, assign the verifier to repair it before funding a search.
+
+Tempo's batch task illustrates why. A successful transaction can request payment to the right address yet deliver it elsewhere. The verifier checks both the request and the receipt for each recipient. If the recipient setting disappears, both checks can run over an empty list. Compare the cases actually checked with the frozen list. See `research/2026-12-15-independent-evaluation.md` for the test fixture, scoring and limits.
+
+**Keep control through scoring.** Check that neither the writer nor its code can alter the cases, reference, scoring rules or collected evidence. Match each planned attempt to its revision, raw observations and verdict. Distinguish wrong results from timeouts and missing evidence. Count every attempt and its cost. Use selective retries for diagnosis. To replace a score, repeat the full set on one build. If the evaluator changes, suspend selection, review the change separately and repeat the controls before comparing afresh.
 
 Nanocode's agent instructions require counting failed attempts and separate review of scoring changes. Check compliance in the actual run. TempoLang fixed a runner that silently lost expected results. These precedents matter when the same swarm can propose both code and a more permissive definition of success.
 
