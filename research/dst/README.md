@@ -222,11 +222,17 @@ Inspect `src/dst.rs`, `src/main.rs`, `src/pool.rs` and `src/bandit.rs`. Follow a
 
 ### DST-21 — Candidate acceptance in the MEV example
 
+**Complete.** [Check that replay reached the last event that could change the score](nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). The interruption is a prediction from source. The shallow clone lacks the configured base ref and a matching campaign trace.
+
 Read `examples/mev/engine/src/dst/mod.rs`, `examples/mev/engine/src/dst/fault_world.rs`, `examples/mev/engine/src/dst/pipeline_dst.rs` and `examples/mev/target_v2/evaluate.py`. Trace which checks actually run before ranking. The inspected evaluator names `smoke_calm`. Compare its scope with the other available pipeline and adversarial scenarios. What prevents an agent from earning a higher score by evading work the simulator never reaches?
 
 ### DST-22 — Cross-chain simulation in the HL-MEV example
 
 Inspect `examples/hl-mev/engine/src/dst/hl_dst.rs`, `examples/hl-mev/engine/src/cross_chain/dst.rs` and `examples/hl-mev/target/evaluate.py`. Determine how events in one simulated system affect another. Identify what is shared across components for reproducibility and which invariants span them. Verify whether the candidate evaluator invokes either harness. Limit the study to test design.
+
+### DST-38 — Slot deadlines and pending work
+
+At the Nanoevolve revision above, follow `run_slot_dst` in `examples/mev/engine/src/dst/live_pipeline_dst.rs` into `LiveSlotDriver::advance_to` in `examples/mev/engine/src/landing/live_loop.rs`. How can a verifier distinguish simulated delay, late or skipped work and work actually completed before the deadline? Identify the observation an agent must return to demonstrate a scheduling repair.
 
 ## Nanorust
 

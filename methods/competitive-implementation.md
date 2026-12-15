@@ -25,6 +25,8 @@ Nanoevolve models each mutation as a coding session. Decide whether the next rou
 
 **Can a timed-out writer supply the next parent?** Decide before launch. [Script a timeout after a valid edit](../research/dst/nanoevolve.md#dst-20--simulating-the-search-controller) and inspect the next plan. Count the timeout even if the patch qualifies for reuse.
 
+**Can later events in a recorded workload change the score?** [Interrupt replay after the output verifies](../research/dst/nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). Block ranking if the evaluator still accepts the partial run.
+
 **Population selection.** The native runner can start independent seeds from the baseline. MAP-Elites keeps a high scorer for each combination of features in each population (island). The default features are the best-scoring scenario and change-size band. Parents can come from those elites, the island leaders or the global best. The native loop can periodically share winners across islands.
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/select.rs#L71-L89
