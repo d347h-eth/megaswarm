@@ -16,6 +16,14 @@ https://nanocode.xyz/experiments/code-mode-is-necessary (The Log Benchmark)
 
 ## What a successful wait can hide
 
+**Nanocode 1.0.** Paradigm's December 15 Code Mode example starts three workers with an `output_contract` for `passed` and `patch`. The parent collects only completed outputs. It removes every ID outside `pending` and `running` from its wait set. The release treats `closing` as active too. The snapshot reviewed here follows the release tag by one README-only commit.
+
+https://www.paradigm.xyz/writing/nanocode (Code Mode, figure B)
+
+https://github.com/nanocodexyz/nanocode/blob/861875010af41e2a7c92ffddaa5c763fac154547/crates/runtime/subagents/src/model.rs#L326-L355
+
+**Our three-worker check.** Suppose one worker completes with `passed=false`, one fails and one is closing. The illustrated loop would return only the first report and stop waiting. A lead needs the failed test, the failed attempt and the outstanding ID to decide what to fix, recover or keep waiting for.
+
 https://github.com/nanocodexyz/nanocode/tree/7cf552eee843cf9b06a1258b0f3ab511665b9c13
 
 **Source walkthrough.** Suppose two Nanocode agents are running. As soon as one finishes, `wait_agent` can return both rows with `timed_out` false. When the second finishes, the next wait can omit the first agent's previously delivered `status.output`. Retrieve it with `list_agents` including completed agents and outputs. Check the agent ID and completion revision before using it. Task text is a poor key. The wait shortens it to at most 160 bytes without marking the cut in that field (`crates/runtime/subagents/src/tools.rs:444-464,2483-2501,2625,2699-2714`, `crates/runtime/subagents/src/runtime.rs:2294-2341,8878-8895,8915-8959,9730-9742`).

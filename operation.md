@@ -12,9 +12,11 @@ https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db
 
 **Who should read hundreds of reports?** If fixed rules can answer the question, one agent with a script suffices. Give workers independent groups of traces when interpreting them requires judgment. For a small batch, read the reports directly.
 
+**Did every worker return a verdict?** When a script collects replies, ask for typed fields such as the test result and a link to its evidence. Record each worker's status separately. A completed worker can report a failed test. A failed or interrupted worker may return no verdict. Track each ID until the harness reports a terminal state or the cutoff leaves it unresolved. [Nanocode still counts a closing worker as active](research/2026-12-15-evidence-reduction.md#what-a-successful-wait-can-hide).
+
 **What can the lead skip?** Have the script match reports against the planned case IDs and flag gaps. Group repeated symptoms and show a count and one witness per group. Retain the case IDs and pointers to each attempt's tested build, input and exact observation. Count repeated delivery once. Keep each attempt and its cost. Show conflicting verdicts together for a [check that can resolve them](methods/parallel-investigation.md#dispatch-one-pass).
 
-**How long can the lead wait?** Set the worker cutoff early enough to reserve time and capacity for repairs, reconciliation and verification. Shrink the batch if it cannot fit. Check reports as they arrive. Retrieve the original for a clipped report and track unfinished assignments separately. One confirmed violation of a mandatory condition can rule out a candidate before the cutoff. Keep acceptance blocked while required evidence is missing or disputed. See [what a successful wait can hide](research/2026-12-15-evidence-reduction.md).
+**How long can the lead wait?** Set the worker cutoff early enough to reserve time and capacity for repairs, reconciliation and verification. Shrink the batch if it cannot fit. Check reports as they arrive. Retrieve the original for a clipped report. One confirmed violation of a mandatory condition can rule out a candidate before the cutoff. Keep acceptance blocked while required evidence is missing or disputed.
 
 ## Choose the next assignment from measurements
 
