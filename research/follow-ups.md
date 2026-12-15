@@ -2,7 +2,7 @@
 
 **Deferred, December 15, 2026.** A comparison of the original studies with the guides at `ecb672d` surfaced three different kinds of gaps. Some techniques stayed in the archive. Some operating recommendations lack a worked account of how a team enforced them. Other questions need new evidence. These are leads to investigate. A useful answer may narrow an existing recommendation or show that no addition is warranted.
 
-Start with **SW-01** if the swarm keeps asking a human what to try next, **SW-02** if workers can influence their own scores, or **SW-05** if the lead cannot keep work moving across machines. The [root backlog](../README.md#research-backlog) also lists the separate [DST studies](dst/README.md).
+Choose an open item that matches the decision you need to make. The [root backlog](../README.md#research-backlog) also lists the separate [DST studies](dst/README.md).
 
 ## Take one item in a fresh session
 
@@ -26,6 +26,8 @@ beside the item. Stop after that item, including if evidence runs out.
 ## Leads from the original research
 
 ### SW-01 — From measurements to recurring assignments
+
+**Closed December 15, 2026.** See “Choose the next assignment from measurements” in `operation.md` and `research/2026-12-15-recurring-assignments.md`. Route verified failures first. Uphill's rankings suggest experiments. Judge changes on the full workload and retire stale proposals. Goempo reports a directed handoff. We found no evidence that Uphill dispatched workers.
 
 The playbooks start with a chosen goal. How does the lead choose the next goal without rewarding a local improvement that makes the whole system worse?
 

@@ -10,6 +10,15 @@ Goempo's progress notes record sending a fee discrepancy at block 3,663 to agent
 
 https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db0
 
+## Choose the next assignment from measurements
+
+1. **Resolve blockers first.** Compare the report with the raw observation. Nanocode's memory adapter can misread a passing simulator result as a failure. Send that disagreement to the measurement owner. Send a reproducible failure of a required case to the component owner.
+2. **Choose one experiment.** When required cases pass, use repeated target misses or regressions to find work. Uphill ranks potential category points. One entry can group several cases. Have the lead pick a case that limits the whole operation, name the suspected cause and budget, and record who takes it.
+3. **Set the acceptance rule before dispatch.** Require complete results and enforce each mandatory check and resource limit. For an optimization, also require an agreed end-to-end gain beyond noise. TempoLang kept pipelining off by default after a faster block builder lost throughput under load.
+4. **Measure again on the accepted revision.** Once a target holds, retire the assignment and keep the regression check. Drop stale proposals when the bottleneck moves. After a rejection, keep the incumbent and record what new evidence could justify another attempt.
+
+See `research/2026-12-15-recurring-assignments.md` for Goempo's reported handoff, a worked Uphill ranking and the Nanocode adapter check.
+
 ## Adapt a running swarm
 
 Use the last round's evidence to decide which assignments to pause, which can continue and what would justify restarting. The responses below are adaptations of the cited cases.
