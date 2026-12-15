@@ -24,7 +24,17 @@ Eighteen fresh read-only sessions each received a different hypothetical assignm
 - **First nine at `33c1125`.** Agents distinguished complementary work from competing solutions and identified cases for solo work or waiting for a decision. They used specific evidence, including the exclusion of corrected replay state and the difference between reaching a state and detecting an error. One had to search the archive for surviving jobs. Subjective evaluation had little support beyond deferring to the owner.
 - **Nine after expansion.** Fresh agents used the added evidence to separate calibrated critique from unresolved intent, notice that pairwise ranking can hide outright rejection, distinguish lease lapse from takeover and challenge what a promotion script transfers. Some looked for the newer sources in the dated archive, prompting the clarification above.
 
-Reading order was self-reported. No underlying assignment ran. Without a comparison group working from prior knowledge alone, these checks establish retrieval and application of named evidence. They cannot isolate the guide's contribution or establish productivity gains.
+Reading order was self-reported. The responses cited and applied named evidence. There was no comparison group for this check.
+
+### Subsequent pilot comparisons
+
+Two later pilots compared unaided agents with agents using `df22601` or `58df41b`. Six sessions covered a matched pair of assignments and three more diagnosed one hypothetical incident in two turns. Final staffing and acceptance decisions were similar across conditions. In the incident, all three received the same decisive evidence regardless of what they requested. These small exercises showed no clear decision advantage. No underlying assignment ran, so they cannot measure engineering productivity.
+
+## Evidence attribution review on December 15, 2026
+
+The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
+
+Two qualifications matter when reusing the archive. In `research/2026-12-14-git-history.md` §1 the wave reset is an engine option. The pinned TempoLang target leaves it disabled. See “Before borrowing TempoLang's target” in `methods/competitive-implementation.md`. For the cost findings in `research/2026-12-14-swarm-riding.md` §6.5, see “What the cost comparisons measure” in `operation.md` before comparing scores at different budgets.
 
 ## Updating a recommendation
 
@@ -34,16 +44,12 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 
 ## Deferred follow-up candidates
 
-These are options for a later pass. The retrieval check above predates the current coordination and adaptation guidance.
+These are options for a later pass.
 
 ### End-to-end swarm playbooks
 
 Consider Goempo's reference-driven implementation, Nanoevolve's competitive search, TempoLang's historical defects, the StateLens prototype and Bun's repeated transformations. Start where a lead still has to reconstruct the campaign from scattered passages. Trace the first assignments, returned evidence, reassignment, independent acceptance, integration and stopping decision inside the relevant method guide. Keep any reconstructed steps explicit.
 
-### Evidence attribution review
+### Further adversarial retrieval and selection checks
 
-Check consequential claims across the current guides against their cited revisions or reports. Distinguish team instructions, implemented behavior, measured outcomes, our synthesis and unresolved inferences. Prioritize paragraphs that mix these, especially where configuration might be mistaken for a completed campaign. Preserve contradictory results and their original conditions.
-
-### Adversarial retrieval and selection checks
-
-Give fresh read-only agents closely matched assignments that differ in one decisive fact, such as access to a reference, control of the evaluator, available review time or whether all contributions must survive. Check whether the changed fact alters the recommendation for a reason supported by the guides. Retain only actionable retrieval or selection failures. Leave the underlying engineering assignments unexecuted.
+If a future question warrants another pilot, vary one decisive fact or disclose only the evidence each agent requests from a predetermined set. Check whether that changes the recommendation for a reason supported by the guides. Retain only actionable retrieval or selection findings. Leave the underlying engineering assignments unexecuted.
