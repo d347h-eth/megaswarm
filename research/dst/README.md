@@ -210,6 +210,8 @@ Trace `src-tl/cf/pg_sim.tl`, `src-tl/cf/store.tl`, `src-tl/drivers/cf_store_dst.
 
 ### DST-19 — Recorded inputs plus simulated adversity
 
+**Complete.** [Match recorded answers by request](tempoflare.md#dst-19--recorded-inputs-plus-simulated-adversity) and verify which faults occurred. The x86 output survives. The rollback sequence is a prediction from source.
+
 Read `tests/cf/x86_replay.sh`, `tests/cf/replay.mjs` and `tests/cf/fixtures/README.md`. Follow a recorded window through plain and faulted WebAssembly runs against the x86 reference. Which facts are fixed by the recording and which are choices of the simulator? Explain what evidence a worker can carry into a real-host check and which results must be obtained again.
 
 ## Nanoevolve
