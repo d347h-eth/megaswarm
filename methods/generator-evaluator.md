@@ -10,7 +10,7 @@ With no agreed audience or owner of tradeoffs, stop at the unresolved decision. 
 
 **Our synthesis from [three firsthand accounts](../research/2026-12-15-product-judgment.md).** Add a critic if it can independently observe behavior the writer may miss. If a rule admits several interpretations, ask the product owner which actions to allow and which to block, even when all critics agree. Give one writer the ruling and have the reviewer check both cases in the running product. If product corrections keep arriving after integration, settle those edge cases with the owner before dispatch and put the answers in the next assignments.
 
-When judges favor different designs, ask which parts the owner wants to keep. Budget a fresh review for any combination. If the owner can review only one result, start with one writer and reserve that review for the working version.
+When judges favor different designs, ask which parts the owner wants to keep. Budget a fresh review for any combination. If the owner must compare competing designs but has time to assess only one, start with one writer.
 
 ## What teams tried
 
