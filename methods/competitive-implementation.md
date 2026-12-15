@@ -27,6 +27,8 @@ Nanoevolve models each mutation as a coding session. Decide whether the next rou
 
 **Can later events in a recorded workload change the score?** [Interrupt replay after the output verifies](../research/dst/nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). Block ranking if the evaluator still accepts the partial run.
 
+**Did the candidate change a setting?** [Check which value the simulator loaded](../research/dst/nanoevolve.md#dst-22--cross-chain-simulation-in-the-hl-mev-example). Plant a defect that triggers only with the changed value. Require the evaluator to reject that variant before reusing the candidate.
+
 **Population selection.** The native runner can start independent seeds from the baseline. MAP-Elites keeps a high scorer for each combination of features in each population (island). The default features are the best-scoring scenario and change-size band. Parents can come from those elites, the island leaders or the global best. The native loop can periodically share winners across islands.
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/select.rs#L71-L89
