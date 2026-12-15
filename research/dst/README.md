@@ -8,7 +8,9 @@ The goal is to help an agent design a custom deterministic simulation testing (D
 
 Start with **DST-01** for a simulator built around agents themselves. **DST-05** and **DST-08** offer contrasting approaches to owning the simulation environment. Pick one item per session. The implementation studies can proceed independently. Keep the comparative work and guidance for the end.
 
-Use the prompt below for a study. Substitute the desired ID. DST-01 through DST-25 cover nine local projects. DST-26 through DST-30 are related comparisons. DST-31 and DST-32 have their own deliverables at the end of this file.
+Use the prompt below for a study. Substitute the desired ID. DST-01 through DST-25 cover nine local projects. DST-26 through DST-29 are related comparisons. The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
+
+Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
 ```text
 Read research/dst/README.md in Megaswarm. Take DST-01 only. Read the
@@ -259,15 +261,11 @@ Compare the published rqlite experiment with DST-14 and DST-15. What does the pl
 
 https://antithesis.com/blog/2026/mutation-testing/
 
-### DST-30 — Optional ArtGod applicability check
-
-Use the historical evidence in `research/2026-12-14-swarm-riding.md` §§11–12, `playbooks/artgod-first-campaign.md` and `playbooks/artgod-validation-control.md`. ArtGod used DST for **deterministic system testing** with QEMU record/replay. Compare which choices a worker can vary or reproduce there with an in-process simulator. Explain how a successfully reproduced crash, changed evaluator or unreached check affects the next assignment. Keep this a read-only application comparison. The proposed matched control was never run in that study.
-
 ## Synthesis and guidance
 
 ### DST-31 — Compare the implementation studies
 
-In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for DST-01 through DST-25, marking any blocked or partial items. Use the related comparisons where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
+In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for DST-01 through DST-25, marking any blocked or partial items. Use DST-26 through DST-29 where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
 
 For each proposed principle, identify the evidence, the design choice it changes, the cost, a condition under which it fails and a simpler alternative. Preserve disagreements, negative results and cases where an external runtime or narrower evaluator suffices. Separate what makes a simulation reproducible from what makes its verdict trustworthy and actionable by another agent.
 

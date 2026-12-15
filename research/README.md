@@ -13,7 +13,9 @@ For current selection and end-to-end playbooks start with the repository's root 
 
 ## Optional application
 
-The original study from §11 onward concerns ArtGod. `playbooks/artgod-first-campaign.md` contains a proposed comparison and an answer key from retained executions. `playbooks/artgod-validation-control.md` distinguishes a recorded observation from a proposed control. Neither exercise is a measured win for a swarm.
+The original study from §11 onward concerns ArtGod. Its owner built the QEMU workbench ad hoc with Codex/Astra before the Megaswarm research. Keep ArtGod outside the DST studies, comparisons and synthesis.
+
+`playbooks/artgod-first-campaign.md` contains a proposed exercise and an answer key from retained executions. `playbooks/artgod-validation-control.md` distinguishes a recorded observation from a proposed control. Both remain historical application material. Neither exercise is a measured win for a swarm.
 
 The portable study substitutes `$HOME` for local paths and omits the chat client's memory footer. The verbatim response remains locally in the Git-ignored `archive/2026-12-14-swarm-riding.md`.
 
