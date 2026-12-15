@@ -106,6 +106,8 @@ Compare `src-tl/drivers/simplex_dst.tl`, `src-tl/drivers/simplex_long_dst.tl`, `
 
 ### DST-07 — Storage and restart histories
 
+**Complete.** [Check that every read fits one legal recovered state](tempolang.md#dst-07--storage-and-restart-histories). The team reports block 0 after acknowledging block 2 in a planted test. No full trace or agent handoff was found.
+
 Start with `src-tl/store/drivers/state_dst.tl`, `src-tl/store/drivers/r3_dst.tl`, `tests/store/state_dst.sh` and `src-tl/tests/ndb_dst.tl`. Map the related storage drivers, then trace one interrupted operation through reopen and comparison. Identify the independent expectation and the state the harness must remember across a crash. Compare with the historical defect checks in `tests/bugrev/run.sh` and `research/2026-12-14-git-history.md` §2. Establish which checks actually use simulation.
 
 ### DST-40 — Reference-supplied inputs in live simulation
