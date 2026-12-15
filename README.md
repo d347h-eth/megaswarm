@@ -67,7 +67,7 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 
 [Study instructions and local source revisions](research/dst/README.md#start-a-fresh-session)
 
-- **After the studies** — [DST-31 Compare implementations](research/dst/README.md#dst-31--compare-the-implementation-studies), then [DST-32 Write the framework guide](research/dst/README.md#dst-32--write-guidance-for-building-a-project-specific-dst-framework)
+- [DST-32 Write the framework guide](research/dst/README.md#dst-32--write-guidance-for-building-a-project-specific-dst-framework) using the [completed DST-31 comparison](research/dst/synthesis.md)
 
 ## License
 

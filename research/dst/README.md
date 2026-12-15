@@ -6,9 +6,9 @@ For a project in hand, start with [what the swarm should simulate](../../methods
 
 ## Start a fresh session
 
-Pick one open item from the [root backlog](../../README.md#deterministic-simulation-testing-dst). The implementation studies can proceed independently. Extract the design choice now and reserve the full comparison and framework guide for DST-31 and DST-32.
+For the framework guide, take the [completed synthesis](synthesis.md) into a fresh session and use [DST-32's writing brief](#dst-32--write-guidance-for-building-a-project-specific-dst-framework). The [root backlog](../../README.md#deterministic-simulation-testing-dst) tracks open work.
 
-Use the prompt below for a study. Substitute the desired ID. Implementation studies are grouped by project. See also the [related comparisons](#related-comparisons). The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
+Use the prompt below for future individual studies. Substitute the desired ID. Implementation studies are grouped by project. See also the [related comparisons](#related-comparisons). The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
 
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
@@ -385,6 +385,8 @@ When can a verifier share one ready guest across agents and replay a failure fro
 ## Synthesis and guidance
 
 ### DST-31 — Compare the implementation studies
+
+**Complete.** [What must a swarm reproduce to judge a repair?](synthesis.md) covers all 33 implementation studies and five related comparisons. Independent repair handoffs are sparsely documented. Gains over solo work remain unmeasured.
 
 In a fresh session after the implementation reviews, write `research/dst/synthesis.md`. Account for the implementation studies, including DST-33 and DST-34, marking any blocked or partial items. Use the [related comparisons](#related-comparisons) where available. Compare teams solving the same problem with different boundaries. Track shared ancestry so several adaptations of VOPR or uses of Commonware do not become independent votes for one design.
 
