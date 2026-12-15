@@ -2,26 +2,25 @@
 
 **Deferred work, recorded December 15, 2026.** Items without a status note are open. Starting observations come from the source survey and Megaswarm's earlier studies. No simulator was run for this inventory.
 
-The goal is to help an agent design a custom deterministic simulation testing (DST) framework for an unfamiliar project. Recover the philosophy behind each team's choices, the conditions that made them work and the limits of transferring them. In particular, find out how a swarm can search for failures, give another agent enough information to reproduce one, and independently judge a proposed repair.
+For a project in hand, start with [what the swarm should simulate](../../methods/adversarial-verification.md#what-should-the-swarm-simulate). These studies supply the evidence for choosing a project-specific simulator, passing a failure between agents and independently judging a repair.
 
 ## Start a fresh session
 
-Pick one open item from the [root backlog](../../README.md#deterministic-simulation-testing-dst). The implementation studies can proceed independently. Keep the comparative work and guidance for the end.
+Pick one open item from the [root backlog](../../README.md#deterministic-simulation-testing-dst). The implementation studies can proceed independently. Extract the design choice now and reserve the full comparison and framework guide for DST-31 and DST-32.
 
-Completed studies cover [Nanocode's interrupted turns](nanocode.md), [TempoLang's VOPR](tempolang.md) and [Commonware's checkpoint recovery](commonware.md).
-
-Use the prompt below for a study. Substitute the desired ID. DST-01 through DST-25 cover nine local projects. DST-26 through DST-29 are related comparisons. The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
+Use the prompt below for a study. Substitute the desired ID. Implementation studies are grouped by project. DST-26 through DST-29 are related comparisons. The numbering gap is intentional. DST-31 and DST-32 retain their original IDs for synthesis and guidance.
 
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
 ```text
-Read research/dst/README.md in Megaswarm. Take DST-02 only. Read the
-shared instructions and the matching project section. Use the pinned
-local source first. Trace one concrete path from input to verdict and
-replay. Explain the design rationale, tradeoffs, evidence, limits and
-what an agent building a simulator elsewhere could borrow. Record the
-finding in the named research note and update this item's status.
-Leave upstream trees untouched. Stop after this item and report gaps.
+Read research/dst/README.md in Megaswarm. Take DST-02 only. Follow the
+shared instructions and project section. Use the pinned local source first.
+Lead with a simulator design choice another swarm faces. Which project
+requirement favors this choice? Change that requirement and explain
+when a smaller check or a different boundary would serve better.
+Support the choice with a trace or pinned code and say which you have.
+Record the finding and limits in the named note, update this item's
+status and stop. Leave upstream trees untouched.
 ```
 
 ### Sources and working boundaries
@@ -36,10 +35,10 @@ Leave upstream trees untouched. Stop after this item and report gaps.
 
 Create or extend the named note **when the item is taken**. Use the ID as a heading. Keep one note per project so later sessions can reuse earlier findings. Mark the item complete or partial here, pointing to the result and any unresolved question. If you encounter another distinct simulator, add a follow-up with its revision, entry point and unanswered question. Keep the current session bounded.
 
-1. **Why this design?** Identify the failure the team wanted agents to find, the production code it kept and the boundary it chose to simulate. Cite an explicit rationale where available. Label inferred intent.
+1. **Lead with the transferable choice.** Name the project's obligation, the production behavior to keep and the uncertainty agents need to control. Explain the cost, what becomes impossible to observe and the condition that would change the choice. Distinguish the team's stated rationale from our inference.
 2. **Trace a failure.** Follow a seed, recorded input or planted defect through the scheduler, fault choices, observations, verdict and replay. Identify what else must be pinned, how a divergent run would be recognized, and which behavior remains uncontrolled. Use an actual witness if one survives.
 3. **Follow the agent handoff.** Who can generate cases, edit the implementation, change the judge or accept a result? What evidence turns a failed run into one bounded assignment? Find how the team catches an ineffective check, retains regressions and limits the cost of exploration.
-4. **Extract a transferable decision.** Give the principle, prerequisites, simplest useful implementation, alternative and failure mode. State when a smaller check would suffice. Distinguish a simulator's capabilities, team instructions, reported campaigns and measured outcomes. A seed count gives no agent count. Link to pinned code, instructions and run evidence, including negative results.
+4. **Limit the conclusion.** Compare a contrasting design where available. A single failure can expose a blind spot without identifying the best alternative. Distinguish capabilities, instructions, reported campaigns and measured outcomes. A seed count gives no agent count. Link to pinned code and run evidence, including negative results.
 
 The original motivation is Georgios Konstantopoulos's recommendation to use deterministic simulation tests. Matt Huang's broader argument concerns verifiable objectives. Check what individual projects actually kept alongside DST. Do not infer a common stack or a universal test policy from either essay.
 
@@ -59,7 +58,7 @@ Findings go in `research/dst/nanocode.md`.
 
 ### DST-01 — Virtual execution and durable agent sessions
 
-**Complete** — `research/dst/nanocode.md` traces an interrupted prompt through restart and judgment. The seed example is source-derived. No matching runtime failure trace was found.
+**Complete.** [Keep a client observation outside the restart](nanocode.md#dst-01--virtual-execution-and-durable-agent-sessions) when retries could mask lost work. The seed example is source-derived. No matching runtime failure trace was found.
 
 Start with `TIGER_STYLE.md`, `bin/nanocode-sim/src/executor.rs`, `bin/nanocode-sim/src/whole.rs` and `bin/nanocode-sim/src/durable.rs`. Trace one interrupted turn through the seeded choice of runnable tasks, virtual clock, simulated dependencies and recovery. What survives a restart? What can remain unknown about a dispatched operation? Identify the seams a different agent runtime would need.
 
@@ -69,7 +68,7 @@ Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` a
 
 ### DST-03 — How the simulator becomes a development gate
 
-**Complete** — [Nanocode’s development gate](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) traces a late completion and its canary. Source-derived plans include stale scenario names. No matching failure trace or full run was found.
+**Complete.** [Choose what a focused simulation can decide](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) and verify that a planted defect triggers the intended check. The plans are source-derived. No matching failure trace or full run was found.
 
 Read `AGENTS.md`, `scripts/check`, `bin/nanocode-sim/sweep.sh` and `bin/nanocode-sim/cfo.sh`. Trace one new invariant through a passing scenario, a deliberately broken variant, seed retention and the full release check. The surveyed default table contained 175 pass rows and 848 canary rows before runtime filtering and discovery. Reconcile declared checks with checks selected and actually run. Explain how focused checks keep agent iteration affordable.
 
@@ -87,7 +86,7 @@ Follow `src-tl/dst/main.tl`, `src-tl/dst/modes.tl`, `scripts/dst-host.sh`, `src-
 
 ### DST-05 — A custom VOPR and enforced determinism
 
-**Complete.** `research/dst/tempolang.md` traces a lost vote record through restart and replay. The original campaign traces and any agent handoff remain unverified.
+**Complete.** [Separate safety during faults from progress after recovery](tempolang.md#dst-05--a-custom-vopr-and-enforced-determinism). The original campaign traces and any agent handoff remain unverified.
 
 Start with `docs/HILLCLIMB.md` under “VOPR”, `src-tl/tl0c/det.tl`, `src-tl/world/sim.tl`, `src-tl/drivers/vopr.tl` and `src-tl/tests/vopr.run`. Separate compiler restrictions from replay checks. Trace a four-validator run from faults to recovery and bounded progress. Investigate the reported 20,000 seeds, planted failures and two simulator bugs. The driver's `swarm` command sweeps seeds. Look separately for evidence of agents acting on those results. Explain which parts of the real voter run and what the simplified blocks and missing signatures leave untested.
 
@@ -109,7 +108,7 @@ Findings go in `research/dst/commonware.md`. Also see `research/2026-12-14-commo
 
 ### DST-08 — A reusable deterministic runtime
 
-**Complete, December 15, 2026.** See `research/dst/commonware.md` under DST-08 for an interrupted deletion, checkpoint recovery and external timing. No per-seed run trace was available.
+**Complete, December 15, 2026.** [Decide whether to continue one history or give workers independent copies](commonware.md#what-crosses-a-restart). No per-seed run trace was available.
 
 Read `AGENTS.md`, `runtime/TESTING.md`, `runtime/src/deterministic.rs` and `docs/blogs/commonware-runtime.html`. Trace `deterministic::Runner` through scheduling, virtual time and the audit digest. Contrast recovering from a checkpoint with opening a fresh runner on copied durable contents. What must production code delegate to the runtime? Which guarantees change with external operations enabled?
 
@@ -281,7 +280,7 @@ For each proposed principle, identify the evidence, the design choice it changes
 
 ### DST-32 — Write guidance for building a project-specific DST framework
 
-Take DST-31 into a separate writing session. Produce one concise, evidence-linked guide in `methods/` and route to it from the agent entrypoint and relevant playbooks. Keep the implementation studies in research.
+Take DST-31 into a separate writing session. Expand or replace the initial guidance in “What should the swarm simulate?” in `methods/adversarial-verification.md`. Keep one authoritative guide in `methods/` and route to it from the agent entrypoint and relevant playbooks. Keep the implementation studies in research.
 
 The guide should let a lead examine a new project, decide whether DST would unlock useful agent work, choose what to simulate or reuse and design the smallest working path from one property through fault exploration, replay, independent judgment and reassignment. Address what agents may change, which checks stay protected, how to show the simulator can catch a known defect, and when more intensive sweeps or real-system confirmation earn their cost. Explain when to stop extending the simulator.
 

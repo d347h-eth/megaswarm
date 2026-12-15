@@ -44,7 +44,11 @@ Nanocode instructs concurrent writers to own separate scopes, pair new invariant
 
 ## DST-03 — How the simulator becomes a development gate
 
-**Check the plan before assigning a repair.** Nanocode asks concurrent writers to pair each new invariant with a mutation, rebase and rerun affected checks before pushing to master. It designates `scripts/check --full` as the release gate (`AGENTS.md:5,10-11,22,33-36`). Even a focused check here can fail on stale scenario names. A canary can pass for the wrong reason.
+**How much simulation should each writer run?** Our synthesis is to keep the cheapest check that can distinguish the proposed repair from the original failure in the writer's loop. If the disputed choice depends only on two stored values, a direct test may suffice. If the same values give different answers depending on arrival order, the simulator must control that order and expose which answer the client received.
+
+When scenarios can be tied to the affected behavior, give writers a focused replay and reserve wider exploration for shared changes and integration. If the mapping is uncertain, have the verifier inspect which required cases the run actually exercised. Route a broken invocation to the gate owner. Credit a planted defect only when the intended check rejects it. This distinction also matters in [TempoLang's mutation sweeps](tempolang.md#reported-results-and-retained-checks).
+
+**Evidence.** Nanocode asks concurrent writers to pair each new invariant with a mutation, rebase and rerun affected checks before pushing to master. It designates `scripts/check --full` as the release gate (`AGENTS.md:5,10-11,22,33-36`).
 
 Static review, December 15, 2026. No builds or runs. Simulator paths below start at `bin/nanocode-sim/`. Citations to `nc-build` and `build-opt` refer to `bin/nc-build/src/check.rs` and `crates/runtime/build-opt/src/check.rs`.
 
@@ -84,4 +88,4 @@ The Rust gate rejects nonzero exits on pass jobs. A single canary batch with exi
 
 **Saved evidence.** `r2.log:11-19` reports 64 ordinary passes, eight with `--twice` and two mutations caught by 5 and 14 seeds for `backend_facts`, now rejected. The log identifies no build revision. No full run or agent speedup is established.
 
-**Megaswarm recommendation.** A direct test suffices to choose between two stored answers. Add seeded scheduling when arrival order controls which survives. Route stale names and unrelated catches to the gate owner. Give one writer a reproducible unmutated failure and the inbox code. The reviewer keeps the judge fixed and requires a trace showing the answer followed by the late addendum on both builds. Edits can change the order under the same seed. Accept only if the repair preserves the answer and the planted replacement still fails specifically in `WaitRead`.
+**Applying the principle here.** Give one writer a reproducible unmutated failure and the inbox code. The reviewer keeps the judge fixed and checks for the answer followed by the late addendum on both builds. Edits can change the order under the same seed. For a repair that preserves this sequence, require the original answer to survive and the planted replacement to fail specifically in `WaitRead`.

@@ -6,6 +6,19 @@ Use agents to find **which claims can be broken** or **which protections would m
 
 Pick the uncertainty that blocks the next decision. Withholding an event tests whether the **setup** depends on it. Reinstating a defect tests whether the **detector** rejects it. When both are uncertain, qualify the history first, then give the accepted case to the worker challenging the detector. A trusted runner can perform the independent check in either campaign.
 
+## What should the swarm simulate?
+
+**Start with a promise the project makes.** What could an independent observer see that would break it? If a fixed input or a scripted interruption settles the question, give that case to one owner. Consider deterministic simulation testing (DST) when agents need to explore different event sequences and another agent must be able to replay the decisive one.
+
+**Our synthesis.** Run the production code that makes the disputed decision. Supply the inputs that can change it through the simulator, such as clock readings, message order or storage responses. Derive allowed faults, recovery assumptions and limits from the target project. A failure outside those assumptions can prompt a new question but cannot by itself disqualify a candidate.
+
+- **Where does the order matter?** For messages and deadlines, a [seeded event queue](../research/dst/README.md#dst-16--a-small-go-event-simulator-as-an-acceptance-gate) can supply time, delivery and tie breaks. If internal tasks race before either message appears, use a [controllable runtime](../research/dst/commonware.md#what-repeats) or record that ordering as uncontrolled. More seeds cannot recover an ordering the model excludes.
+- **What must survive interruption?** For a durability promise, retain [what the client observed](../research/dst/nanocode.md#one-turn-interrupted-before-inference) outside the failure and inspect reopened state before retries. For eventual progress, [restore the conditions the contract assumes](../research/dst/tempolang.md#safety-under-faults-progress-after-recovery) and measure progress from that point. A system can pass the second check after losing work. If a substitute always supplies complete state, [exercise the real recovery path](../research/dst/README.md#dst-12--executor-marshal-and-restart-recovery) before judging a repair.
+
+**Prove one handoff before scaling.** Have a verifier accept a valid history and reject a known defect for the intended reason. Let a runner distribute seed ranges. Add agents when they can investigate distinct questions, such as which delivery orders expose a failure and whether a restart can hide it. Have each explorer return the build, inputs, scheduling choices, first violation and expected result. If replay diverges on the same build, investigate the first differing event. If the checker misses the defect, challenge the protection below. Send reproduced violations to a repair owner.
+
+Keep [a focused case](../research/dst/nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) for each confirmed failure. Recheck that the triggering conditions still occur after edits, or show why the repair prevents them. Stop extending the model when the remaining decision depends on an external behavior a real run can settle more directly.
+
 ## Did the agent produce the intended state?
 
 **Playbook for agent-generated scenarios.** Our adaptation of Commonware's StateLens prototype. Use it when agents can vary the history that leads to a state and an independent runner can take over there. Without an observable handoff, assign that missing observation first.

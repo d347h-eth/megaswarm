@@ -25,6 +25,7 @@ Read **one** guide for the next result. The five end-to-end playbooks are Megasw
 - **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.
 - **One artifact to revise.** `methods/generator-evaluator.md` covers Anthropic's experiments with independent critique when automated checks are weak and an owner can calibrate judgment.
 - **Counterexamples or stronger verification.** In `methods/adversarial-verification.md` pick the question blocking acceptance.
+  - For failures that depend on timing or recovery, [choose between a fixed replay and deterministic simulation testing (DST)](methods/adversarial-verification.md#what-should-the-swarm-simulate).
   - “Did the agent produce the intended state?” covers agent-generated scenarios (Commonware's StateLens prototype).
   - “Would the protection reject the wrong behavior?” turns historical defects into continuing assignments (TempoLang).
 
