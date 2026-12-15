@@ -9,7 +9,7 @@ Choose an open item that matches the decision you need to make. The [root backlo
 Use the prompt for an open study. Substitute the desired ID from the [root backlog](../README.md#swarm-research). The checks at the end have separate instructions.
 
 ```text
-Read research/follow-ups.md in Megaswarm. Take SW-10 only. Read the
+Read research/follow-ups.md in Megaswarm. Take <open SW ID> only. Read the
 relevant current guidance and follow the named evidence. Lead with a
 decision another swarm operator could make. Explain which constraint
 favors one approach, what enforces quality and what change would favor
@@ -116,6 +116,8 @@ Trace one changed instruction through delivery, acknowledgment, cancellation or 
 https://www.paradigm.xyz/writing/swarms
 
 ### SW-10 — Choosing models and testing changes to the swarm
+
+**Closed December 15, 2026.** [Decide whether to keep a change](../operation.md#should-we-keep-a-change-to-the-swarm) for the role and workload tested. [The evidence](2026-12-15-model-evaluation.md) traces a lead overriding the worker default and a harness assignment that can change on session reuse. We checked published comparisons and source without running upstream code or verifying provider records.
 
 The cost studies compare particular teams. How should an operator decide whether a new planner, worker model or prompt earns a rollout?
 

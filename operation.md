@@ -102,17 +102,25 @@ https://github.com/tempoxyz/tempolang/commit/056e1c9cc71c5904eb423fd118ae22a22e8
 
 ## Is the swarm helping?
 
-**Compare against a capable single agent.** Give fresh sessions comparable tasks, the same evidence, tools, evaluator and acceptance authority. Try the strongest cheap intervention, such as asking one agent to probe the reference first. Compare at a fixed total spend and, separately, at a fixed deadline. Charge planning, workers, failed attempts, waiting, confirmation and integration to the swarm. Record actual models and harness revisions. Keep incomplete attempts visible and compare the same assigned cases.
+**Compare against a capable single agent.** Give fresh sessions comparable tasks, the same evidence, tools, evaluator and acceptance authority. Try the strongest cheap intervention, such as asking one agent to probe the reference first. Compare at a fixed total spend and, separately, at a fixed deadline. Charge planning, workers, failed attempts, waiting, confirmation and integration to the swarm. Keep incomplete attempts visible and compare the same assigned cases.
 
 Count distinct accepted outcomes, missed obligations and later reversals. Report time to a defensible result, total spend and reviewer minutes alongside them. If nothing qualified, report the spend and zero wins. Distinguish a faster submission from a faster accepted result. Expand only if another independent contribution can be judged and the gain matters under the binding constraint.
 
+### Should we keep a change to the swarm?
+
+**Which role is worth changing?** If probing a reference consumes most of the budget, try cheaper investigators with the same lead writing the code. If the writer has to repeat every probe, try one agent. Set the minimum worthwhile saving or quality gain and the regressions that would rule it out.
+
+**What actually changed?** Start both setups from the same revision on the same cases. Vary one factor where possible. For each attempt, compare the assigned role, model, effort, prompt and harness revision with what the agent used and did. Record unknowns. Count overrides and fallbacks with the setup that allowed them. If the lead [overrides the worker model](research/2026-12-15-model-evaluation.md), judge the selection policy. If a model switch also changes effort, judge the combination.
+
+**Would the gain survive another round?** Compare wins and losses by task. Repeat close comparisons to estimate variation and confirm on cases kept out of tuning. Adopt the change only for work where it reliably meets the target and passes mandatory checks. Keep the current setup if the result is uncertain. Reverse a rollout if a required check regresses or the gain disappears after review and repair.
+
 ### What the cost comparisons measure
 
-**Repository construction.** The entrypoint's ranges come from four comparisons of solo agents with teams using the same model. The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored saved snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. Solo led at $3 in all four comparisons. A different budget can change the ordering.
+**Repository construction.** The entrypoint's ranges come from four comparisons of solo agents with teams using the same model. The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. They reconstructed some snapshots from recorded edits. Solo led at $3 in all four comparisons. A different budget can change the ordering.
 
 On 10 of 30 ProgramBench tasks the gain changed sign across two GPT-5.6 Sol comparisons. Worker reasoning effort also changed on 15 tasks. On harder tasks, prompting one agent to probe the reference recovered much of the gain with GPT-5.6 Sol, with little benefit on the later models. In extended runs, restarting solo sessions from the same code helped early. Of three selected hard cases, the clearest late team advantage at equal cost came on `delta`, chosen in part for its large earlier gain.
 
-https://arxiv.org/html/2611.33893v1 (sections 2–5, tables 3–5, appendices C and E.1)
+https://arxiv.org/html/2611.33893v1 (sections 2–5, tables 3–5, appendices A.2, C and E.1)
 
 **Nanocode, December 4, 2026, preliminary.** The team reports 66.2% with subagents off versus 64.1% stock on 49 common Terminal-Bench CPU tasks with GPT-6.2 Sol at max effort. The reported $1.73 versus $3.18 per pass are figures for the respective runs. The article gives no cost comparison restricted to those 49 tasks. The disabled run had reached 181 of 260 trials.
 
