@@ -57,7 +57,6 @@ These are open questions for fresh sessions. Pick **one** item. Each backlog inc
 [Instructions for a fresh session](research/follow-ups.md#take-one-item-in-a-fresh-session)
 
 - [SW-03 Proofs and compiler guarantees](research/follow-ups.md#sw-03--proofs-and-compiler-enforced-guarantees)
-- [SW-04 Reducing evidence for the lead](research/follow-ups.md#sw-04--reducing-evidence-before-it-reaches-the-lead)
 - [SW-06 Delegated authority and isolation](research/follow-ups.md#sw-06--authority-across-workers-judges-and-publishers)
 - [SW-07 What later agents inherit](research/follow-ups.md#sw-07--what-later-agents-should-inherit)
 - [SW-09 Human supervision and intervention](research/follow-ups.md#sw-09--human-supervision-and-intervention)

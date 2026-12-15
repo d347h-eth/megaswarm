@@ -61,6 +61,8 @@ https://github.com/gakonst/swarms-proofs/blob/acb6f80bcceb692f36173655918ecddb0c
 
 ### SW-04 — Reducing evidence before it reaches the lead
 
+**Closed December 15, 2026.** See [Assignments and handoffs](../operation.md#assignments-and-handoffs) for when one script suffices, how to trace a summary back to each attempt and when to stop waiting. [The evidence](2026-12-15-evidence-reduction.md) distinguishes Nanocode's output limits from omissions in a worker report. The displayed log example exceeds its reported size and the recursive calibration missed its target. We inspected source and checked synthetic examples without running upstream code.
+
 The guides ask for compact handoffs. What can a worker safely discard when the lead has hundreds of results to reconcile?
 
 Compare programmatic reduction in Code Mode with the recursive worker experiment. Start with `sources/nanocode/crates/runtime/code-mode/src/code_mode/output.rs`, `research/2026-12-14-swarm-riding.md` §§6.2 and 10 and the failed calibration in `operation.md`. Check for silent truncation, duplicate observations, missing workers and the cost of the slowest reply. For “Assignments and handoffs” in `operation.md`, show how to retain a path from each summary to its underlying evidence.
