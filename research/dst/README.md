@@ -13,7 +13,7 @@ Use the prompt below for a study. Substitute the desired ID. Implementation stud
 Keep the studies, comparisons and synthesis within the projects and references listed here. Exclude Megaswarm's historical application exercises from the research corpus.
 
 ```text
-Read research/dst/README.md in Megaswarm. Take DST-02 only. Follow the
+Read research/dst/README.md in Megaswarm. Take <open DST ID> only. Follow the
 shared instructions and project section. Use the pinned local source first.
 Lead with a simulator design choice another swarm faces. Which project
 requirement favors this choice? Change that requirement and explain
@@ -64,6 +64,8 @@ Start with `TIGER_STYLE.md`, `bin/nanocode-sim/src/executor.rs`, `bin/nanocode-s
 
 ### DST-02 — Worker claims, takeover and child agents
 
+**Complete.** [Test a delayed acknowledgment on either side of takeover](nanocode.md#dst-02--worker-claims-takeover-and-child-agents). The seed 34 sequence is calculated from source. No matching run trace was found.
+
 Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` and `bin/nanocode-sim/src/board_steer.rs` with `crates/core/board-fold/src/stage.rs` and `crates/core/board-fold/src/lib.rs`. Follow a lapsed claim or stale worker through the simulator and real state transitions. Find what the judge can detect about lost, repeated or late results and which detached effects escape it.
 
 ### DST-03 — How the simulator becomes a development gate
@@ -71,6 +73,10 @@ Compare `bin/nanocode-sim/src/board.rs`, `bin/nanocode-sim/src/boardagents.rs` a
 **Complete.** [Choose what a focused simulation can decide](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) and verify that a planted defect triggers the intended check. The plans are source-derived. No matching failure trace or full run was found.
 
 Read `AGENTS.md`, `scripts/check`, `bin/nanocode-sim/sweep.sh` and `bin/nanocode-sim/cfo.sh`. Trace one new invariant through a passing scenario, a deliberately broken variant, seed retention and the full release check. The surveyed default table contained 175 pass rows and 848 canary rows before runtime filtering and discovery. Reconcile declared checks with checks selected and actually run. Explain how focused checks keep agent iteration affordable.
+
+### DST-39 — Partitioned claims and renewal under a capacity limit
+
+Trace a short lease or a delayed renewal in `bin/nanocode-sim/src/board_shards.rs` using the seeds in `bin/nanocode-sim/cfo.sh:251-256`. What progress can the judge establish across partitions when the simulator limits how many claims lapse? How would a reviewer distinguish a capacity violation from work that needs more time to finish?
 
 ## TempoLang
 

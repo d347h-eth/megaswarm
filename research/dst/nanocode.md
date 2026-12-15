@@ -48,6 +48,46 @@ Nanocode instructs concurrent writers to own separate scopes, pair new invariant
 
 **Proposed handoff.** Give a missing record to the verifier first if a failed read could explain it. For a confirmed loss, give one writer the reproducible turn and implementation scope. The reviewer retains the scenario and assertions, reproduces the loss, sees the same interruption pass after repair and checks that the planted omission still fails for the intended reason.
 
+## DST-02 — Worker claims, takeover and child agents
+
+**When does a paused worker lose authority?** Hold back its acknowledgment until the lease expires. Deliver it just before a replacement claims the task, then reverse the order. If expiry revokes authority, both acknowledgments must fail. If expiry only permits takeover, the acknowledgment should succeed until the replacement wins. Neither verdict tells you whether the worker already acted.
+
+**What must the verifier remember?** We would reconstruct deadlines from grants and renewals, retain the winning claim ID and track each message through delivery and acknowledgment outside the worker. Fixed event sequences suffice for the rule. Add scheduling and storage faults when a worker can miss a write's outcome and act on stale state.
+
+Static review, December 15, 2026. Simulator paths start at `bin/nanocode-sim/src/` and fold paths at `crates/core/board-fold/src/`. No upstream code ran.
+
+https://github.com/nanocodexyz/nanocode/tree/7cf552eee843cf9b06a1258b0f3ab511665b9c13
+
+### Two orders in one seed
+
+Nanocode lets another worker claim a lapsed task. Until replacement, the holder can still acknowledge messages and finish once none remain pending (`docs/board.md:30-36`, fold `stage.rs:34-45,76-81`, `lib.rs:504-529,625-636,680-688,851-874,952-981`, `steer.rs:92-111,131-141`).
+
+**Both cases are predictions from source.** I calculated the first 42 steps of seed 34 from the `board steer` random stream. The driver advances one clock, selects sends, cancellations, restarts or worker steps and feeds events into the production fold. Leases last 30 seconds. Times are milliseconds since setup (`rng.rs:1-56`, `board_steer.rs:25-27,152-190,255-299,406-473,519-581`).
+
+1. **Replacement first.** Worker 1 claims `t1` at 1,910 and reads message 14 at 17,581. Its claim `agent:w1.7` lapses at 31,910. At 35,038 `agent:w3.23` takes over. Worker 1's acknowledgment at 39,728 should get `NotHolder`. Worker 3 reads 14 twice. Its finish at 44,907 should fail because 14 still awaits acknowledgment.
+2. **Acknowledgment first.** On `t2`, `agent:w2.21` lapses at 60,694. Worker 2 can still acknowledge through message 33 at 62,942. The replacement `agent:w1.36` wins at 64,457.
+
+**Planted failure.** `heed_from_stale_claim` bypasses the holder check. Worker 1 can clear message 14. Expect `heed: wanted rejected, the fold said Ok(24)`. The judge tracks deliveries by claim and rejects redelivery after acknowledgment or unexplained loss. Pending messages can pass. It trusts the fold's holder, so a wrong grant can supply its own expected answer (`board_steer.rs:63-68,87-93,225-238,301-404,582-596`, fold `access.rs:470-494`, `steer.rs:131-141,165-184`).
+
+### What the other checks add
+
+**Lost or repeated results.** `board` interrupts workers and injects errors before and after appends. Its separate model reconstructs grants and finishes from rows. The judge checks terminal phases, allows one more finish per reopening and compares terminal changes with what the watcher consumed in order. An unsettled write may have landed. The takeover counter includes attempts (`board.rs:774-790,1331-1361,1569-1624,2283-2324,2353-2372,2389-2404,2462-2535`).
+
+**Child results.** With `--subagents-board-lagging`, `agents` checks list and wait answers against the registry with coordination disconnected. The audit disables lag and rejects repeated terminal entries or changes to previously observed results. On a runtime restart it reads both logs at audit time, usually from the same scope. Those reads cannot expose rows already missing from both. The coordinator counts completion after cancellation as late. It can acknowledge a final message the child never saw (`agents.rs:431-518`, `whole.rs:1425-1428,1474-1477`, `boardagents.rs:165-183,318-330,369-450`, `crates/runtime/subagents/src/board.rs:1402-1407,1426-1454`, `crates/runtime/subagents/src/steers.rs:98-136`).
+
+**External writes.** `board` records simulated effects only within the worker's local lease. Its check catches recorded effects strictly after takeover, leaving ties within a millisecond unresolved. A detached job's write remains unknown without evidence from the destination. Nanocode also reports a risk of early expiry from a fast writer's clock, outside this shared-clock case (`board.rs:1204-1221,2325-2342`, `board_tasks.rs:324-339`, `bin/nc-board/src/cli.rs:1383-1396,1409-1423`, `docs/CONCURRENCY.md:313`).
+
+### Proposed replay and assignment
+
+```text
+nanocode-sim --scenario board_steer --seed 34 --verbose --twice
+nanocode-sim --scenario board_steer --seed 34 --verbose --mutation heed_from_stale_claim
+```
+
+`--twice` repeats a pass and compares verdicts and digests of logged events and a separate step test's deliveries. Failures return digest zero. Any failure under mutation counts as a catch. The project declares a 40-seed canary. I found no matching trace (`board_steer.rs:597-608,766-820,848-858`, `bin/nanocode-sim/cfo.sh:257-261`).
+
+For an unmutated failure, give the fold owner the build, command and first disputed row. Capture reads separately since verbose output omits them. The reviewer keeps both event orders, verifies the replacement ID and pending message after repair and requires the specific planted failure.
+
 ## DST-03 — How the simulator becomes a development gate
 
 **How much simulation should each writer run?** Our synthesis is to keep the cheapest check that can distinguish the proposed repair from the original failure in the writer's loop. If the disputed choice depends only on two stored values, a direct test may suffice. If the same values give different answers depending on arrival order, the simulator must control that order and expose which answer the client received.
