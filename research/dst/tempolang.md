@@ -98,6 +98,42 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 **Suggested division of work.** If recovery stalls, have the scenario author show that the required peers, messages and timers became available. A missing prerequisite may implicate the simulator. For a reproduced violation, give the repair owner the revision, compiler and driver hashes, command, verdict and trace through the violation. The evaluator retains the case and judge, checks that the repair survives the same crash and requires the mutant to trip the intended check. A changed draw order can make a seed pass by missing the crash.
 
+## DST-06 — Complementary protocol simulations
+
+**Must the receiver use a certificate or fetch it in time?** For the first question, give one agent a fixed sequence. In TempoLang's regression 12 a voter in round (view) 81 must withhold its vote until given the certificate for parent view 1, then vote to notarize the proposal. If timely retrieval matters, leave the evidence with a peer. Simulate the race between reply and timeout (`simplex_regress.tl:340–360`, `tests/simplex_regress.run:1–2`).
+
+Source review of TempoLang at `2bf936ba925554f72f92a017c396aa3cfaeee8b7`. Driver filenames refer to `src-tl/drivers/`. Other `.tl` and `.run` paths start at `src-tl/`. We ran no upstream code.
+
+### Which question needs another driver?
+
+- **Are the rules safe?** Both protocol sweeps exercise models. `proto_dst` checks safety under conflicting votes and progress in eligible views after recovery. `proto_ext_dst` adds failed certification and epoch changes. Its listed mode 0 checks safety and counts detected mutants without requiring any. Comparing one participant's new votes with Commonware needs mode 1 (`proto/dst.tl:1–23,553–600`, `proto_dst.tl:91–100,121–130`, `proto/simplex_ext.tl:24–39,47–52`, `proto_ext_dst.tl:840–853,944–993`, `tests/proto_ext_dst.run:1–2`, `proto/simplex_oracle.tl:3–12`).
+- **Does the model permit this vote?** `simplex_dst` checks the real voter's output against what the model permits given the same deliveries, including conflicting proposals. Its six-view bound cannot exercise eviction from the voter's 64-view window. `simplex_long_dst` drops the model comparison to explore hundreds of views, checking votes, finalized chains and progress directly (`simplex_dst.tl:312–369,373–376,455–476,690–696`, `proto/simplex.tl:78–82`, `consensus/simplex.tl:82–88`, `simplex_long_dst.tl:343–382,455–509,1451–1461`).
+- **Could a crash tear a vote record?** Use the VOPR in DST-05. The long driver's persistence hook does nothing. The team explicitly excludes Byzantine peers and the certificate resolver from the VOPR (`vopr.tl:48–53`, `simplex_long_dst.tl:384–386`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/HILLCLIMB.md#L2071-L2075
+
+### A valid proposal arrives with evidence missing
+
+**Team report.** Over 300 seeds targeting 200 views, disabling proposal-driven fetching yielded 13 refusals (code 13) and four stalls (code 20). Enabling it yielded zero failures.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/ARCHITECTURE.md#L5069-L5076
+
+**Source-derived replay.** Take `simplex_long_dst 1 200 1592591032 1 33 1 2000000 0 0 0 3`. Change only the final argument to 2 for the positive case. Bare line numbers refer to `simplex_long_dst.tl`.
+
+1. **Schedule the gap.** We calculated 15% drop and 10% duplication settings, maximum delay 15 and stabilization at virtual time 5,933 from eight SplitMix64 draws. Until then, partitions, crashes and reordered deliveries are possible. Afterward timers precede the earliest due delivery. Node 3 can still act as a lagging leader, proposing on the oldest eligible parent. For each skipped view, some honest voter must have held a certificate (a nullification). The receiver may lack one (70–78, 174–188, 400–428, 1188–1224, 1366–1397, 1495–1534, 1567–1572, 1592–1659).
+2. **Fetch the evidence.** Both modes retain background repair and reuse stored certificates. Only mode 2 requests missing nullifications for the proposal, targeting the leader first. The simulated leader can supply any nullification an honest voter held. The driver uses the real resolver and voter but supplies zeroed signatures and its own request policy. The production validator limits its search to 256 views and verifies signatures (631–641, 693–705, 760–769, 857–863, 926–985, 992–1024, 1081–1100, `net/sxres.tl:590–601,679–715`, `sx_validator.tl:1501–1508,1540–1565,1615–1624`).
+3. **Judge a refusal.** A voter needs all intervening nullifications to notarize. Check 13 trips when it instead casts a fresh nullify vote while holding the lagging leader's proposal and parent evidence but missing a nullification. The proposal must have arrived after stabilization. With up to 16 requests in flight, the check requires a delay of at least `55 + 34 × floor((view − parent view) / 16)` virtual time units from receipt for this seed (474–494, 631–636, 1109–1157, `net/sxres.tl:71–76`, `consensus/simplex.tl:1097–1143,1880–1896`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/drivers/simplex_long_dst.tl#L1109-L1157
+
+### What the verifier can credit
+
+The driver prints the first failure code and returns 1 on any failure. Both listed mode 3 controls require only exit 1. Exhausting the step budget can yield code 20 and satisfy the test. We found no trace identifying which check tripped at seeds 1592591032 and 1592591068. Mode 2 schedules 42 runs with 41 distinct inputs. Seed 1592591032 already occurs in 1592591000–1592591039. VOPR options 1, 4 and 5 also reuse three of the five `simplex_dst` voter mutants. Count each defect once and record which histories exposed it (1560–1567, 1583–1591, 1662–1673, 1740–1764, 1805–1808, repository `scripts/test.sh:638–657`, `vopr.tl:725–735`, `consensus/simplex.tl:132–142`, `simplex_dst.tl:713–738`).
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/tests/simplex_long_dst.run#L6-L11
+
+**Proposed handoff.** Keep the judge with a verifier who records the revision, build, arguments and first failure code. Set argument 9 to the receiver index plus one for an `X` record with time, view, parent and first missing view (258–263, 1145–1153, 1709–1719). Require code 13 and the matching record for a refusal claim. Extra sends consume random draws. If mode 2 misses the gap, ask the explorer for a fixed sequence of deliveries that reaches it in both modes. Capture the request, reply and vote times. Assign the first missing action to its owner. The verifier should check timely retrieval through the integrated validator and repeat the control. We found no agent handoff.
+
 ## DST-40 — Reference-supplied inputs in live simulation
 
 **Who must choose the input?** With an unused hash and an empty slot, one fixed call tests the 300-second expiry boundary. If early rejections block exploration of later effects, let the reference supply a valid argument. Credit the candidate for what it does with that argument. If selecting it matters, test the candidate's caller separately.

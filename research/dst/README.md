@@ -102,6 +102,8 @@ Start with `docs/HILLCLIMB.md` under “VOPR”, `src-tl/tl0c/det.tl`, `src-tl/w
 
 ### DST-06 — Complementary protocol simulations
 
+**Complete.** [Separate using a certificate from fetching it in time](tempolang.md#dst-06--complementary-protocol-simulations). The team reports 17 failures with proposal-driven fetching disabled. The retained controls require exit 1. No trace identifies the check each seed triggered.
+
 Compare `src-tl/drivers/simplex_dst.tl`, `src-tl/drivers/simplex_long_dst.tl`, `src-tl/drivers/proto_dst.tl` and `src-tl/drivers/proto_ext_dst.tl` with the VOPR. Pick a failure outside the VOPR model, such as Byzantine behavior. Which separate driver reaches it? Explain why an agent might choose a narrower model and how to prevent overlapping tests from inflating coverage.
 
 ### DST-07 — Storage and restart histories

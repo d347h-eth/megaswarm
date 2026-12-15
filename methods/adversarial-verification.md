@@ -8,7 +8,7 @@ Pick the uncertainty that blocks the next decision. Withholding an event tests w
 
 ## What should the swarm simulate?
 
-**Start with a promise the project makes.** What could an independent observer see that would break it? If a fixed input or a scripted interruption settles the question, give that case to one owner. Consider deterministic simulation testing (DST) when agents need to explore different event sequences and another agent must be able to replay the decisive one.
+**Start with a promise the project makes.** What could an independent observer see that would break it? If a fixed input or a scripted interruption settles the question, give that case to one owner. If [how a worker obtains a missing input](../research/dst/tempolang.md#dst-06--complementary-protocol-simulations) matters, let the worker request it and observe the reply. Supplying it directly tests what the worker does once it arrives. Consider deterministic simulation testing (DST) when agents need to explore different event sequences and another agent must be able to replay the decisive one.
 
 **Our synthesis.** Run the production code that makes the disputed decision. Supply the inputs that can change it through the simulator, such as clock readings, message order or storage responses. For a priority test, [confirm both requests reached the actor](../research/dst/tempo.md#dst-11--applying-commonware-to-existing-actors) before it could choose. A late arrival can produce the same order. Derive allowed faults, recovery assumptions and limits from the target project. A failure outside those assumptions can prompt a new question but cannot by itself disqualify a candidate.
 
