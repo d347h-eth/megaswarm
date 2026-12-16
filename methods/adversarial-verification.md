@@ -6,6 +6,8 @@ Use agents to find **which claims can be broken** or **which protections would m
 
 Pick the uncertainty that blocks the next decision. Withholding an event tests whether the [agent-generated setup](#did-the-agent-produce-the-intended-state) depends on it. Reinstating a defect tests whether the [detector rejects it](#would-the-protection-reject-the-wrong-behavior). When both are uncertain, qualify the history first, then give the accepted case to the worker challenging the detector. A trusted runner can perform the independent check in either campaign. For a fixed specification, [check what a proof can settle](#when-can-a-proof-settle-acceptance).
 
+**Did the invariant test the disputed step?** A final total can be correct after an invalid intermediate step. [Check what the invariant could actually reject](../research/2026-12-16-invariant-coverage.md#who-gets-the-next-case). Give an unreached trigger to the scenario author, a missing observation to the harness owner and a false verdict to the verifier.
+
 ## What should the swarm simulate?
 
 If a scripted interruption settles the question, give it to one owner. If agents need to discover which event order exposes the failure, [design a deterministic simulator and prove one handoff](deterministic-simulation.md). If a simulator already exists, [check whether its judge catches the intended defect](deterministic-simulation.md#can-the-judge-catch-the-defect) before distributing cases.
