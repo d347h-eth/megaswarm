@@ -1,10 +1,12 @@
 # Organizing a swarm
 
-Start with the work that can proceed independently. Then choose who distributes it, who resolves disagreements and who judges the combined result. The choices below are our synthesis. Each example describes a particular implementation or report.
+Start with the work that can proceed independently. The target project sets the constraints, permissions and acceptance rules. The choices below are our synthesis. Each example describes a particular implementation or report.
 
 ## Decompose the assignment
 
-Take two proposed assignments. If one worker paused, what could the other still return that a judge could check? If both depend on an unsettled decision, give that decision to one owner first. Separate files can still encode incompatible answers. Two agents can study the same file independently.
+Take two proposed assignments. If one worker paused, what could the other still return that a judge could check? Separate files can still encode incompatible answers. Two agents can study the same file independently.
+
+If missing intent blocks both, ask the decision owner. If one shared failure blocks both, try a reference probe or [a fresh session](#keep-the-session-fork-it-or-start-fresh) before staffing another investigation.
 
 - **Unknown behavior.** [Split observable questions](methods/parallel-investigation.md#dispatch-one-pass). One worker can probe an executable while another derives expectations independently. Give the reconciled findings to a single writer if the edits are coupled.
 - **Known behavior, several contributions.** [Assign each owner a demonstrable part](methods/parallel-implementation.md#run-a-wave) and name what only the combined result can show. If all writers need one new interface, settle it once. For recurring delays, [test whether the software can give writers more independence](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
@@ -12,6 +14,8 @@ Take two proposed assignments. If one worker paused, what could the other still 
 - **A questionable guarantee.** [Divide histories or historical defect classes](methods/adversarial-verification.md#turn-evidence-into-assignments) among explorers. Separate the author who tries to reach a state from the runner that decides what happened there.
 
 ### When the evaluator determines the split
+
+**Only one final review available?** Use one writer if the reviewer could judge only one competing solution. Several owners can share that review when they can check their own contributions independently and the reviewer can verify the [combined revision](methods/parallel-implementation.md#when-the-base-moves).
 
 **One failure masks the rest.** Preserve the strict result. If a reference can substitute for a faulty component or restore state in a diagnostic copy, use it to expose later disagreements. Group those by likely cause before assigning writers. Goempo's retrospective attributes eight mismatching blocks to two unimplemented precompiles. If you cannot isolate another failure, keep one owner on the first. See “Differential execution” in `methods/parallel-implementation.md`.
 

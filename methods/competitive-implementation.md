@@ -4,7 +4,7 @@ Give agents **the same outcome** when the best approach is unknown but alternati
 
 ## Run a bounded comparison
 
-**Playbook for competitive search.** This is our adaptation of Nanoevolve's external protocol and published trials. A lead can coordinate one wave manually. Continue into evolutionary search only if the evidence justifies another round. For human comparisons, also read “Preference targets” below.
+**Playbook for competitive search.** This is our adaptation of Nanoevolve's external protocol and published trials. A lead can coordinate one wave manually. Continue into [evolutionary search](#when-agents-should-build-on-each-other) only if the evidence justifies another round. For human comparisons, see [preference targets](#preference-targets).
 
 1. **Qualify the comparison.** The lead names the incumbent, minimum useful gain and total budget. An independent evaluator owns the workload, hard correctness conditions and scoring. [Challenge the evaluator](../operation.md#protect-the-decision) and repeat the unchanged incumbent through the candidate path. Stop if ordinary variation hides the desired gain or the budget cannot cover comparison and confirmation.
 2. **Plan a wave.** [Reserve capacity for review and a final comparison](../infrastructure.md#can-we-fund-the-next-wave). Assign one isolated writer per distinct hypothesis. Start the first wave from the same base. Share the objective, permitted edits, public checks and time limit. Withhold sibling proposals and final cases. Record each planned ID, parent and hypothesis. Honor planner stops and inspect prompts and spend before launch. Keep automatic promotion and further planning paused through review.

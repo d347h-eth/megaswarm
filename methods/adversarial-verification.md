@@ -4,7 +4,7 @@ Use agents to find **which claims can be broken** or **which protections would m
 
 ## Turn evidence into assignments
 
-Pick the uncertainty that blocks the next decision. Withholding an event tests whether the **setup** depends on it. Reinstating a defect tests whether the **detector** rejects it. When both are uncertain, qualify the history first, then give the accepted case to the worker challenging the detector. A trusted runner can perform the independent check in either campaign.
+Pick the uncertainty that blocks the next decision. Withholding an event tests whether the [agent-generated setup](#did-the-agent-produce-the-intended-state) depends on it. Reinstating a defect tests whether the [detector rejects it](#would-the-protection-reject-the-wrong-behavior). When both are uncertain, qualify the history first, then give the accepted case to the worker challenging the detector. A trusted runner can perform the independent check in either campaign. For a fixed specification, [check what a proof can settle](#when-can-a-proof-settle-acceptance).
 
 ## What should the swarm simulate?
 

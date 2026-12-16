@@ -82,3 +82,7 @@ Revisit on changes to the controller, model, evaluator or integration policy, or
 ## Study outcomes and remaining question
 
 The [swarm studies](follow-ups.md) link each completed investigation to the guidance it informed. The [selection pilots](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) tested recommendations. [SW-14](follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) remains deferred. It would compare accepted work and cost on a real assignment.
+
+## License
+
+Megaswarm's original content is licensed under the [GNU Affero General Public License, version 3 only](../LICENSE) (`AGPL-3.0-only`). Third-party material quoted or referenced in this repository remains subject to its original terms.
