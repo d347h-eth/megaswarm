@@ -103,6 +103,16 @@ Share the objective, applicable constraints, exact starting revision, allowed in
 
 **Critique and repair.** Give the critic the artifact, criteria and direct observations. Return the failed criterion and a witness to the writer. A scenario author may need the last stage reached to repair a setup. Keep the verdict logic outside the author's control and reserve any final withheld cases. Once a case informs a repair, count it as known. See “Adapt the loop” in `methods/generator-evaluator.md` and “Did the agent produce the intended state?” in `methods/adversarial-verification.md`.
 
+### Keep the session, fork it or start fresh?
+
+**Keep a worker that can use its last observation.** A worker with the trace can correct an inconsistent report or try the next distinguishing input. Fork its session when two follow-ups can proceed separately and both need history that would be costly to reconstruct. Check [which corrections reached the fork](research/2026-12-16-swarm-context.md#which-history-survives). Count an assumption inherited by both workers as one source.
+
+**Restart one investigator when its checks narrow.** If it keeps replaying one example while other requirements go untested, give a fresh session the same code, original scope and verified coverage. Let it choose the next probe. Protect a copy of the reference and check it survives the first build. Fresh sessions gained more in the first hour in [six ProgramBench comparisons](research/2026-12-16-swarm-context.md#when-did-a-restart-help). They finished clearly ahead in only one. Compare new cases settled at equal spend, including repeated work.
+
+**Rebuild the assignment when continuity is uncertain.** Keep the owner's current ruling, revision, unresolved checks and remaining limits outside the conversation. Put these in the required part of the brief. If they won't fit, split the work or shorten the assignment with its owner. Leave prior explanations optional. Verify that a replacement can retrieve the evidence it needs.
+
+**Try losing a correction.** On a disposable task, change a v2-only check to require reading v1 too. [Rebuild the brief before and after acknowledgment](research/2026-12-16-swarm-context.md#can-the-brief-lose-a-correction), then try compaction and restart. Inspect the worker's next input where possible. If the v1 requirement disappears, repair the handoff. Withhold the v1 verdict once. If the v2 result alone still passes, repair the acceptance check.
+
 ### What should the next round inherit?
 
 **Who needs the correction?** Send an isolated failure and the reviewer's reason directly to one writer. If the failure exposes a gap in the shared criteria, have the decision owner confirm the rule and an independent reviewer check that the judge catches the violation. Give every worker the corrected requirement, including those starting independently.
