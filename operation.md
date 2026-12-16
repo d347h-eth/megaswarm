@@ -1,6 +1,6 @@
 # Operating a swarm
 
-Use this guide to direct work and judge what comes back. The recommendations are Megaswarm's synthesis. The **lead** coordinates the agents. The **rider** is the human directing the effort. The project determines who may accept or publish a result.
+The **lead** coordinates the agents. The **rider** is the human directing the effort. The target project determines who may accept or publish a result. If work stalls, [adapt the running swarm](#adapt-a-running-swarm). The recommendations are Megaswarm's synthesis.
 
 ## Assignments and handoffs
 
@@ -144,7 +144,7 @@ https://github.com/tempoxyz/tempolang/commit/056e1c9cc71c5904eb423fd118ae22a22e8
 
 ## Is the swarm helping?
 
-**Compare against a capable single agent.** Give fresh sessions comparable tasks, the same evidence, tools, evaluator and acceptance authority. Try the strongest cheap intervention, such as asking one agent to probe the reference first. Compare at a fixed total spend and, separately, at a fixed deadline. Charge planning, workers, failed attempts, waiting, confirmation and integration to the swarm. Keep incomplete attempts visible and compare the same assigned cases.
+**Compare against a capable single agent.** Give fresh sessions comparable tasks, the same evidence, tools, evaluator and acceptance authority. Try the strongest cheap intervention, such as asking one agent to probe the reference first. Compare at [a fixed total spend](#what-the-cost-comparisons-measure) and, separately, at a fixed deadline. Charge planning, workers, failed attempts, waiting, confirmation and integration to the swarm. Keep incomplete attempts visible and compare the same assigned cases.
 
 Count distinct accepted outcomes, missed obligations and later reversals. Report time to a defensible result, total spend and reviewer minutes alongside them. If nothing qualified, report the spend and zero wins. Distinguish a faster submission from a faster accepted result. Expand only if another independent contribution can be judged and the gain matters under the binding constraint.
 
@@ -158,7 +158,9 @@ Count distinct accepted outcomes, missed obligations and later reversals. Report
 
 ### What the cost comparisons measure
 
-**Repository construction.** The entrypoint's ranges come from four comparisons of solo agents with teams using the same model. The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. They reconstructed some snapshots from recorded edits. Solo led at $3 in all four comparisons. A different budget can change the ordering.
+**Repository construction.** Across four comparisons using the same model for solo and team runs, teams finished 1.2–4.7 percentage points ahead on hidden tests at 2.6–3.8× the estimated inference cost. Solo agents led at the $3 checkpoint in all four comparisons.
+
+The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. They reconstructed some snapshots from recorded edits.
 
 On 10 of 30 ProgramBench tasks the gain changed sign across two GPT-5.6 Sol comparisons. Worker reasoning effort also changed on 15 tasks. On harder tasks, prompting one agent to probe the reference recovered much of the gain with GPT-5.6 Sol, with little benefit on the later models. In extended runs, restarting solo sessions from the same code helped early. Of three selected hard cases, the clearest late team advantage at equal cost came on `delta`, chosen in part for its large earlier gain.
 

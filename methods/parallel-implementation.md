@@ -2,7 +2,7 @@
 
 Use several writers when **different changes must survive together** and each owner can progress independently. If only one implementation should survive, [compare alternatives](competitive-implementation.md#run-a-bounded-comparison). If a shared decision still determines every edit, resolve it first or [parallelize investigation alone](parallel-investigation.md#dispatch-one-pass).
 
-[Choose who distributes work](../coordination.md#choose-a-topology). Goempo describes named owners, Anthropic's compiler workers chose their own tasks and Cursor delegated planning by scope. These arrangements can all produce complementary changes.
+[Choose who distributes work](../coordination.md#choose-a-topology). Goempo describes named owners, Anthropic's compiler workers chose their own tasks and Cursor delegated planning by scope. When an executable reference exposes the next assignments, use [differential execution](#differential-execution). When one rule governs many edits, [divide targets and review the shared rule](#repeating-a-change-at-scale).
 
 ## Run a wave
 
