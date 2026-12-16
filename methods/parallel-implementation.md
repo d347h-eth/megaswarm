@@ -15,6 +15,20 @@ Synthesis for adapting these topologies to an existing project.
 
 Let authorized owners integrate routine changes when they can reconcile their own scopes. Where the project requires central approval, give that owner the evidence for each batch and limit simultaneous writers to what the owner can judge. [TempoLang](../research/2026-12-14-git-history.md#which-integration-policy-is-current) required local checks before direct pushes and ran further checks afterward. [Commonware](../research/2026-12-14-commonware.md#6-review-and-measurement-under-frequent-integration) required checks on a protected branch. Neither policy alone establishes a quality advantage.
 
+### Should the software change before adding writers?
+
+Pick two edits that repeatedly block each other. For a single handoff, try a recorded input or give one owner both sides.
+
+**Which paths still connect them?** Trace calls [in both directions](../research/2026-12-16-swarm-architecture.md#which-paths-still-connect-the-writers). Give one owner the first working round trip through a required callback. Before one writer tightens a shared check, collect valid inputs from the other writers and replay them through the change.
+
+**Can the writers check their work separately?** If a live peer blocks testing, let the caller accept a substitute for just the operations it needs. Give both implementations [the same behavioral test with all permitted outcomes](../research/2026-12-16-swarm-architecture.md#can-each-writer-check-their-side). In a disposable build, break the real handoff and require the combined check to catch it. Retire temporary paths when their last caller moves.
+
+**What should change in just one place?** Give one owner [the rule writers keep copying](../research/2026-12-16-swarm-architecture.md#which-rule-should-have-one-owner). Keep the verifier's expectation independent. Let agents [vary a narrower choice](../research/2026-12-16-swarm-architecture.md#how-much-freedom-can-the-checker-give-writers), such as batch order. Require the checker to reject a known unsafe swap. Replay accepted orders through the real caller to catch dependencies hidden from the checker.
+
+**Would removing a dependency help?** If unrelated edits repeatedly trigger a costly build, [try isolating the step they invalidate](../research/2026-12-16-swarm-architecture.md#which-edits-inherit-a-shared-cost). If many writers need extra review because their changes can prevent startup, try deferring one optional feature. Have a verifier induce a failure in that feature and check recovery before asking the project owner to narrow review.
+
+Compare time to local feedback and acceptance on similar assignments, including review and rework. Keep one owner if most edits still require both sides to change together.
+
 ### Which rules belong in every assignment?
 
 Tell every affected writer which assumptions peers are building on, why they matter and who can change them. Point each writer to the rules specific to their component. Let them choose the implementation within those limits.
