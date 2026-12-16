@@ -27,6 +27,8 @@ Before funding parallel rewrites, ask an independent reader to [find a caller or
 
 Identify a required outcome the current checks could miss. Can the judge reject a known violation? Can a different event order change the result? Use a fixed case if it settles the question. If [a wider sweep could expose distinct failures](research/2026-12-16-swarm-discovery.md#why-look-beyond-one-replay), choose what to vary and [how another worker can reproduce the failure](methods/deterministic-simulation.md). One runner can explore many schedules. Add investigators when they can pursue different causes. Keep confirmed cases as regressions and [define what warrants another investigation](operation.md#should-the-swarm-wake-again).
 
+**What did extra coverage buy?** In [coverage-guided fuzzing](research/2026-12-16-coverage-guided-fuzzing.md#should-the-lead-fund-another-round), a newly reached branch can belong to the generator or checker. Count distinct behaviors that reached a meaningful verdict. Extend the run while it exercises new parts of an unresolved rule within budget. Add an investigator for a different hypothesis about what the judge misses.
+
 ## What earns more investment?
 
 Choose the cheapest probe that distinguishes the leading explanations. Specify the affected case, baseline, minimum useful gain or required behavior, independent check and spending limit.
