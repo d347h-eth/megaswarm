@@ -50,6 +50,16 @@ Use separate roles when one mistaken rule could spread across a batch. Let revie
 
 Use a controller when a judge can rank candidates repeatedly and audited results can guide later attempts. The controller allocates experiments and selects parents. Each writer owns one candidate. Check [which parents the controller actually sends](research/2026-12-16-swarm-topologies.md#competing-populations) and keep unreviewed winners out of [later assignments](methods/competitive-implementation.md#when-agents-should-build-on-each-other). For one comparison, a lead can assign alternatives directly.
 
+## Which role needs a different model?
+
+Try a cheaper worker for a probe the lead can verify from the input, observed result and replay command. Give an implementation to a worker that can demonstrate its part independently. [Count the lead's time and spend](research/2026-12-16-model-allocation.md#does-the-cheaper-team-beat-doing-it-solo) on checking, integration and repair. When changing the planner, [include the work it commissions](research/2026-12-16-model-allocation.md#can-changing-the-planner-change-the-worker-bill).
+
+Before [escalating a failed attempt](research/2026-12-16-model-allocation.md#who-should-get-the-next-attempt), establish what the replacement could do differently.
+
+- Give one owner a missing prerequisite shared by all workers. If parts pass in isolation but fail together, give one investigator the interaction.
+- If a worker repeatedly misses a clear requirement under a trusted check, try another model on the same starting revision and case. Include a neighboring case that must still pass.
+- If the new worker gets the first attempt's findings, judge the handoff. To compare models, match the hints and [verify which model, effort and starting tree each actually received](research/2026-12-16-model-allocation.md#did-the-model-selector-change-the-model).
+
 ## Where should delegation stop?
 
 **Can a writer assign a helper?** Check the helper's account, inherited roles, tools, writable files and [share of the budget](infrastructure.md#can-we-fund-the-next-wave). A request to avoid edits relies on cooperation unless the workspace enforces it. Return work outside the assignment to the lead.
