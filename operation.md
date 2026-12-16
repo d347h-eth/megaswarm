@@ -116,6 +116,8 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 **What if there is only one full run?** Try the controls on [a representative case](research/2026-12-15-independent-evaluation.md) or on repeatable stages. Tell the owner what remains unknown. Reserve the final run for the fixed combined revision after local checks. Require every mandatory verdict before acceptance or [parent selection](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
 
+**Does the replay corpus preserve the evidence?** Trace the disputed value from capture through conversion to the input the judge actually read. [Recover missing state or repair the conversion](research/2026-12-16-corpus-replay.md#when-must-the-owner-reacquire-state) before assigning dependent fixes. Keep unexplained differences separate from comparisons that never ran.
+
 **Where did a bad approval originate?** Stop automatic promotion. If the judge passed a known violation, repair the check. If it rejected the work but the controller advanced it, [test the handoff](infrastructure.md#can-we-trust-the-swarm-to-run-unattended). Trace the controls through selection before resuming. [Revisit affected results](methods/competitive-implementation.md#when-the-evidence-changes).
 
 **What does a retry establish?** Distinguish wrong results, timeouts and missing evidence. Retain first attempts and all costs. Compare strategies under the same budget and retry rules. To replace a score with new executions, [repeat the full set on one build](research/2026-12-15-independent-evaluation.md#what-to-check-in-other-runners).
