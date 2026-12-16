@@ -60,9 +60,9 @@ These projects informed the guides through reports, specifications or integratio
 
 ### Deterministic simulation testing for coding swarms
 
-Use the [framework guide](../methods/deterministic-simulation.md) to design a project-specific simulator. The [comparison](dst/synthesis.md) explains which choices transfer across projects. The [study index](dst/README.md) links each question to its evidence and source revision.
+Use the [framework guide](../methods/deterministic-simulation.md) to build a project-specific simulator, [check it after edits](../methods/deterministic-simulation.md#does-the-simulator-still-match-production) or [direct a continuing campaign](../methods/deterministic-simulation.md#when-should-the-swarm-spend-more). The [original study index](dst/README.md) and [comparison](dst/synthesis.md) cover the December 15 review.
 
-The [verification synthesis](2026-12-16-verification-synthesis.md) traces what must survive replay across fuzzing, stateful properties, invariant checks and DST. Use the [verification playbook](../methods/adversarial-verification.md#turn-evidence-into-assignments) to divide the search and assign disputed results.
+The [verification synthesis](2026-12-16-verification-synthesis.md) traces what must survive replay across fuzzing, stateful properties, invariant checks and DST. Use the [verification playbook](../methods/adversarial-verification.md#turn-evidence-into-assignments) to choose among fixed cases, generated histories, bounded model checking and seeded simulation.
 
 ## Historical application
 
