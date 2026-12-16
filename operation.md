@@ -27,6 +27,18 @@ https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db
 
 See [the measurement study](research/2026-12-15-recurring-assignments.md) for a possible reporting error in Nanocode, Uphill's grouped proposals, Goempo's reported dispatch and TempoLang's rejected local gain.
 
+## Should the swarm wake again?
+
+**What needs to outlive the run?** Even a two-week launch rehearsal can use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for-two-weeks-of-work). Keep a standing campaign when new cases keep arriving or work repeatedly waits for review or deployment. Save each case's baseline, evidence, rejected approaches, current owner and the event that could unblock the next decision. Let the agents stop while they wait.
+
+**Which worker does this event justify?** On a scheduled check or notification, compare the failure, workload and time window with open cases. Route repeat reports to the current owner. Have [one dispatcher](infrastructure.md#3-distributed-coordination) check the revision and active workers before assigning the next step. A [later check on the same commit](research/2026-12-16-autonomous-campaigns.md#could-the-next-round-duplicate-a-worker) can unblock review. A failure on a superseded commit may need no worker.
+
+**Are several investigations stuck at the same step?** If a broken profiler blocks them all, assign one repair to its owner. Resume the blocked work once a replay shows agents can collect the missing evidence.
+
+**Did the repair work?** In a [regression campaign](research/2026-12-16-autonomous-campaigns.md#from-alert-to-recovery), let the release owner decide what ships. Deployment wakes a verifier to check which requests received the fix and compare them with similar requests at baseline. Close on recovery. If the gain is partial, keep the remaining gap assigned. If nothing improved, reopen the diagnosis with the failed prediction.
+
+**Are agents creating their own work?** Limit automatic review and repair rounds. At the limit, [pause both sides](research/2026-12-16-autonomous-campaigns.md#when-review-keeps-restarting) and bring unresolved findings to the decision owner. Before reverting a rejected fix, check that queued or surviving workers cannot restore it. Record what would justify trying again.
+
 ## Adapt a running swarm
 
 Use the last round's evidence to decide which assignments to pause, which can continue and what would justify restarting. The responses below are adaptations of the cited cases.
