@@ -42,6 +42,8 @@ For the upload, keep the real sender, retry, restart, refresh and status code. S
 
 When replies are stable, [match recordings by request](../research/dst/tempoflare.md#one-recording-three-comparisons) so retries can change the order. Flag missing answers. If answers can change, model that change or observe the service. Record which operation each fault actually interrupted. A retry that combines writes can eliminate later interruptions.
 
+**Should the simulator grow or shrink?** Give the verifier [two histories that require different verdicts](../research/2026-12-16-simulator-history.md#when-should-a-simulated-component-be-replaced). If both can occur but look identical, improve the observation. If a substitute rules one out, restore the missing interaction. A direct test can settle how a consumer handles an event. Keep a separate case for the producer when the question is whether it emits that event in time.
+
 ## What must the verifier see?
 
 Before agents generate cases, name the implementations, calls and observations required for acceptance. Have the verifier derive expected effects independently and keep a record outside the component that can fail. For each attempt capture the participant, operation ID, virtual time, request, result and relevant state changes. Compare effects even when calls succeed. If a reference shares the disputed rule, [derive the affected value separately](../research/dst/tempolang.md#what-if-both-paths-agree).
