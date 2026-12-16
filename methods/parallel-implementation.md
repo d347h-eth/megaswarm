@@ -59,7 +59,7 @@ See [the integration study](../research/2026-12-15-concurrent-integration.md) fo
 
 If the next request depends on a retry racing a reply, [choose where to control the order](deterministic-simulation.md#what-should-the-first-writer-build) before dividing the failures among writers.
 
-**What can differential fuzzing compare?** Before distributing mismatches, have a verifier check that both harnesses reached the same decision point from equivalent inputs and starting state and [exposed the disputed effect](../research/2026-12-16-differential-fuzzing.md#which-observations-overlap). Give shared setup or translation failures to one owner first.
+**What can differential fuzzing compare?** Have a verifier [qualify the comparison](adversarial-verification.md#which-checks-can-decide-the-claim). Did both harnesses reach the same decision point from equivalent inputs and starting state? Did both [expose the disputed effect](../research/2026-12-16-differential-fuzzing.md#which-observations-overlap)? Give shared setup or translation failures to one owner before distributing mismatches.
 
 **Who supplied the decisive input?** Let an explorer [borrow a valid argument from the reference](../research/dst/tempolang.md#dst-40--reference-supplied-inputs-in-live-simulation) to reach a later decision. If the candidate must choose that argument, have the verifier exercise its actual caller and record the choice before any substitution.
 

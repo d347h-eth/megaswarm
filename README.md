@@ -14,7 +14,7 @@
 - [Parallel implementation](methods/parallel-implementation.md) for complementary changes that must work together.
 - [Competitive implementation](methods/competitive-implementation.md) for alternatives judged against the same baseline.
 - [Generator and evaluator](methods/generator-evaluator.md) for successive revisions of one artifact.
-- [Adversarial verification](methods/adversarial-verification.md) for counterexamples and gaps in the checks.
+- [Adversarial verification](methods/adversarial-verification.md) for counterexamples and gaps revealed by corpus replay, fuzzing or invariant checks.
 - [Deterministic simulation testing (DST)](methods/deterministic-simulation.md) when reproducing a failure depends on event order.
 
 ## Organize the agents

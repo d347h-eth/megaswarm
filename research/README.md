@@ -62,6 +62,8 @@ These projects informed the guides through reports, specifications or integratio
 
 Use the [framework guide](../methods/deterministic-simulation.md) to design a project-specific simulator. The [comparison](dst/synthesis.md) explains which choices transfer across projects. The [study index](dst/README.md) links each question to its evidence and source revision.
 
+The [verification synthesis](2026-12-16-verification-synthesis.md) traces what must survive replay across fuzzing, stateful properties, invariant checks and DST. Use the [verification playbook](../methods/adversarial-verification.md#turn-evidence-into-assignments) to divide the search and assign disputed results.
+
 ## Historical application
 
 The December 14 notes use ArtGod as an application example. The [original study](2026-12-14-swarm-riding.md) includes project-specific observations and prompts from §11 onward. Paths refer to the original environment. The QEMU workbench predates Megaswarm and is excluded from the DST comparison. No part of that project is required to use the guides.
