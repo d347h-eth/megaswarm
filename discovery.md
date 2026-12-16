@@ -14,9 +14,11 @@ Trace a required outcome from a real caller through execution to verification. L
 
 ### Would removing a mechanism help?
 
-Trace a change that forces several owners to edit together. Which handoffs protect a required guarantee? Which exist only to keep duplicate state or rules in sync? Compare eliminating the duplication with making reconciliation faster.
+Look for changes that repeatedly force several writers to keep duplicate rules or state in sync. Ask the owner to [show which paths actually run](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer). A run that never needs an optional path says little about whether it can go.
 
-Before funding parallel rewrites, ask an independent reader to [find a caller or recovery path that still needs the mechanism](research/2026-12-16-swarm-discovery.md#would-removing-a-mechanism-help). Use that evidence to decide what can disappear, what must move to a single owner and what needs a protected check. If one unsettled interface blocks every writer, [settle that boundary first](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+Ask an independent reader to [find a caller or recovery path that still needs the mechanism](research/2026-12-16-swarm-discovery.md#would-removing-a-mechanism-help). Have a verifier [identify checks that must survive deletion](research/2026-12-16-architecture-discovery.md#which-checks-can-retire-with-the-code). A comparison between two implementations can retire with one of them. A check that each request takes effect once may still matter.
+
+Compare removal with making reconciliation cheaper. If the cost [moves to another component](research/2026-12-16-architecture-discovery.md#did-the-work-disappear-or-move), measure both versions on the same history. [Settle shared responsibilities before adding writers](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 
 ### Which change would save agents more time?
 
