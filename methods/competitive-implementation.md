@@ -8,7 +8,7 @@ Give agents **the same outcome** when the best approach is unknown but alternati
 
 1. **Qualify the comparison.** The lead names the incumbent, minimum useful gain and total budget. An independent evaluator owns the workload, hard correctness conditions and scoring. Repeat the unchanged incumbent through the candidate path. Stop if ordinary variation hides the desired gain or the budget cannot cover comparison and confirmation.
 2. **Plan a wave.** Reserve capacity for review and a final comparison. Assign one isolated writer per distinct hypothesis. Start the first wave from the same base. Share the objective, permitted edits, public checks and time limit. Withhold sibling proposals and final cases. Record each planned ID, parent and hypothesis. Honor planner stops and inspect prompts and spend before launch. Keep automatic promotion and further planning paused through review.
-3. **Account for the wave.** Each writer returns the exact patch, rationale, observations and failed attempts. Reconcile every planned ID and its cost. For a silent worker, check for surviving jobs and recover results before retrying. Record confirmed failures. The evaluator rejects skipped work and checks that the output it verified came from the execution it scored. Compare only identical workloads. Suspend selection if the evaluator is compromised.
+3. **Account for the wave.** Each writer returns the exact patch, rationale, observations and failed attempts. Reconcile every planned ID and its cost. For a silent worker, check for surviving jobs and recover results before retrying. Record confirmed failures. The evaluator rejects skipped work and checks that the output it verified came from the execution it scored. Compare only identical workloads. Suspend selection if the evaluator is compromised. If earlier verdicts are in doubt, [trace who used them](#when-the-evidence-changes).
 4. **Review before reuse.** Remeasure potential leaders against the incumbent. Give a separate reviewer the diff, observations and scoring rules to look for shortcuts. External ingestion can make a result selectable before review. Submit each requested audit and check eligibility again. Resume planning only when every attempt is accounted for and rejected or unresolved entries cannot influence selection. Discard plans derived from disqualified entries. If you cannot enforce this boundary, stop the search.
 5. **Choose the next assignment.** If an approach exposed a new limiting stage, give a worker the reviewed parent and that measurement. If all workers repeated one idea, try a genuinely independent start. If distinct approaches stalled, consider a different strategy or model. Fund another wave only for a specific remaining opportunity that fits the budget, then repeat from step 2 with the selected parents.
 6. **Accept or retain.** If no reviewed candidate clears the minimum gain, keep the incumbent. Otherwise integrate the finalist provisionally and verify that the evaluated patch transferred. Recheck the gain on that revision before using any reserved inputs for final confirmation. Once disclosed, those cases become known to future workers. Promote only if all required checks and the gain hold. Report the qualified revision, gain, full spend, rejections and unresolved attempts even when nobody wins.
@@ -18,6 +18,25 @@ Give agents **the same outcome** when the best approach is unknown but alternati
 Goempo's log rejects an apparent 8.83% saving. Recalculating from the five published pairs confirms one pair dominated and the interval for time saved included zero. All four trial decisions agree with the published numbers. The timed commits were unavailable for tree comparison at the original review. See `research/2026-12-14-repository-evidence.md` under “Why an apparent 8.83% improvement lost” and `research/2026-12-14-git-history.md` §4.
 
 https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/FRONTIER.jsonl
+
+## When the evidence changes
+
+**What must stop?** The lead freezes selection, promotion and assignments that depend on the disputed result. Trace the suspect judge, input, baseline or binary through wins and losses, descendants, ratings, lessons and prompts. If the scope is unclear, pause the shared search and check everything since the last trustworthy comparison.
+
+Withdraw affected verdicts. Preserve attempts, patches and spend. Cancel obsolete plans, confirm writers stopped before reusing slots and keep late replies out of selection. Check that automatic promotion stopped and tell downstream owners which copies need review. Independent work can continue.
+
+**What can the evaluator recover?** [Test the repair](../operation.md#protect-the-decision) against the exposed failure and a known good case.
+
+- **Rescore** complete observations tied to the exact run if only the judge changed. A wrong baseline score can invalidate every gain while leaving individual measurements useful.
+- **Rejudge affected pairs.** Keep human labels only for the same question, criteria and answers shown. Exclude late replies to obsolete surveys and refit the ranking.
+- **Rerun** affected comparisons in full if observations are missing or a faulty input, simulator or binary could have changed the work done. Move promising edits onto a verified base if necessary.
+- **Redesign** a task that can pass without the behavior being tested. One author can implement three matching interfaces. Testing coordination requires seeing who had to agree.
+
+**Can agents use a parent again?** Independently confirm and review the whole candidate against the incumbent under the corrected rules. A descendant can qualify without rerunning every ancestor. Crediting its last edit requires a valid comparison with its parent. Count work guided by withdrawn lessons as an informed attempt. Use fresh workers and prompts if the comparison requires independence.
+
+Rank only candidates with valid evidence. Rebuild lessons and scheduling decisions from those results. Reopen ideas rejected for reasons that no longer hold. Inspect the next parent, starting tree, prompt and wave size. If withdrawn evidence still drives them, start a separate search from a verified base with the remaining budget.
+
+See [what TempoLang salvaged and why a corrected Nanoevolve ranking can still double a wave](../research/2026-12-16-campaign-invalidation.md).
 
 ## When agents should build on each other
 
