@@ -32,6 +32,8 @@ For the upload, keep the real sender, retry, restart, refresh and status code. S
 
 **How will the writer vary a history?** Start with explicit choices around one decision. Interrupt just before and after it. Then enumerate short sequences or let a seed choose among eligible actions and permitted faults. Record the actual choice and outcome at each step. If the next recorded action is unavailable on replay, report where the histories diverged. Never silently choose a replacement.
 
+**Which orders must the verifier cover?** Use [bounded model checking](../research/2026-12-16-bounded-model-checking.md#which-choices-must-fit-in-one-search) when a small set of choices must be explored together. If a restart can race a retry, require a search that permits both in the same history. One reproduced violation can justify rejection. Credit only the combinations and bounds the runner finished. Use seeded simulation for longer histories.
+
 **Try two orders.** Let the store save the upload but delay visibility. Make the successful reply and the retry timer due together. Deliver the reply first in one run and fire the timer first in another. Honor cancellations and record any second send. Query status while the bytes are hidden. A fresh client sees the same miss as in the lost dispatch case.
 
 [Distinguish dispatch, completion and visibility](../research/dst/tempoflare.md#can-the-toy-claim-an-archive-that-never-happened) for that key and attempt. Tempoflare's toy checks stored bytes directly, so its archive check can miss a client read failure.
