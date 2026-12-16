@@ -77,6 +77,8 @@ Check whether the evaluator still distinguishes candidates from the incumbent. I
 
 **Who owns the task, what is still running and what has passed?** Each question can have a different answer. For a short, isolated investigation, a finding and its source may suffice. For work that can outlive an agent, record the claim, revision, inputs, target, host, job ID, cancellation authority and per-attempt outputs outside the conversation.
 
+If agents keep losing progress, [decide what needs to persist](infrastructure.md#4-durable-agent-infrastructure). A restored parent may still need to account for each child's assignment.
+
 **Did the request reach its destination?** If a helper forwards work, [trace the same attempt from startup to receipt](research/dst/nanorust.md#dst-36--startup-and-forwarding) before retrying. An empty queue can also follow a failed send.
 
 **Choose recovery by the consequence of running twice.** Make work available when its dependencies pass. On interruption, locate the original attempt and check ownership at the point where the worker can affect shared state.
