@@ -8,7 +8,7 @@ The target project sets permissions and acceptance rules. The choices below are 
 
 Split by what workers can establish independently. Two readers can study the same file. Writers editing separate files can still make incompatible decisions.
 
-- **Unknown behavior.** [Split observable questions](methods/parallel-investigation.md#dispatch-one-pass). One reader can probe a reference while another derives expectations independently. Give a coupled repair to one writer.
+- **Unknown behavior.** [Split observable questions](methods/parallel-investigation.md#dispatch-one-pass). One reader can probe a reference while another derives expectations independently. [Reconsider who should write](methods/parallel-investigation.md#who-should-write-next) once the cause is clear.
 - **Complementary changes.** [Assign each owner a demonstrable part](methods/parallel-implementation.md#run-a-wave). Name the interaction only the combined revision can prove. Give one owner the first working version of a shared interface. If successive waves keep waiting for it, [reconsider the boundary](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 - **Competing solutions.** [Give each writer a different hypothesis](methods/competitive-implementation.md#run-a-bounded-comparison) against the same baseline. Evaluate any combination of entries as a new candidate.
 - **A disputed guarantee.** [Divide histories or defect classes](methods/adversarial-verification.md#turn-evidence-into-assignments) among explorers. Give the verifier control of the continuation and verdict.
@@ -82,4 +82,4 @@ Share the objective, current rulings, starting revision, permitted inputs and ed
 
 Send an isolated failure and the reviewer's reason to its owner. For a change in shared criteria, [verify the ruling](operation.md#when-should-the-lead-interrupt-the-rider) and pass it to every affected worker, including independent investigators.
 
-Keep the revision, workload and full verdict behind a rejected approach. Before steering workers away from it, [check whether the reason still holds](research/2026-12-15-inherited-knowledge.md). Retire obsolete advice and update pending prompts. If the original judgment was unsound, [trace the decisions that depended on it](methods/competitive-implementation.md#when-the-evidence-changes).
+Keep the revision, workload and full verdict behind a rejected approach. Before steering workers away from it, [check whether the reason still holds](research/2026-12-15-inherited-knowledge.md). When the condition changes, [retest the decision](operation.md#when-should-a-lead-reopen-an-approach) and update pending prompts. If the original judgment was unsound, [trace the decisions that depended on it](methods/competitive-implementation.md#when-the-evidence-changes).

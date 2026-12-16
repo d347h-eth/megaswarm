@@ -22,18 +22,29 @@ Check [how complementary patches interact](methods/parallel-implementation.md#wh
 
 Close a satisfied assignment, [assign a confirmed failure](#choose-the-next-assignment-from-measurements) or [wait for the event that can settle it](#should-the-swarm-wake-again). Evaluate [whether the swarm helped](#is-the-swarm-helping) separately.
 
+### Did the simplification remove work?
+
+Have the verifier replay a case that needed the old mechanism, including recovery if relevant. Check the caller's outcome independently. Where several paths now share a rule, [derive the expectation outside that rule](research/2026-12-16-swarm-architecture.md#which-rule-should-have-one-owner).
+
+Ask which writers would still have to coordinate on the same follow-up edit. Trace [any work the surviving component absorbed](research/2026-12-16-architecture-discovery.md#did-the-work-disappear-or-move) under the original workload. If the caller or replacement cannot be exercised, report the deletion and leave the claimed benefit open.
+
 ## Choose the next assignment from measurements
 
-Check the [raw observation behind the report](research/2026-12-15-recurring-assignments.md) on the named revision.
+Check the [raw observation behind the report](research/2026-12-15-recurring-assignments.md) on the named revision. Establish which code ran, what reached the consumer and which constraint still limits the outcome. Retire resolved assignments and keep the regression checks.
 
-- **Missing prerequisite or suspect measurement.** Give one owner the setup or reporting failure. Hold dependent repairs until the observation is reliable.
-- **Required behavior failed.** Give the smallest reproducible violation to the responsible writer. Keep the original case with the independent judge. If several failures may share a cause, have one investigator distinguish them before [splitting repairs](coordination.md#decompose-the-assignment).
-- **An improvement target remains open.** Check mandatory constraints first. A gain can still miss a target, and a regression can still meet it. [A metric with no preferred direction](research/2026-12-15-recurring-assignments.md#what-uphill-can-propose) warrants review before dispatch. [Compare alternatives](methods/competitive-implementation.md#run-a-bounded-comparison) only when a gain on the whole workload could justify another wave.
-- **The score no longer predicts the outcome.** [Revisit the objective with the rider](#which-work-deserves-the-riders-attention) before issuing further assignments.
+- **Missing prerequisite or suspect measurement.** Give one owner the setup or reporting failure. Hold dependent repairs. If a bad verdict already guided work, [trace what it influenced](methods/competitive-implementation.md#when-the-evidence-changes).
+- **Required behavior failed.** Give the smallest reproducible violation to the responsible writer. Keep the original with the independent judge. Have one investigator distinguish shared causes before [splitting repairs](coordination.md#decompose-the-assignment).
+- **The bottleneck moved.** Ask the current owner to [recheck the whole workload](methods/parallel-implementation.md#can-two-optimizations-land-together). If another change removed the wait, cancel redundant work. If the wait moved to a peer, give that owner the new trace. [Choose writers again](methods/parallel-investigation.md#who-should-write-next) if the work now splits differently.
+- **An improvement target remains open.** Check mandatory constraints first. A gain can still miss a target, and a regression can still meet it. [Compare alternatives](methods/competitive-implementation.md#run-a-bounded-comparison) only if the remaining gain could justify another wave.
+- **The objective is unclear.** [A metric without a preferred direction](research/2026-12-15-recurring-assignments.md#what-uphill-can-propose) needs a ruling. If the score no longer predicts the outcome, [revisit it with the rider](#which-work-deserves-the-riders-attention).
 
-Record each owner's hypothesis and budget. Confirm gains beyond noise on the accepted revision. Keep the incumbent after rejection until new evidence justifies a retry. Retire resolved assignments and retain regression checks.
+### When should a lead reopen an approach?
 
-**When should a new lead reopen a rejected approach?** Hand over the workload it lost on, the limiting condition and [what would justify another attempt](research/2026-12-16-campaign-leadership.md#which-condition-would-justify-a-new-assignment). If the condition changes, have one investigator repeat that comparison on the current base before restarting the team. Check which code actually runs. A lead can [keep one implementation for further work](research/2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) while leaving it disabled.
+Record the losing workload and revision, [why the approach lost](research/2026-12-16-campaign-leadership.md#which-condition-would-justify-a-new-assignment) and what would overturn the decision. If another change removes the wait or alters the available resources, ask one investigator to verify the change and rerun the decisive comparison on the current base. Apply the same conditions to the incumbent. Keep withdrawn measurements out of selection.
+
+Separate **what to maintain, what to try next and what to enable**. A lead can [retain a better-tested implementation](research/2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) while leaving it disabled. If a useful part could also help the incumbent, [test that part separately](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) before paying for the whole design.
+
+When [handing the campaign to another lead](research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), distinguish active code from merged but unused work. Pass on rejected alternatives, unresolved checks, remaining budget and [who can authorize the next trial](#when-should-the-lead-interrupt-the-rider). Identify the next owner, hypothesis and spending limit. Stop if no affordable result would change a decision.
 
 ## Should the swarm wake again?
 
@@ -87,7 +98,7 @@ Pause new assignments and protect confirmation of the strongest outstanding resu
 
 ### Competing candidates plateau
 
-Stop ranking if the evaluator cannot distinguish candidates. [Check ancestry and prompts](methods/competitive-implementation.md#when-agents-should-build-on-each-other) for a shared failed idea. Try an independent start if warranted. When distinct approaches stall, consider a bounded strategy or model change. Honor controller stops and keep the incumbent when confirmation is unaffordable or gains disappear.
+Stop ranking if the evaluator cannot distinguish candidates. [Check ancestry and prompts](methods/competitive-implementation.md#when-agents-should-build-on-each-other) for a shared failed idea. Before switching models or strategy, confirm [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) under the same conditions. Honor controller stops and keep the incumbent when confirmation is unaffordable or gains disappear.
 
 ### Spending rises while accepted progress stalls
 
