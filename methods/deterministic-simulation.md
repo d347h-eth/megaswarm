@@ -60,6 +60,8 @@ Agree with the project owner on which checks can block acceptance. Before wideni
 
 Keep the accepted cases, comparisons, observations and verdict outside candidate writers' control. If writers can change the checks, withhold acceptance until the verifier can reproduce the result independently.
 
+**Can the simulator still test a changed handler?** Have the verifier trace the decisive input from a production caller and [show that the simulator delivers it](../research/2026-12-16-simulator-correctness.md#can-this-driver-reach-the-disputed-branch). A call count can hide a missing argument. If the runner restores a snapshot, feed the same next event to a restored copy and to one rebuilt from startup. Compare their decisions. A matching hash can miss a field the simulator never saved.
+
 **Did the judge change?** In the [rqlite campaign report](../research/dst/comparisons.md#what-changed-during-the-rqlite-campaign), a new internal check failed while both original external checks kept passing. Review judge changes separately. Compare both versions on the same histories and reserve a second defect before crediting broader detection. If the old check missed a required violation, [revisit the decisions that depended on it](competitive-implementation.md#when-the-evidence-changes).
 
 ## Who gets the next assignment?
