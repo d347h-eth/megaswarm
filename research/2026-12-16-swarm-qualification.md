@@ -53,3 +53,24 @@ OpenAI gives fresh investigators old alerts, withholds incident reports and chec
 https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/ (November 19, 2026, “Evaluate changes to your agents”)
 
 **Our limit.** When only the saved task survives, test summary changes and leave diagnostic accuracy open. Neither team's account establishes a gain from adding a reviewer at equal spend.
+
+## Testing the handoff with two reviewers
+
+In our proposed exercise two reviews must clear a parser change before a full archive replay. Review A covers new files and B covers compatibility with old ones. Use the real dispatcher, journal and collector on disposable data. Allow $1 per start with a $3 review cap. Check the dispatcher's records against an independent observer's log of starts, charges and requests to a fake replay service.
+
+1. **Lose B's launch reply and restart the dispatcher.** Try [both outcomes](#did-the-worker-start). Recover a surviving worker or establish that B never started and launch it. Either way expect $2 even if a receipt arrives twice. If B's fate stays unknown, hold its reservation and pause the retry. If B ran, failed and needed one paid retry, expect $3 and refuse another start.
+2. **Watch the next job.** Two approvals on the target revision should start one replay of that revision. Repeat with B's approval withheld. Send a second copy of A's, then a pass from B's former owner after takeover. [A complete count can hide missing work](#which-workers-finished). B must remain unresolved. A rejection from the new owner must block replay.
+
+If either check fails, keep dispatch under a lead until the repair passes the same exercise on the intended host. A pass supports automating the tested handoff within the project's permissions. It leaves the reviewers' judgment untested.
+
+**Would we pay for two reviewers?** In a separate comparison, give [fresh agents past changes](#what-can-real-reviewers-settle) including a clean one and one that silently dropped a field when reading old files. Keep later fixes and the independent judge's fixtures private. Compare the pair with one reviewer assigned both questions [at equal total spend](../operation.md#is-the-swarm-helping), including coordination and retries. Have the judge check missed defects and false alarms in both the reviews and the resulting launch decisions.
+
+A missed blocker rules out unattended approval. If B found the field loss and the lead cleared the change anyway, repair the handoff and replay B's report. [A tie on easy cases](#could-the-benchmark-distinguish-the-policies) gives little reason to expand. If only format changes benefit from a second reviewer, try that narrower rule on unseen patches, including one that breaks old files without changing the format.
+
+## Changes to the judge
+
+Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results. These illustrate different reasons to [recheck the decision path](../operation.md#protect-the-decision) after a change to evaluation.
+
+https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L41-L49
+
+https://github.com/tempoxyz/tempolang/commit/056e1c9cc71c5904eb423fd118ae22a22e8c4117

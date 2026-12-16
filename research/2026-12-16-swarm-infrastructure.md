@@ -48,13 +48,15 @@ https://openai.com/index/open-source-codex-orchestration-symphony/
 
 ## One task protocol across machines
 
-**Nanocode source.** The same board logic reads directory events or a PostgreSQL log. The CLI selects one store. The PostgreSQL startup migration prepares tables. We found no transfer of existing directory assignments in that path. The SQL client can wake on notifications and reread on a timer. The [launcher history](2026-12-14-git-history.md#3-nanocode-assigns-work-before-spending-inference) shows the move to claiming before starting a command. The [hosted dispatcher](2026-12-15-distributed-execution.md#which-claim-does-the-replacement-hold) can reserve a launch before the worker acquires the task.
+**Nanocode source.** The same board logic reads directory events or a PostgreSQL log. The CLI selects one store using `NC_BOARD_DIR` or `NC_BOARD_SQL`. The PostgreSQL startup migration prepares tables. We found no transfer of existing directory assignments in that path. The SQL client can wake on notifications and reread on a timer. The [launcher history](2026-12-14-git-history.md#3-nanocode-assigns-work-before-spending-inference) shows the move to claiming before starting a command. The [hosted dispatcher](2026-12-15-distributed-execution.md#which-claim-does-the-replacement-hold) can reserve a launch before the worker acquires the task.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L44-L86
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L919-L1002
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/bin/nc-board/src/cli.rs#L1180-L1198
+
+**What ends the assignment?** The published `nc-board run` example wraps `claude -p`. It sets `--on-exit release` to return unresolved work. The default mode can mark it done on exit zero. The [launcher and host take different paths](2026-12-15-distributed-execution.md#which-claim-does-the-replacement-hold).
 
 **Which messages matter?** The agent instructions use replies for progress, labels for artifact references and child tasks for follow-ups. The board runtime also supports steering. Its finish path checks the claim and rejects completion while steering messages await acknowledgment. A CLI reply uses a separate operation. Acknowledgment still leaves the judge to verify the correction. The CLI's default `init` grants everyone all board capabilities, including management.
 

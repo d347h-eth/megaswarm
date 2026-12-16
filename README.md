@@ -2,7 +2,7 @@
 
 ## Should you swarm?
 
-**Stay solo** if another agent would duplicate work or wait on the same blocker. **Swarm** when agents can make independent progress or challenge a consequential assumption and the budget covers verification and integration.
+**Stay solo** when agents would duplicate work or share one blocker. **Swarm** for independent progress or independent judgment. Reserve capacity for verification and integration.
 
 [Find high-impact work](discovery.md) if the assignment is open. [Adapt a running swarm](#after-dispatch) if work is underway.
 
@@ -23,9 +23,9 @@
 
 ## After dispatch
 
-- Writers block each other. [Revisit the architecture](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+- Writers keep blocking each other. [Test whether an architectural change would free them](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 - A worker disappears. [Locate surviving work before retrying](operation.md#claims-interruptions-and-recovery).
-- An agent repeats one test or loses context. [Decide whether to resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
+- An agent repeats one approach or loses context. [Decide whether to resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
 - Evidence proves unreliable. [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).
 - Results arrive. [Verify the combined result](operation.md#is-the-result-ready-for-acceptance) and [compare accepted progress with solo work](operation.md#is-the-swarm-helping).
