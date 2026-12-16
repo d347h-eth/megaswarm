@@ -24,6 +24,8 @@ Trace the existing test entry point into the production decision. Check which co
 
 For the upload, keep the real sender, retry, restart, refresh and status code. Supply a clock and a store that can record bytes and expose them to readers at different times. Let the service decide when to send and what status to return.
 
+**How can writers extend deterministic control?** Trace the uncontrolled input back to its production caller. Give [one writer the shared clock, randomness or I/O boundary](../research/2026-12-16-incremental-determinism.md#what-changes-when-more-agents-edit-the-path). Split work on the callers once a verifier can vary the input and replay the decision. Track remaining unchecked code and explicit exceptions across the combined revision. A target for total checked lines can penalize deleting unnecessary code.
+
 **Where can the order change?**
 
 - If messages and deadlines enter as arguments, [a small event queue](../research/dst/goempo.md#seed-7-from-delivery-to-verdict) can suffice. Enqueue each outgoing operation and timer with an ID, due time and insertion order. Run one eligible event, feed its result back and enqueue whatever the component requests next. When idle, jump to the next due time. Make ties repeatable. Try both orders if the project permits both.
