@@ -50,6 +50,16 @@ https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf357096
 
 See `statelens/config.env:54–57`, `statelens/scripts/statelens.py:436–438,7694–7722,9189–9216,10878–10889,11030–11035,11074–11087,11645–11714` and `statelens/scripts/test_statelens.py:7927–7930`.
 
+**What does a setup verdict establish?** In the reviewed draft of PR 4997 against `fuzzing`, the controller restricts the agent's edits to the setup module. Edit checks alone cannot guarantee isolation. `REACHED` concerns the setup. The controller accepts an omitted control only if no earlier harness event exists and held stages use exact or construction witnesses. [An extra reply can still affect the continuation](dst/commonware.md#two-controls-on-the-same-setup).
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/README.md#L507-L528
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/scripts/statelens.py#L7430-L7635
+
+The separate instrumentation campaign can finish `READY` after building the targets and running its test gate, before any fuzzing. A repair touching audited files can leave coverage `UNVALIDATED`. [Check which edits need a fresh audit](dst/commonware.md#what-can-the-reviewer-credit) before trusting further results.
+
+https://github.com/commonwarexyz/monorepo/blob/69a9aaa00eb42e809b51dc4acbf35709695dfad5/statelens/README.md#L210-L244
+
 ## Does a passing regression close the investigation?
 
 **Nanocode history.** A completion woke the root agent, which could crash after replying. On restart it missed a call. The team pinned seed 112 alongside a wider board test. The repair report names `2dabed2b1` as the measurement base. All eight shards of the pinned job failed on master and the fix passed. That is one seed. The [gate study](dst/nanocode.md#which-checks-would-run) explains the repeated batches on a later build.

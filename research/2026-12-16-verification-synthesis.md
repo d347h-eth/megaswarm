@@ -42,6 +42,24 @@ For a differential comparison the verifier also needs the same effect visible on
 
 **Our split.** For a [mixed report](2026-12-16-corpus-replay.md#who-gets-a-mixed-result), one agent can recover missing state while a verifier checks a separate disagreement against the recorded prefix. If the second claim depends on the candidate having produced that prefix itself, wait for a clean run from the last trusted starting state. A diagnostic substitution can unlock exploration while leaving acceptance blocked.
 
+## Which protection earned credit?
+
+**TempoLang's historical defects.** The catalog assigns classes to workers, including stale reads to the records worker. At `d340ce2c`, “enforced” meant a compile-time rule rejected at least one real defect in that class. The authors distinguish detections by tests and evidence from planted examples alone. The later tree at `2bf936ba` held 320 mutation descriptions. Several can relate to one historical defect.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/BUGS.md#L47-L67
+
+**A failure without a detection.** The [runner and job history](2026-12-14-git-history.md#2-tempolangs-tests-also-need-tests) show why the precise verdict matters. The runner records selected cases, checks for one result per case and clears inherited sharding for the inner test. Case `xe_seam_noacc_cc_refck` required a root mismatch. The sampled job at `2bf936ba` instead recorded compiler error 136 for an instruction budget.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/xe_seam_noacc_cc_refck.rev#L15-L22
+
+**What can generate another assignment?** TempoLang's ledger asks contributors to add each measurement separately with a limit that subsequent changes must preserve. The non-blocking push workflow splits mutation cases across six shards. A separate nightly execution workflow can open an issue on failure. [Issue 1189 and the sampled runs](2026-12-14-git-history.md#which-integration-policy-is-current) document reporting. Automatic agent dispatch and resolution remain unverified.
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/TYPES_LEDGER.md#L30-L49
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/light-gate.yml#L80-L103
+
+https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/.github/workflows/xe-nightly.yml#L41-L59
+
 ## What evidence supports using more agents?
 
 Tempo reports [integration conflicts across five sets of checks](2026-12-16-invariant-coverage.md#can-the-checks-be-written-in-parallel). Different rules still touched the same reader and registry. The report identifies no agent assignments. Asymmetric Research describes [agents proposing checks and engineers reviewing discrepancies](2026-12-14-commonware.md#keep-exploration-cheap-and-reproduction-precise). The division of labor in the guide is our recommendation. These accounts do not establish a single deployed workflow combining every technique, or a gain over one agent at equal spend.

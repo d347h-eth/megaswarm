@@ -11,7 +11,7 @@ For each [independent contribution](coordination.md#decompose-the-assignment), n
 **How should the lead collect results?** Read a small batch directly. Use a script when fixed rules can reduce many reports. Assign independent groups of traces to readers only where interpretation requires judgment.
 
 - Match reports to planned IDs. Track worker status separately from the verdict. A [successful wait](research/2026-12-15-evidence-reduction.md#what-a-successful-wait-can-hide) can leave workers active. A completed worker can report failure.
-- For automated collection, require a typed verdict and a pointer to the full evidence. Group repeated symptoms with a count and one witness. Retain each attempt's build, input, observation and cost. Count repeated delivery once.
+- For automated collection, require a typed verdict and a pointer to the full evidence. Retain each attempt's build, input, observation and cost. Count repeated delivery once. When grouping symptoms, retain the count and [a witness for each distinct violated rule or first divergence](research/2026-12-16-simulation-campaigns.md#could-the-report-hide-another-cause).
 - Retrieve clipped evidence. Send contradictory observations together for [a check that distinguishes them](methods/parallel-investigation.md#dispatch-one-pass).
 
 ### Is the result ready for acceptance?
@@ -35,7 +35,7 @@ Record each owner's hypothesis and budget. Confirm gains beyond noise on the acc
 
 ## Should the swarm wake again?
 
-Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for-two-weeks-of-work) for a finite goal. Keep a standing campaign when cases recur or decisions repeatedly wait on external events. Save the case, baseline, evidence, rejected approaches, owner and next event. Let workers stop while they wait.
+Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for-two-weeks-of-work) for a finite goal. Keep a standing campaign when cases recur or decisions repeatedly wait on external events. Save the case, baseline, evidence, rejected approaches, owner and next event. Let workers stop while they wait. In a [simulation campaign](methods/deterministic-simulation.md#when-should-the-swarm-spend-more), the runner can keep exploring without waking a coding agent for every seed.
 
 1. **Match the event.** Compare the failure, workload, revision and time window with open cases. Route repeats to the current owner. [A later check can unblock review](research/2026-12-16-autonomous-campaigns.md#could-the-next-round-duplicate-a-worker) without another patch. An obsolete revision may need no worker.
 2. **Check eligibility.** [Classify the observation](#choose-the-next-assignment-from-measurements). Have [one dispatcher](infrastructure.md#3-distributed-coordination) check active attempts and [remaining budget including outstanding charges](infrastructure.md#can-we-fund-the-next-wave). Pause work requiring [a new ruling](#when-should-the-lead-interrupt-the-rider). When several investigations stall at the same tool, assign one repair and verify the blocked step by replay.
