@@ -3,6 +3,7 @@
 **What must the next agent be able to recover, and who else could change it?** Keep the headless CLI if it can still do the work. Change the part that limits [accepted progress](operation.md#is-the-swarm-helping).
 
 - **Which work is mine?** The lead or task board decides readiness, ownership and reassignment.
+- **Can another worker start?** [Check what the swarm has already promised to spend](#can-we-fund-the-next-wave).
 - **Where did I stop?** A handoff or session journal restores the worker's context.
 - **What actually ran?** The job record points to the exact inputs, revision and output. The judge owns the verdict.
 - **What should the next wave know?** Keep confirmed rules and their rationale in versioned instructions. [Limit what workers inherit](coordination.md#what-should-the-next-round-inherit) from earlier attempts.
@@ -46,6 +47,20 @@ Megaswarm derived these stages from [implementations and campaigns](research/202
 **Several operators or recurring campaigns need the same delegation, approval and recovery rules.** Give workflows responsibility for scheduling named workers, collecting partial results and waiting for decisions across restarts. Keep publication under the [authorized owner's control](coordination.md#where-should-delegation-stop).
 
 [Centaur](research/2026-12-16-swarm-infrastructure.md#who-operates-shared-execution) stores requests and results in PostgreSQL and runs CLI agents in Kubernetes sandboxes. Slack and API clients can reconnect. Its workflow can preserve successful reviews when one reviewer fails. Keep that reviewer's question open. If one operator can already recover the queue and judge every handoff, a launcher may cover the same need.
+
+## Can we fund the next wave?
+
+**Our procedure.** Work back from the deadline. Book independent review of the integrated revision and leave the lead time to combine results. Reserve calls and sessions for those steps and for bounded retries. Set an earlier worker cutoff. [Finishing a turn can free a slot without restoring a session allowance](research/2026-12-16-swarm-economics.md#what-does-finishing-a-turn-free).
+
+**How much is left?** Suppose the cap is $40. The planner and workers have spent $12. Outstanding jobs could still cost $8. Keep $10 for recovery and final checks. That leaves $10 for new work. If each probe needs up to $6 for the investigator and $2 for a writer to check the finding, fund one. Check even an automatically sized wave. [Nanoevolve can propose six starts with one left](research/2026-12-16-swarm-economics.md#when-can-a-wave-exceed-the-limit).
+
+**Who can spend the last $10?** Have one lead or a shared launcher check and reserve the full $8 in one operation before dispatch. [Transfer part of the parent's reservation to each child](research/2026-12-16-swarm-economics.md#can-siblings-pass-the-same-spending-check). Test two simultaneous $8 requests with a mock provider. Only one should succeed. A hard cap requires enforceable bounds wherever agents can incur charges, including through tools and delegates.
+
+**When is money available again?** Match charges to attempt IDs and move those amounts from reserved to spent. Count a repeated receipt once. Keep the unpaid balance reserved through cancellations and restarts until all attempts and descendants are accounted for. If an unknown charge could exhaust a hard cap, pause new spending. Give each [safe retry](operation.md#claims-interruptions-and-recovery) its own reservation within the task's retry limit.
+
+**Who shares the provider quota?** Pace calls across all launchers sharing a request or token limit. Include the lead, automatic retries and speculative duplicates. On [temporary throttling](research/2026-12-16-swarm-economics.md#whose-calls-slow-down), honor the delay, reduce parallel calls and increase gradually after successful requests. If the allowance is exhausted, wait for a reset or new authorization.
+
+**Would another worker change the decision?** Name the distinct evidence it could deliver in time. If review is full, fund verification first. For recurring work, [compare matched waves with and without that worker](operation.md#should-we-keep-a-change-to-the-swarm) at the same cap. Keep the extra worker if it reliably improves the accepted result, catches missed blockers or saves time through acceptance, including rework and review. Recalculate the reservation before [changing model or reasoning effort](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust).
 
 ## Moving live work out of Markdown
 
