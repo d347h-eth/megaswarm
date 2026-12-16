@@ -2,6 +2,10 @@
 
 Give agents **the same outcome** when the best approach is unknown but alternatives can be judged on common evidence. Keep the incumbent eligible. If all parts must land, split ownership instead. If the judge cannot distinguish a real improvement from skipped work, fix that before launching a search.
 
+**When do rival designs need separate writers?** Start with [the smallest comparison that could redirect the work](../research/2026-12-16-competing-architectures.md#what-can-the-prototype-decide). Let one owner build prerequisites common to both designs. Fund separate prototypes when each has to show how its own dependencies would work.
+
+A prototype can justify the next experiment. Before accepting a design, have the verifier trace what the real consumer receives and include the cost of delivering it. If one component must stay fixed, [test every contender with that version](../research/2026-12-16-competing-architectures.md#what-if-a-contender-needs-a-different-executor). [Reopen the choice](../research/2026-12-16-competing-architectures.md#when-should-the-lead-reopen-a-rejected-option) if a different resource starts limiting the system.
+
 ## Run a bounded comparison
 
 **Playbook for competitive search.** This is our adaptation of Nanoevolve's external protocol and published trials. A lead can coordinate one wave manually. Continue into [evolutionary search](#when-agents-should-build-on-each-other) only if the evidence justifies another round. For human comparisons, see [preference targets](#preference-targets).
