@@ -53,6 +53,12 @@ If writers can keep working independently, judge one fixed snapshot while they p
 
 See [the integration study](../research/2026-12-15-concurrent-integration.md) for evidence on lost edits, checks that miss a writer and the difference between reviewing every merge and intervening on exceptions.
 
+### Can two optimizations land together?
+
+Ask each writer which wait should disappear, where the work moves and which other change could remove the same cost. Have one verifier compare the combined result against the unchanged incumbent under the same workload and [effective resource limits](../research/2026-12-16-system-wide-optimization.md#which-resource-limit-did-the-writers-share). If the choice includes shipping just one change, [test each separately on that base](../research/2026-12-16-system-wide-optimization.md#can-a-change-help-in-isolation-and-hurt-in-combination).
+
+Keep the original build. Even a [disabled feature can add overhead](../research/2026-12-16-system-wide-optimization.md#is-the-disabled-build-a-valid-baseline). Check what work arrived and finished in each phase. If [one stalled producer leaves workers idle](../research/2026-12-16-system-wide-optimization.md#who-gets-the-displaced-wait), give one investigator the shared delay. Redirect the next writer to the wait that survives integration.
+
 ## Differential execution
 
 **Playbook for a reference-driven build.** Use a trusted implementation to turn the first disagreement into the next assignment. This is our adaptation of Goempo's build and Anthropic's compiler experiment.
