@@ -100,6 +100,8 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 ## What a win actually establishes
 
+**Can the lead combine several winners?** Treat the [assembled changes as a new candidate](parallel-implementation.md#can-two-optimizations-land-together). [Gains from separate trials](../research/2026-12-16-system-wide-optimization.md#what-did-two-accepted-changes-buy-together) can include shifts in the baseline even when the intermediate code is identical.
+
 **A different target with a reported winner.** Nanoevolve PR 3 describes a three-island campaign, a first-wave winner and confirmation across two runs. Its merged head `b4a5a5c` changes two strategy source files. The target permits source and parameter edits, but its configured promotion script copies only parameters. The script alone could not deliver that source diff. Verify what actually transferred. The losing population and any use of the hook in this campaign remain unverified.
 
 https://github.com/nanocodexyz/nanoevolve/pull/3
