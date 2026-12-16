@@ -37,4 +37,4 @@
 
 Justify the choice against the strongest simpler alternative. Cite the evidence and its limits. Specify first assignments, handoffs, acceptance criteria, budget and stop conditions. For solo work, state what would justify adding agents.
 
-[Research and evidence](research/README.md) · [AGPL-3.0-only](LICENSE)
+[Research, evidence and credits](research/README.md) · [AGPL-3.0-only](LICENSE)
