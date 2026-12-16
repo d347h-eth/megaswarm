@@ -58,7 +58,7 @@ Agree with the project owner on which checks can block acceptance. Before wideni
 
 Keep the accepted cases, comparisons, observations and verdict outside candidate writers' control. If writers can change the checks, withhold acceptance until the verifier can reproduce the result independently.
 
-**Did the judge change?** In the [rqlite campaign report](../research/dst/comparisons.md#what-changed-during-the-rqlite-campaign), a new internal check failed while both original external checks kept passing. Review judge changes separately. Compare both versions on the same histories and reserve a second defect before crediting broader detection.
+**Did the judge change?** In the [rqlite campaign report](../research/dst/comparisons.md#what-changed-during-the-rqlite-campaign), a new internal check failed while both original external checks kept passing. Review judge changes separately. Compare both versions on the same histories and reserve a second defect before crediting broader detection. If the old check missed a required violation, [revisit the decisions that depended on it](competitive-implementation.md#when-the-evidence-changes).
 
 ## Who gets the next assignment?
 

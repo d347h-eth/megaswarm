@@ -1,63 +1,65 @@
 # Megaswarm
 
-Decide whether several coding agents can do better than one on **this assignment**. Get domain rules, permissions and acceptance authority from the target project.
+Would several coding agents outperform one on **this assignment**? Get domain rules, permissions and acceptance authority from the target project.
 
-**No assignment yet?** [Find what is worth swarming on](discovery.md) in an unfamiliar project.
-
-Here to extend Megaswarm? Jump to the [research backlog](#research-backlog).
+- **No assignment yet?** [Find work worth funding](discovery.md).
+- **Already running?** [Go to the current result or blocker](#after-dispatch).
+- **Extending Megaswarm?** [Research backlog](#research-backlog).
 
 ## Should you swarm?
 
-Can another agent make independent progress or judge something the writer may miss? Who can reconcile the results in time?
+What could another agent discover, implement or challenge independently? Who can reconcile the results in time?
 
-- **One dependent chain, one shared failure or a small change?** Start solo. Try probing a reference or restarting with a concise handoff. Reconsider when a check exposes separate failures.
-- **Unclear intent?** Return the decision to its owner. Investigate only uncertainties independent evidence can resolve.
-- **Scarce compute or review?** Reserve capacity to integrate and verify. If you can judge only one competing implementation, use one writer. Independently checkable contributions from several writers can [share one final review](coordination.md#when-the-evaluator-determines-the-split).
+- **Small change, one shared failure or one dependent chain.** Start solo. Probe a reference or restart with a concise handoff. Reconsider if independent failures emerge.
+- **Unclear intent.** Ask the owner. Investigate only what evidence can settle.
+- **Limited compute or review.** If you can judge only one alternative, use one writer. Complementary changes can [share a final review](coordination.md#when-the-evaluator-determines-the-split).
 
-In one repository-building study, teams using the same model throughout gained 1.2–4.7 percentage points on hidden tests at 2.6–3.8× the estimated inference cost when allowed to finish. Solo agents led at the study's $3 checkpoint. See “Is the swarm helping?” in `operation.md` for the comparison and limits.
+In [one repository-building study](operation.md#what-the-cost-comparisons-measure), teams using one model throughout gained 1.2–4.7 percentage points on hidden tests at 2.6–3.8× the estimated inference cost when allowed to finish. Solo agents led at $3.
 
 ## Choose by what comes back
 
-Read **one** guide for the next result. The playbooks are Megaswarm's synthesis. Each distinguishes our procedure from what teams reported or implemented.
+Start with one playbook. Each distinguishes our synthesis from team reports and implementations.
 
-- **Distinct findings or plans, one decision.** `methods/parallel-investigation.md` covers independent review and conflicting accounts. Useful when writes would collide. Anthropic, Centaur and ProgramBench.
-- **Complementary changes.** `methods/parallel-implementation.md` covers ownership and integration.
-  - If several writers change the shared base, [decide which evidence still holds](methods/parallel-implementation.md#when-the-base-moves).
-  - For a rewrite or serial debugging with a trusted reference, use “Differential execution” (Goempo and Anthropic).
-  - For many targets sharing a transformation rule, use “Repeating a change at scale” (Bun, Anthropic and Microsoft).
-- **Competing alternatives, at most one winner.** In `methods/competitive-implementation.md` use “Run a bounded comparison” for one wave or evolutionary search (Nanoevolve). For pairwise judgments see “Preference targets”.
-- **One artifact to revise.** `methods/generator-evaluator.md` covers Anthropic's experiments with independent critique when automated checks are weak and an owner can calibrate judgment.
-- **Counterexamples or stronger verification.** In `methods/adversarial-verification.md` pick the question blocking acceptance.
-  - For timing or recovery failures, [decide when to use deterministic simulation testing (DST)](methods/deterministic-simulation.md), build a project-specific simulator and hand off a failure.
-  - “Did the agent produce the intended state?” covers agent-generated scenarios (Commonware's StateLens prototype).
-  - For a fixed specification, [decide what a proof or compiler check can settle](methods/adversarial-verification.md#when-can-a-proof-settle-acceptance).
-  - “Would the protection reject the wrong behavior?” turns historical defects into continuing assignments (TempoLang).
+- **Findings or plans.** [Investigate in parallel](methods/parallel-investigation.md#dispatch-one-pass) even when edits would collide. Give one writer the findings if repairs are coupled.
+- **Complementary changes.** [Divide ownership and integrate a wave](methods/parallel-implementation.md#run-a-wave). If writers keep blocking each other, [check the architecture](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+  - [Use differential execution](methods/parallel-implementation.md#differential-execution) to expose separate repairs against a reference (Goempo, Anthropic).
+  - [Repeat a transformation across targets](methods/parallel-implementation.md#repeating-a-change-at-scale) (Bun, Anthropic, Microsoft).
+- **Competing alternatives.** [Run a bounded comparison](methods/competitive-implementation.md#run-a-bounded-comparison) or [select parents for evolutionary search](methods/competitive-implementation.md#when-agents-should-build-on-each-other) (Nanoevolve). For pairwise judgments see [preference targets](methods/competitive-implementation.md#preference-targets).
+- **One artifact to revise.** [Pair a generator with an independent critic](methods/generator-evaluator.md) if the owner can calibrate judgment (Anthropic).
+- **Counterexamples or stronger verification.** [Choose what to challenge](methods/adversarial-verification.md#turn-evidence-into-assignments).
+  - [Explore event order with deterministic simulation testing (DST)](methods/deterministic-simulation.md) or [verify agent-generated scenarios](methods/adversarial-verification.md#did-the-agent-produce-the-intended-state) (Commonware's StateLens prototype).
+  - [Check a fixed specification](methods/adversarial-verification.md#when-can-a-proof-settle-acceptance) or [reintroduce historical defects](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior) (TempoLang).
 
 ## Organize the agents
 
-Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other topologies, decide [where delegation should stop](coordination.md#where-should-delegation-stop) and choose what each agent sees.
+- [Split the work](coordination.md#decompose-the-assignment), [choose a topology](coordination.md#choose-a-topology) and decide [what workers see](coordination.md#what-each-agent-sees) and [who can approve](coordination.md#where-should-delegation-stop).
+- [Test the evaluator](operation.md#protect-the-decision) with a solution, a shortcut and missing evidence. Before unattended work, [test whether the swarm enforces the verdict](infrastructure.md#can-we-trust-the-swarm-to-run-unattended) across restarts.
+- [Choose infrastructure](infrastructure.md), [where workers run](infrastructure.md#where-should-agents-run) and [when to move beyond Markdown](infrastructure.md#moving-live-work-out-of-markdown).
+- [Check spending limits, outstanding charges and review capacity](infrastructure.md#can-we-fund-the-next-wave) before [dispatch](operation.md#assignments-and-handoffs).
 
-**What infrastructure does this swarm need?** [Choose among five stages](infrastructure.md) from local CLI agents to a shared platform. Decide [when to move work out of Markdown](infrastructure.md#moving-live-work-out-of-markdown), what must survive a restart and [where to run workers](infrastructure.md#where-should-agents-run).
+## After dispatch
 
-**Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
-
-[Check what the evaluator can accept](operation.md#protect-the-decision) before dispatch. For recurring work, [decide whether a measurement warrants another assignment](operation.md#choose-the-next-assignment-from-measurements).
-
-**Already running?** In `operation.md`, see “Adapt a running swarm” for duplicate work, recurring mistakes, overloaded planners, slow review, plateaus or rising costs. [Check when to interrupt the rider](operation.md#when-should-the-lead-interrupt-the-rider). If a worker disappears, [decide whether to wait, resume or retry](operation.md#claims-interruptions-and-recovery).
+- **Reports arrive.** [Check the combined result](operation.md#is-the-result-ready-for-acceptance). If the base changed, [recheck interactions](methods/parallel-implementation.md#when-the-base-moves).
+- **A worker disappeared.** [Locate surviving work before retrying](operation.md#claims-interruptions-and-recovery).
+- **An agent repeats one test or loses context.** [Rebuild the brief, fork the session or start fresh](coordination.md#keep-the-session-fork-it-or-start-fresh).
+- **Faulty evidence.** [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
+- **Progress stalls.** [Adapt the swarm](operation.md#adapt-a-running-swarm). Decide [what needs the human rider](operation.md#which-work-deserves-the-riders-attention) and [when to interrupt](operation.md#when-should-the-lead-interrupt-the-rider).
+- **A wave finishes.** [Compare accepted progress with one agent](operation.md#is-the-swarm-helping). [Use measurements to reassign or stop](operation.md#choose-the-next-assignment-from-measurements).
+- **Continuous campaigns.** [Which events warrant another worker?](operation.md#should-the-swarm-wake-again)
 
 ## Return an execution strategy
 
-Explain which project constraint drives the choice. Cite the evidence, its limits and missing prerequisites. For solo work, say what would make another agent useful. For a swarm, explain what it adds over the strongest simpler alternative.
+Name the decisive constraint, strongest simpler alternative, supporting evidence and its limits. For solo work, say what would justify another agent.
 
-Specify the first assignments, what each worker may see or edit and who can accept the combined result. Name the observation that would disqualify it and how acceptance is blocked if evidence is missing. Combine roles where judgment stays independent. Say when to reassign, shrink or stop within the time, spend and review limits.
+For a swarm, specify first assignments, prerequisites, permitted edits, handoffs and acceptance authority. Explain what would disqualify the result, what stays blocked without evidence and when to reassign, shrink or stop within time, spend and review limits.
 
-See [evidence and corrections](research/README.md) for the original studies and how to update the guidance.
+See [evidence and corrections](research/README.md) for the studies and how to update the guidance.
 
 ## Research backlog
 
 ### Swarm research
 
-See the [research handoff](research/follow-ups.md#take-one-item-in-a-fresh-session) for study instructions and the [completed selection pilots](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) for the limits of the evidence.
+See [study instructions](research/follow-ups.md#take-one-item-in-a-fresh-session) and [selection pilot limitations](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks).
 
 - [SW-14 Real assignment with a solo comparison](research/follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) when separately authorized
 

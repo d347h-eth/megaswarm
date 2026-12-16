@@ -76,7 +76,7 @@ https://github.com/tempoxyz/tempolang/actions/runs/49313535977/job/151737226187
 
 TempoLang's ledger asks contributors to add each measurement in a separate file with a ratchet, a limit that future contributions must preserve. The non-blocking push workflow splits mutation cases across six shards. A separate nightly execution workflow can open an issue on failure. Issue 1189 records such a failure. Automatic dispatch to agents and resolution remain unverified.
 
-**Synthesis.** Tighten the recorded limit only after a confirmed improvement. When a scheduled run fails, first distinguish a lost verdict from an escaped defect. Restore trustworthy reporting before distributing product fixes. See `research/2026-12-14-git-history.md` §2 for the sampled failures and issue.
+**Synthesis.** Tighten the recorded limit only after a confirmed improvement. When a scheduled run fails, [recover a lost verdict](../operation.md#claims-interruptions-and-recovery) or [challenge the detector](#would-the-protection-reject-the-wrong-behavior) if it missed a real defect. Restore trustworthy reporting before [waking workers on new failures](../operation.md#should-the-swarm-wake-again). See [the sampled failures and issue](../research/2026-12-14-git-history.md#2-tempolangs-tests-also-need-tests).
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/TYPES_LEDGER.md#L30-L49
 

@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-For current selection and end-to-end playbooks start with the repository's root `README.md`. Each playbook in `methods/` presents an adaptation alongside its supporting evidence. The guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) cover decisions shared across methods. The dated studies preserve historical findings, application advice and operational snapshots.
+Start with [discovery](../discovery.md) if the project has no assignment yet. For [method selection](../README.md#choose-by-what-comes-back) or [a running swarm](../README.md#after-dispatch), follow the decision in the root guide. The playbooks and the guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) link directly to their evidence. Dated studies preserve historical findings, application advice and operational snapshots.
 
 ## Follow a claim to the original evidence
 
@@ -70,6 +70,10 @@ The rubric covered the contract, recovery conditions, delivery history, detector
 The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
 
 Two qualifications matter when reusing the archive. In `research/2026-12-14-git-history.md` §1 the wave reset is an engine option. The pinned TempoLang target leaves it disabled. See “Before borrowing TempoLang's target” in `methods/competitive-implementation.md`. For the cost findings in `research/2026-12-14-swarm-riding.md` §6.5, see “What the cost comparisons measure” in `operation.md` before comparing scores at different budgets.
+
+## Retrieval check on December 16, 2026
+
+Four fresh read-only agents each handled one hypothetical assignment during consolidation. Readers distinguished a lost attempt from an invalid verdict and a failed handoff from a faulty judge. One reader found no direct route from a recurring alert to the [budget check](../infrastructure.md#can-we-fund-the-next-wave). Another had trouble finding [restart advice](../coordination.md#keep-the-session-fork-it-or-start-fresh) for an investigator repeating one test. We added both routes. These checks establish neither a speedup nor an engineering outcome.
 
 ## Updating a recommendation
 
