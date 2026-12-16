@@ -1,29 +1,35 @@
 # Operating a swarm
 
-Use the coordination guide to [split the assignment](coordination.md#decompose-the-assignment), choose a topology and decide what each agent sees. Use this guide to supervise the resulting work. The operating recommendations are our synthesis.
+Use this guide to direct work and judge what comes back. The recommendations are Megaswarm's synthesis. The **lead** coordinates the agents. The **rider** is the human directing the effort. The project determines who may accept or publish a result.
 
 ## Assignments and handoffs
 
-Work backward from what the swarm must demonstrate. For each independent contribution, decide who can change it, who will judge it and what another worker could do with a rejection. Reserve enough verification capacity to judge the combined result.
+For each [independent contribution](coordination.md#decompose-the-assignment), name its owner, its judge and the observation that would disqualify it. [Test the judge](#protect-the-decision) and [reserve capacity for verification](infrastructure.md#can-we-fund-the-next-wave) before committing the wave.
 
-Give each worker one decision, evidence to return and a stopping condition. Ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and next blocked decision. Keep large logs available by reference. Before dispatching a follow-up, check whether another result already resolved or invalidated it. See [Goempo's handoff between owners](research/2026-12-14-repository-evidence.md#goempo-turned-a-disagreement-into-a-handoff).
+Give each worker [the context for its role](coordination.md#what-each-agent-sees), one decision and a stopping condition. Ask for the tested revision, artifact or witness, failed attempts, deviations, uncertainty and next blocked decision. Keep large logs available by reference. See [Goempo's handoff between owners](research/2026-12-14-repository-evidence.md#goempo-turned-a-disagreement-into-a-handoff).
 
 https://github.com/gakonst/goempo/commit/2529d0d126e0bc8520348ab32aaa0ccb3bf38db0
 
-**Who should read hundreds of reports?** If fixed rules can answer the question, one agent with a script suffices. Give workers independent groups of traces when interpreting them requires judgment. For a small batch, read the reports directly.
+**Who should read hundreds of reports?** One agent with a script can apply fixed rules. Split independent groups of traces when interpretation requires judgment. Read small batches directly.
 
-**Did every worker return a verdict?** When a script collects replies, ask for typed fields such as the test result and a link to its evidence. Record each worker's status separately. A completed worker can report a failed test. A failed or interrupted worker may return no verdict. Track each ID until the harness reports a terminal state or the cutoff leaves it unresolved. [Nanocode still counts a closing worker as active](research/2026-12-15-evidence-reduction.md#what-a-successful-wait-can-hide).
+**Did every worker return a verdict?** For scripted collection, ask for typed fields including the verdict and a link to evidence. Record worker status separately. A completed worker can report a failed test. An interrupted one may return no verdict. Track each ID until it finishes or reaches the cutoff. [Nanocode still counts a closing worker as active](research/2026-12-15-evidence-reduction.md#what-a-successful-wait-can-hide).
 
-**What can the lead skip?** Have the script match reports against the planned case IDs and flag gaps. Group repeated symptoms and show a count and one witness per group. Retain the case IDs and pointers to each attempt's tested build, input and exact observation. Count repeated delivery once. Keep each attempt and its cost. Show conflicting verdicts together for a [check that can resolve them](methods/parallel-investigation.md#dispatch-one-pass).
+**What can the lead skip?** Match reports to planned IDs. Group repeated symptoms with a count and one witness per group. Retain pointers to each attempt's tested build, input and observation. Count duplicate delivery once and charge each attempt. Send conflicting verdicts together for [a check that can resolve them](methods/parallel-investigation.md#dispatch-one-pass).
 
-**How long can the lead wait?** Set the worker cutoff early enough to reserve time and capacity for repairs, reconciliation and verification. Shrink the batch if it cannot fit. Check reports as they arrive. Retrieve the original for a clipped report. One confirmed violation of a mandatory condition can rule out a candidate before the cutoff. Keep acceptance blocked while required evidence is missing or disputed.
+### Is the result ready for acceptance?
+
+**Which requirements passed?** One confirmed violation can rule out a candidate early. Require a pass for every mandatory case on the submitted revision. Retrieve clipped reports and [locate missing attempts](#claims-interruptions-and-recovery) before retrying. Keep acceptance blocked while required evidence is missing or disputed. If a bad result advanced, [trace the verdict from checker to controller](#protect-the-decision).
+
+**What did the verifier exercise?** Match actual inputs to the agreed cases. For complementary patches, [check their interaction on the combined revision](methods/parallel-implementation.md#when-the-base-moves). For competing patches, [confirm what transferred from the winner](methods/competitive-implementation.md#what-a-win-actually-establishes). Give the [authorized decision owner](coordination.md#where-should-delegation-stop) the verdict and any remaining uncertainty.
+
+**What follows?** Close a satisfied assignment, [assign a confirmed failure](#choose-the-next-assignment-from-measurements) or [wait for the event that can settle it](#should-the-swarm-wake-again). A correct patch alone cannot establish [whether several agents helped](#is-the-swarm-helping).
 
 ## Choose the next assignment from measurements
 
-1. **What changed?** Compare the report with the raw observation on the named revision. Send a disagreement to the measurement owner. A reproducible violation of a required case goes to the component owner. If a count has no preferred direction, flag the change for review and stop there.
+1. **What changed?** Compare the report with the raw observation on the named revision. Send a disagreement to the measurement owner. An unreached prerequisite calls for a setup change. Give a reproducible violation to the component owner with the smallest distinguishing observation. Keep the original case with the independent judge. If a count has no preferred direction, flag the change for review and stop there.
 2. **Is an experiment worth assigning?** An improvement over the last accepted result may still miss the target. A regression may still meet it. Check mandatory constraints first. Use projected gains to propose experiments. Let the lead decide which gap limits the whole workload and is worth the cost of verifying a change.
 3. **How many workers can make progress?** If several misses may share a cause, ask one investigator to distinguish them. [Split independent repairs](coordination.md#decompose-the-assignment) when each has a reproducible case. If ideas compete for one outcome, [compare alternatives](methods/competitive-implementation.md#run-a-bounded-comparison) only when verification capacity permits. Record each owner, hypothesis and budget.
-4. **When should the loop stop?** Set the acceptance rule before dispatch. Require complete results and enforce mandatory checks and resource limits. For optimization, confirm an end-to-end gain beyond noise. Remeasure on the accepted revision. Retire resolved or stale assignments and keep regression checks. After rejection, keep the incumbent until new evidence justifies another attempt.
+4. **Is another round justified?** For optimization, confirm an end-to-end gain beyond noise on the accepted revision. Retire resolved or stale assignments and keep regression checks. After rejection, keep the incumbent until new evidence justifies another attempt. If the score no longer represents the outcome, [revisit the target with the rider](#which-work-deserves-the-riders-attention).
 
 See [the measurement study](research/2026-12-15-recurring-assignments.md) for a possible reporting error in Nanocode, Uphill's grouped proposals, Goempo's reported dispatch and TempoLang's rejected local gain.
 
@@ -31,13 +37,15 @@ See [the measurement study](research/2026-12-15-recurring-assignments.md) for a 
 
 **What needs to outlive the run?** Even a two-week launch rehearsal can use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for-two-weeks-of-work). Keep a standing campaign when new cases keep arriving or work repeatedly waits for review or deployment. Save each case's baseline, evidence, rejected approaches, current owner and the event that could unblock the next decision. Let the agents stop while they wait.
 
-**Which worker does this event justify?** On a scheduled check or notification, compare the failure, workload and time window with open cases. Route repeat reports to the current owner. Have [one dispatcher](infrastructure.md#3-distributed-coordination) check the revision and active workers before assigning the next step. A [later check on the same commit](research/2026-12-16-autonomous-campaigns.md#could-the-next-round-duplicate-a-worker) can unblock review. A failure on a superseded commit may need no worker.
+**What did this event unblock?** Match the failure, workload and time window to open cases. Route repeat reports to the current owner. A [later check on the same commit](research/2026-12-16-autonomous-campaigns.md#could-the-next-round-duplicate-a-worker) can unblock review. A failure on a superseded commit may need no worker.
+
+**Who acts next?** For a new observation, [decide whether it warrants work](#choose-the-next-assignment-from-measurements). For a known next step, have [one dispatcher](infrastructure.md#3-distributed-coordination) check the revision, owner, active attempts and [remaining budget including outstanding charges](infrastructure.md#can-we-fund-the-next-wave). If the step needs a new priority, exception or permission, [ask for that ruling](#when-should-the-lead-interrupt-the-rider) and leave the affected work paused.
 
 **Are several investigations stuck at the same step?** If a broken profiler blocks them all, assign one repair to its owner. Resume the blocked work once a replay shows agents can collect the missing evidence.
 
 **Did the repair work?** In a [regression campaign](research/2026-12-16-autonomous-campaigns.md#from-alert-to-recovery), let the release owner decide what ships. Deployment wakes a verifier to check which requests received the fix and compare them with similar requests at baseline. Close on recovery. If the gain is partial, keep the remaining gap assigned. If nothing improved, reopen the diagnosis with the failed prediction.
 
-**Are agents creating their own work?** Limit automatic review and repair rounds. At the limit, [pause both sides](research/2026-12-16-autonomous-campaigns.md#when-review-keeps-restarting) and bring unresolved findings to the decision owner. Before reverting a rejected fix, check that queued or surviving workers cannot restore it. Record what would justify trying again.
+**Are agents creating their own work?** Limit automatic review and repair rounds. At the limit, [pause both sides](research/2026-12-16-autonomous-campaigns.md#when-review-keeps-restarting) and bring unresolved findings to the decision owner. Before reverting a rejected fix, [check for surviving workers](#claims-interruptions-and-recovery) and retire queued attempts that could restore it. Record what would justify trying again.
 
 ## Adapt a running swarm
 
@@ -47,7 +55,7 @@ Use the last round's evidence to decide which assignments to pause, which can co
 
 **Which gains are worth keeping?** Group proposals by the user task they change. Show a before-and-after trace or recording and the cost of keeping each change. If two efforts speed up the same step, have one owner measure what the second adds with the first in place. [Anthropic's engineers](research/2026-12-16-swarm-rider.md#which-gains-were-worth-keeping) judged 2 ms per send too little to justify maintaining a build plugin.
 
-**Should the swarm keep optimizing this score?** Check the winner on [a workload users rely on](research/2026-12-16-swarm-rider.md#what-did-the-benchmark-leave-out). If a better score brings no measurable benefit to that task, pause the search and propose measuring the task directly. If gains on one workload hurt another, show both results and ask the rider which takes priority and what loss would rule out the change. Recheck the incumbent under the agreed criteria.
+**Should the swarm keep optimizing this score?** Check the winner on [a workload users rely on](research/2026-12-16-swarm-rider.md#what-did-the-benchmark-leave-out). Reject violations of agreed requirements. If a better score brings no benefit to the task, pause and propose measuring it directly. For an unresolved tradeoff, show both outcomes and ask the rider which takes priority and what loss would rule out the change. Recheck both candidates under the ruling.
 
 **Do workers need information or a ruling?** Trace [what delayed one release](research/2026-12-16-swarm-rider.md#why-were-agents-waiting). If the rider keeps reporting whether builds passed, arrange for agents to receive results for their own revisions within existing permissions. If several passing changes compete for the same release, bring their impact and dependencies to the person who decides what ships.
 
@@ -59,33 +67,33 @@ Use the last round's evidence to decide which assignments to pause, which can co
 
 **What should the rider see?** At checkpoints, report what now passes on which revision, missing checks and remaining budget. Group requests for the same ruling. Show one case that separates the options, the lead's recommendation, the cost of each choice and which work waits for an answer.
 
-**Who needs the correction now?** For isolated work near completion, checking the patch can cost less than redirecting the worker. If a step cannot safely continue or run twice, pause or cancel affected work and [verify what actually stopped](#claims-interruptions-and-recovery). Record the revised rule, update pending tasks and send it to affected writers, reviewers and their delegates. Replace any assignment that contradicts it.
+**Who needs the correction now?** For isolated work near completion, checking the patch can cost less than redirecting the worker. If a step cannot safely continue or run twice, pause or cancel affected work and [verify what actually stopped](#claims-interruptions-and-recovery). Record the revised rule, send it to affected writers, reviewers and their delegates, and [carry it into replacement briefs](coordination.md#keep-the-session-fork-it-or-start-fresh). Replace assignments that contradict it.
 
-**Did it take effect?** [An acknowledgment alone cannot show which rule the worker used](research/2026-12-15-supervision.md). Ask each affected owner what changed and what already ran. Where available, match the instruction revision and attempt ID to each result. Test the distinguishing case on the combined revision. Hold late patches and approvals until you verify they still apply. Report what passed and what remains blocked.
+**Did it take effect?** [An acknowledgment alone cannot show which rule the worker used](research/2026-12-15-supervision.md). Ask each affected owner what changed and what already ran. Where available, match the instruction revision and attempt ID to each result. Test the distinguishing case on the combined revision. Hold late patches and approvals until you verify they still apply. If a ruling changes prior acceptance criteria, [trace which decisions relied on them](methods/competitive-implementation.md#when-the-evidence-changes).
 
 ### Workers keep fixing the same failure
 
-Compare the first failing observations behind the claims. If two names describe one defect, keep one writer, collect any distinct evidence and retire duplicate claims. Anthropic's compiler history shows two claims for one defect. If one failure hides all later ones, preserve the strict run and try a separate diagnostic survey. Redistribute work only when owners can reproduce distinct problems. See “Self-assignment from a pool of ready work” in `coordination.md` and “Differential execution” in `methods/parallel-implementation.md`.
+Compare the first failing observations behind the claims. When [two names describe one defect](coordination.md#self-assignment-from-a-pool-of-ready-work), keep one writer, collect any distinct evidence and retire duplicate claims. If one failure hides all later ones, preserve the strict run and try a [separate diagnostic survey](methods/parallel-implementation.md#differential-execution). Redistribute work only when owners can reproduce distinct problems.
 
 ### Reviewers keep finding the same mistake
 
-Pause work using the suspect instruction. Have an independent reader check one disputed example against the reference. If the shared rule was wrong, correct it once and verify the correction on a sample before resuming. Recheck earlier results that relied on the rule. See the translation trial in “Repeating a change at scale” in `methods/parallel-implementation.md`.
+Pause work using the suspect instruction. Have an independent reader check one disputed example against the reference. If the shared rule was wrong, [correct it once and verify the correction on a sample](methods/parallel-implementation.md#repeating-a-change-at-scale) before resuming. Recheck earlier results that relied on the rule.
 
 ### The swarm agrees on an unsupported interpretation
 
-Trace the agreement back to its source. Repeating a shared assumption adds no independent support. Give a fresh reader the original obligation and observations without the proposed answer. If the judge accepts a known violation, suspend affected decisions until it can reject that case. If the obligation itself is ambiguous, seek a ruling from its owner. See “Discovery and validation need different context” in `methods/parallel-investigation.md` and “Would the protection reject the wrong behavior?” in `methods/adversarial-verification.md`.
+Trace the agreement back to its source. Repeating a shared assumption adds no independent support. [Give a fresh reader the original observations](methods/parallel-investigation.md#discovery-and-validation-need-different-context) without the proposed answer. If the judge [accepts a known violation](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior), suspend affected decisions. If the obligation itself is ambiguous, seek a ruling from its owner.
 
 ### Planners reverse one another or the lead falls behind
 
-For contradictory decisions, pause the affected work and have the common planner settle the question once. Send the ruling to both groups and check the first combined change. For a backlog of unrelated decisions, give a planner an area it can resolve independently. If completed patches are waiting for one integrator, let owners reconcile local changes where permitted and reserve shared review for interactions. This combines lessons from distinct Cursor experiments. See “Recursive planners and workers” in `coordination.md`.
+For contradictory decisions, pause the affected work and have the common planner settle the question once. Send the ruling to both groups and check the first combined change. For a backlog of unrelated decisions, give a planner an area it can resolve independently. If completed patches are waiting for one integrator, let owners reconcile local changes where permitted and reserve shared review for interactions. This combines lessons from [distinct Cursor experiments](coordination.md#recursive-planners-and-workers).
 
 ### The evaluator or reviewer cannot keep up
 
-Pause new assignments. Reserve time to confirm the strongest outstanding result. Serialize measurements that interfere, as in TempoLang. For repeated changes, group common edits for review while retaining exceptions and per-target verdicts, as in Compose. Resume only when results can be judged within the remaining budget. If verdicts are missing or misleading, suspend acceptance and follow “Protect the decision” below. See “When the evaluator determines the split” in `coordination.md` and “Repeating a change at scale” in `methods/parallel-implementation.md`.
+Pause new assignments. Reserve time to confirm the strongest outstanding result. [Serialize measurements that interfere](coordination.md#when-the-evaluator-determines-the-split), as in TempoLang. For repeated changes, [group common edits for review](methods/parallel-implementation.md#repeating-a-change-at-scale) while retaining exceptions and per-target verdicts, as in Compose. Resume only when results can be judged within the [remaining budget](infrastructure.md#can-we-fund-the-next-wave).
 
 ### Competing candidates plateau
 
-Check whether the evaluator still distinguishes candidates from the incumbent. If it cannot, stop ranking. Otherwise inspect actual ancestry and prompts. When every worker inherited the same failed idea, try an independent start. When distinct attempts stall, a different strategy or model may merit a bounded trial. Honor the controller's stop decision. Keep the incumbent if confirmation is unaffordable or gains disappear. See Nanoevolve's rotation and Goempo's rejected gain in `methods/competitive-implementation.md`.
+Check whether the evaluator still distinguishes candidates from the incumbent. If it cannot, stop ranking. Otherwise [inspect actual ancestry and prompts](methods/competitive-implementation.md#when-agents-should-build-on-each-other). When every worker inherited the same failed idea, try an independent start. When distinct attempts stall, a different strategy or model may merit a bounded trial. Honor the controller's stop decision. Keep the incumbent if confirmation is unaffordable or gains disappear.
 
 ### Spending rises while accepted progress stalls
 
@@ -97,9 +105,9 @@ Check whether the evaluator still distinguishes candidates from the incumbent. I
 
 ## Claims, interruptions and recovery
 
-**Who owns the task, what is still running and what has passed?** Each question can have a different answer. For a short, isolated investigation, a finding and its source may suffice. For work that can outlive an agent, record the claim, revision, inputs, target, host, job ID, cancellation authority and per-attempt outputs outside the conversation.
+**Is the attempt missing, or is its evidence unreliable?** Use recovery to find out what ran and whether it can safely continue. If the judge, baseline, inputs or binary made earlier verdicts unreliable, [freeze the decisions that used them](methods/competitive-implementation.md#when-the-evidence-changes) first. When both problems occur, account for surviving jobs and preserve their outputs without admitting them to selection.
 
-If agents keep losing progress, [decide what needs to persist](infrastructure.md#4-durable-agent-infrastructure). A restored parent may still need to account for each child's assignment.
+**Who owns the task and what is still running?** For a short investigation, a finding and its source may suffice. For work that can outlive an agent, record the claim, revision, inputs, target, host, job ID, cancellation authority and per-attempt outputs [outside the conversation](infrastructure.md#4-durable-agent-infrastructure). Check each child's assignment even if the parent session resumes.
 
 **Did the request reach its destination?** If a helper forwards work, [trace the same attempt from startup to receipt](research/dst/nanorust.md#dst-36--startup-and-forwarding) before retrying. An empty queue can also follow a failed send.
 
@@ -110,23 +118,25 @@ If agents keep losing progress, [decide what needs to persist](infrastructure.md
 
 **Decide what a late result can change.** Check the current claim and tested revision before applying a worker's output. If expiry permits takeover, [test a delayed reply before and after the replacement claim](research/dst/nanocode.md#dst-02--worker-claims-takeover-and-child-agents). If the task system cannot enforce ownership, have one authorized owner apply results from isolated attempts. Keep useful evidence from superseded workers. A late counterexample that reproduces on the current revision can reopen a decision even after the original author lost the claim.
 
-**Separate completion from acceptance.** Compare the observed effects and coverage with the assigned target. A successful exit can leave required work unfinished. A completed investigation can reject its candidate. See [Goempo and Nanocode](research/2026-12-15-distributed-execution.md) for surviving jobs, separate launch and work claims, and the limits of cancellation.
+**What remains to do?** Compare the recovered evidence with the [acceptance requirements](#is-the-result-ready-for-acceptance). For an unresolved obligation, [rebuild the worker's brief](coordination.md#keep-the-session-fork-it-or-start-fresh) and [fund any retry](infrastructure.md#can-we-fund-the-next-wave). See [Goempo and Nanocode](research/2026-12-15-distributed-execution.md) for surviving jobs, separate launch and work claims, and the limits of cancellation.
 
 ## Protect the decision
 
-**What may the swarm accept automatically?** Within the project's approval rules, limit automation to claims the verifier can establish independently. Derive required cases, expected effects and thresholds from the assignment. Freeze them before dispatch. If a check covers only part of a claim, let workers use it for feedback and reserve the decision for a reviewer.
+**Can the evaluator distinguish good work from a shortcut?** Derive required cases, expected effects and thresholds from the assignment. Freeze them before dispatch. Within the project's approval rules, limit automatic acceptance to what the verifier can establish independently. A partial check can still give workers feedback.
 
-**Could skipping work improve the result?** Where the evaluation is repeatable, run a known solution and a plausible shortcut through the same submission, scoring and selection path. Require the solution to pass and the shortcut to fail for the predicted reason. When [a test passes by detecting a fault](research/dst/reth.md#when-a-false-record-makes-a-test-pass), require the recorded violation. A skipped test can also exit successfully. Then withhold a required input or verdict. If the affected candidate can still win, assign the verifier to repair the check before funding a search.
+**Could skipping work improve the result?** Where evaluation is repeatable, submit a known solution and a plausible shortcut. Require the solution to pass and the shortcut to fail for the predicted reason. When [a test passes by detecting a fault](research/dst/reth.md#when-a-false-record-makes-a-test-pass), require the recorded violation. Withhold a required input. A skipped check must leave the claim unproven even if the command exits successfully.
+
+**Where did an incorrect approval originate?** Stop automatic promotion. If a checker passes a reader that drops a required field, repair the checker. If it rejected the reader but the controller advanced the patch, [test how the swarm handles verdicts](infrastructure.md#can-we-trust-the-swarm-to-run-unattended). Trace the controls through selection before resuming. [Revisit results that used the faulty decision](methods/competitive-implementation.md#when-the-evidence-changes).
 
 **What if the full check is expensive or can run only once?** For costly checks, try the controls on [one representative case](research/2026-12-15-independent-evaluation.md) first. If only one run is available, apply the controls to the repeatable stages. Tell the decision owner what remains unverified and what the final run must show. Reserve it for a frozen combined revision that has passed local checks. If it fails or leaves a required claim unresolved, withhold acceptance.
 
-**Who can change the verdict?** If the writer or its code can alter the reference, cases, scoring or recorded observations, withhold automatic acceptance. Have a reviewer reproduce the result with independently retained checks. At selection, match the cases actually exercised against the frozen list. Require a passing verdict for each mandatory case on the submitted revision. Keep incomplete candidates out of selection, including [selection as parents for later agents](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
+**Who can change the verdict?** If the writer or its code can alter the reference, cases, scoring or recorded observations, withhold automatic acceptance. Have a reviewer reproduce the result with independently retained checks. Require a pass for every mandatory case before [reusing a candidate as a parent](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
 
 If quality depends on judgment, [calibrate a critic with the decision owner](methods/generator-evaluator.md#adapt-the-loop) and reserve disputed choices for that owner. A worker can propose a change to the criteria. Only the authorized owner can adopt it.
 
-**What does a retry establish?** Match each planned attempt to its revision, observations and verdict. Separate wrong results, timeouts and missing evidence. Use retries to diagnose failures and decide what still needs work. To compare strategies, keep first attempts visible and count all costs. If retries are part of the strategy, compare under the same budget and declared retry rules. To replace a run's score, repeat the full set on one build. See [how omitted work and selective retries change a score](research/2026-12-15-independent-evaluation.md).
+**What does a retry establish?** Use retries to distinguish wrong results, timeouts and missing evidence. Keep first attempts visible and count all costs. Compare strategies under the same budget and declared retry rules. If replacing a score with new executions, repeat the full set on one build. [Mixing selective retries into the original run can inflate its score](research/2026-12-15-independent-evaluation.md).
 
-If the evaluator changes, suspend selection and review the change separately. Repeat the controls on the affected stages before relying on them again. Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results.
+**Did the evaluator change?** Suspend affected selection, review the change separately and repeat the controls. Nanocode instructs agents to count failed attempts and review scoring changes separately. TempoLang fixed a runner that silently lost expected results.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L41-L49
 

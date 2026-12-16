@@ -7,11 +7,11 @@ Choose this when **learning** can be split even if editing cannot. Multiple agen
 Synthesis from the review workflows and planning experiments below.
 
 1. **Define what could change the decision.** For a black-box reference, split probes by independently observable behavior. For a disputed result, one reader can derive the obligation from the contract, another reconstruct the observed execution and another challenge the evaluator. Omit roles that cannot reveal distinct evidence.
-2. **Give each reader its own session and the same pinned scope.** Decide whether readers should discover an answer independently or cover different inputs together. See “What each agent sees” in `coordination.md`. Keep writes with one owner.
+2. **Give each reader its own session and the same pinned scope.** [Choose what readers can see](../coordination.md#what-each-agent-sees) according to whether they should discover an answer independently or cover different inputs together. Keep writes with one owner.
 3. **Require a witness.** Return the claim, exact source or observation, strongest counterexample, what remains unknown and what would distinguish competing explanations. The lead checks the decisive evidence, groups duplicates by cause and preserves dissent. A vote cannot repair missing evidence.
-4. **Account for every assignment.** Keep usable results if another worker fails. Retry only the missing question if it matters and budget remains. When two answers conflict, send one narrow discriminating probe. When intent is the only unknown, return that decision to its owner. Stop at an actionable answer, a named blocker or the review limit.
+4. **Account for every assignment.** Keep usable results if another worker fails. [Recover a missing answer](../operation.md#claims-interruptions-and-recovery) if it matters and budget remains. When two answers conflict, send one narrow discriminating probe. When intent is the only unknown, return that decision to its owner. Stop at an actionable answer, a named blocker or the review limit.
 
-A useful pass can end with one writer implementing the result. Switch to parallel implementation only if the findings establish independently checkable changes. If the missing evidence is whether an agent-created history actually reached its target, use `methods/adversarial-verification.md`.
+A useful pass can end with one writer implementing the result. [Split implementation](parallel-implementation.md#run-a-wave) only if the findings establish independently checkable changes. If the missing evidence is whether an agent-created history actually reached its target, [verify the handoff](adversarial-verification.md#did-the-agent-produce-the-intended-state).
 
 ## Discovery and validation need different context
 

@@ -13,10 +13,10 @@ Prioritize a failure that threatens a required outcome or a recurring cost large
 
 ## What earns more investment?
 
-- **One reproducible failure or one plausible change.** Use an existing check and one owner. Keep independent acceptance where required.
+- **One reproducible failure or one plausible change.** Use one owner and keep any required independent review. If the investigator keeps repeating one test, [try a fresh session](coordination.md#keep-the-session-fork-it-or-start-fresh) before adding workers.
 - **Several trials need the same check.** Estimate how many trials can actually run and be reviewed. Automate if manual checks would cost more than building, maintaining and running an evaluator, investigating alarms and confirming the winner. A single serious missed violation can also justify a check. [Test the evaluator](operation.md#protect-the-decision) before funding search.
 - **Unknown event order decides correctness.** Try a fixed interruption first. Invest in [simulation](methods/deterministic-simulation.md) when varying and replaying the order could expose different outcomes. One runner can explore many schedules.
-- **Several agents can change the decision independently.** Name their distinct evidence or competing ideas and reserve capacity to judge them. [Choose a method](README.md#choose-by-what-comes-back). If everyone needs the same missing observation, fund that first. Stop when the budget expires or only an owner ruling can advance the work.
+- **Several agents can change the decision independently.** If everyone needs the same missing observation, fund that first. Otherwise [choose a method](README.md#choose-by-what-comes-back) using the affected case, baseline, required outcome and independent questions. [Check the cost of the first wave](infrastructure.md#can-we-fund-the-next-wave) including independent verification. Stop when the budget expires or only an owner ruling can advance the work.
 
 This is Megaswarm's synthesis from source, history and team reports. We did not run upstream workloads. These records show how teams chose narrower targets. None establishes the best way to set project priorities.
 

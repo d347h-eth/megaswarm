@@ -1,8 +1,8 @@
 # Parallel implementation
 
-Use several writers when **different changes must survive together** and each owner has a way to make progress without waiting for the others. If the same behavior has several possible implementations and only one should survive, use `methods/competitive-implementation.md`. If the shared decision still determines every edit, resolve it first or parallelize investigation alone.
+Use several writers when **different changes must survive together** and each owner can progress independently. If only one implementation should survive, [compare alternatives](competitive-implementation.md#run-a-bounded-comparison). If a shared decision still determines every edit, resolve it first or [parallelize investigation alone](parallel-investigation.md#dispatch-one-pass).
 
-Choose who distributes work in `coordination.md` under “Choose a topology”. Goempo describes named owners, Anthropic's compiler workers chose their own tasks and Cursor delegated planning by scope. These arrangements can all produce complementary changes.
+[Choose who distributes work](../coordination.md#choose-a-topology). Goempo describes named owners, Anthropic's compiler workers chose their own tasks and Cursor delegated planning by scope. These arrangements can all produce complementary changes.
 
 ## Run a wave
 
@@ -10,8 +10,8 @@ Synthesis for adapting these topologies to an existing project.
 
 1. Have the lead name the shared behavior, who can change each interface and what would disprove compatibility. For each shared prerequisite, choose a check that can run before the batch is complete. If the check needs a consumer, have one owner build the smallest slice that exercises it. Start dependent writers on the exact revision that passed.
 2. Assign independent slices to separate writers. Give each its adjacent consumers, allowed scope, base, local evidence and handoff target.
-3. Have writers return small changes, the tested revision and unresolved assumptions. The verifier checks how the changes interact. Accept the combined revision only when it passes all required checks and has the necessary approvals.
-4. Reassign freed agents to the next independent gaps. Collapse to one owner when everyone is waiting on the same check, shared decisions churn or review cannot keep up. See `operation.md` for interrupted claims and accounting.
+3. Have writers return small changes, the tested revision and unresolved assumptions. The verifier [checks how the changes interact](#when-the-base-moves). Accept the combined revision only when it passes all required checks and has the necessary approvals.
+4. [Reassign freed agents to independent gaps](../operation.md#choose-the-next-assignment-from-measurements) only if review can keep up. Keep one owner when everyone waits on the same decision. If the same dependency blocks successive waves, [consider changing the boundary](#should-the-software-change-before-adding-writers).
 
 Let authorized owners integrate routine changes when they can reconcile their own scopes. Where the project requires central approval, give that owner the evidence for each batch and limit simultaneous writers to what the owner can judge. [TempoLang](../research/2026-12-14-git-history.md#which-integration-policy-is-current) required local checks before direct pushes and ran further checks afterward. [Commonware](../research/2026-12-14-commonware.md#6-review-and-measurement-under-frequent-integration) required checks on a protected branch. Neither policy alone establishes a quality advantage.
 
@@ -40,6 +40,8 @@ Tell every affected writer which assumptions peers are building on, why they mat
 **Who handles a rejection?** Let writers repair their own patches within the rule. If [a proposed fix would widen the rule for peers](../research/2026-12-15-shared-rules.md), have the lead bring the narrowest exception, its reason and the affected assignments to the rule owner for one decision. Update affected instructions and checks, then verify one case under that ruling before [resuming dependent work](#when-the-base-moves).
 
 ### When the base moves
+
+Use this check when a result was valid on its original revision. If the original judge, input or build was faulty, [revisit the verdicts themselves](competitive-implementation.md#when-the-evidence-changes) before carrying them forward.
 
 **Identify what the evidence depends on.** Compare what each writer intended to preserve with what the combined patch does. Keep reproducers. Reuse a review finding while its code and assumptions still hold. Test results and timings describe only the tested tree, build and inputs. When two writers make incompatible assumptions, have their common decision owner settle the disputed behavior before they resume affected edits.
 

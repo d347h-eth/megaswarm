@@ -6,10 +6,10 @@ Start with the work that can proceed independently. Then choose who distributes 
 
 Take two proposed assignments. If one worker paused, what could the other still return that a judge could check? If both depend on an unsettled decision, give that decision to one owner first. Separate files can still encode incompatible answers. Two agents can study the same file independently.
 
-- **Unknown behavior.** Split observable questions. One worker can probe an executable while another derives expectations independently. Give the reconciled findings to a single writer if the edits are coupled. See `methods/parallel-investigation.md` under “What supports this division?” for the ProgramBench comparison.
-- **Known behavior, several contributions.** Split by responsibility where each owner can demonstrate part of the result. Name the combined observation that individual owners cannot establish. If all workers need one new interface, settle it once, then release the dependent work. See “Run a wave” in `methods/parallel-implementation.md`.
-- **One outcome, competing hypotheses.** Assign different ways to improve the same baseline. Keep them separate until judged. If you need pieces of two entries, evaluate their combination as a new candidate. See “Run a bounded comparison” in `methods/competitive-implementation.md`.
-- **A questionable guarantee.** Divide histories or historical defect classes among explorers. Separate the author who tries to reach a state from the runner that decides what happened there. See “Turn evidence into assignments” in `methods/adversarial-verification.md`.
+- **Unknown behavior.** [Split observable questions](methods/parallel-investigation.md#dispatch-one-pass). One worker can probe an executable while another derives expectations independently. Give the reconciled findings to a single writer if the edits are coupled.
+- **Known behavior, several contributions.** [Assign each owner a demonstrable part](methods/parallel-implementation.md#run-a-wave) and name what only the combined result can show. If all writers need one new interface, settle it once. For recurring delays, [test whether the software can give writers more independence](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+- **One outcome, competing hypotheses.** [Assign different ways to improve the same baseline](methods/competitive-implementation.md#run-a-bounded-comparison). Keep them separate until judged. If you need pieces of two entries, evaluate their combination as a new candidate.
+- **A questionable guarantee.** [Divide histories or historical defect classes](methods/adversarial-verification.md#turn-evidence-into-assignments) among explorers. Separate the author who tries to reach a state from the runner that decides what happened there.
 
 ### When the evaluator determines the split
 
@@ -19,7 +19,7 @@ Take two proposed assignments. If one worker paused, what could the other still 
 
 **When does a worker need a build host?** If slots are scarce, let agents prepare patches independently and [reserve a remote machine for the native check](infrastructure.md#where-should-agents-run). Before combining its result with a review, verify that both saw the same revision and local edits.
 
-**A verdict creates the next assignment.** Give the responsible worker the smallest distinguishing observation and the revision that produced it. A missing verdict calls for recovering the attempt. An unreached prerequisite calls for changing the setup. An observed violation calls for a repair. Keep the original case with the independent judge so a worker cannot gain credit by weakening it. See “Turn evidence into assignments” in `methods/adversarial-verification.md`.
+**A result changes the split.** If several agents need one missing observation, [assign the setup once](methods/adversarial-verification.md#turn-evidence-into-assignments). When a check exposes independent violations, [turn the evidence into repair assignments](operation.md#choose-the-next-assignment-from-measurements).
 
 ## Choose a topology
 
@@ -83,7 +83,7 @@ Nanoevolve's native runner supports migration between populations. Its external 
 
 ## Where should delegation stop?
 
-**May a writer assign a helper?** If a reproduction can proceed alongside a proposed patch, let the writer delegate it. At each handoff, check the helper's account, inherited roles, tools and writable files. A request to avoid edits relies on cooperation unless the workspace enforces it. If you cannot keep the next step within the assignment, return it to the lead.
+**May a writer assign a helper?** A reproduction can proceed alongside a proposed patch if it fits the writer's [remaining allowance](infrastructure.md#can-we-fund-the-next-wave). Check the helper's account, inherited roles, tools and writable files. A request to avoid edits relies on cooperation unless the workspace enforces it. If delegation could exceed the assignment, return the decision to the lead.
 
 **Can that helper judge the patch?** Use its findings for repairs. If the writer can redirect the review or choose which results reach the approver, assign an independent judge outside the writer's control. Have the judge [verify the combined revision](operation.md#protect-the-decision) and report directly to the decision owner. For blind review, also check which peer reports the judge can see.
 
@@ -115,10 +115,10 @@ Share the objective, applicable constraints, exact starting revision, allowed in
 
 ### What should the next round inherit?
 
-**Who needs the correction?** Send an isolated failure and the reviewer's reason directly to one writer. If the failure exposes a gap in the shared criteria, have the decision owner confirm the rule and an independent reviewer check that the judge catches the violation. Give every worker the corrected requirement, including those starting independently.
+**Who needs the correction?** Send an isolated failure and the reviewer's reason directly to one writer. For a gap in shared criteria, [obtain and verify the ruling](operation.md#when-should-the-lead-interrupt-the-rider). Give every affected worker the corrected requirement, including those starting independently.
 
 **Could the explanation bias discovery?** Give a fresh investigator the symptom while withholding the proposed cause. Check the actual starting tree, prompt and shared notes before claiming independence. Rejecting a patch can still leave its author's advice in the next prompt.
 
-**What would justify another try?** Keep the original revision, workload and full verdict. Before discouraging another attempt, have a reviewer check whether the reason for rejection still applies. When a new baseline, changed check or counterexample undermines that reason, the lead retires the advice and updates pending prompts.
+**What would justify another try?** Keep the original revision, workload and full verdict. Before discouraging another attempt, have a reviewer check whether the reason for rejection still applies. Retire obsolete advice and update pending prompts. If the original judgment was unsound, [trace which other decisions depended on it](methods/competitive-implementation.md#when-the-evidence-changes).
 
 See [how prompts can lose a reviewer's reason and why a team revisited a rejected change](research/2026-12-15-inherited-knowledge.md).
