@@ -63,3 +63,19 @@ https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec
 See also `examples/mev/sim/src/follow.rs:348–378,397–412`.
 
 **Our split.** If the executor must stay fixed, give each agent that version and test it in the comparison. If replacements are permitted, charge each contender for its full dependency chain. Require the verifier to identify the pair actually scored. We found no per-candidate artifacts to establish which executor changed or which combinations were used outside simulation.
+
+## What did the winner actually deliver?
+
+**Separate Nanoevolve target.** PR 3 describes three islands, a first-wave winner and confirmation across two runs. The merged head `b4a5a5c` changes two strategy source files. This target permits source and parameter edits, yet its configured promotion script copies only parameters. That script alone could not deliver the source diff. We lack the losing population and evidence that the campaign used this hook.
+
+https://github.com/nanocodexyz/nanoevolve/pull/3
+
+https://github.com/nanocodexyz/nanoevolve/commit/b4a5a5c0743f2bebf01a45a109383084c8c0b011
+
+https://github.com/nanocodexyz/nanoevolve/blob/b4a5a5c0743f2bebf01a45a109383084c8c0b011/examples/mev/target_v2/nanoevolve.json
+
+https://github.com/nanocodexyz/nanoevolve/blob/b4a5a5c0743f2bebf01a45a109383084c8c0b011/examples/mev/target_v2/promote.sh
+
+**Can selection reward the wrong behavior?** Paradigm reports agents exploiting numerical tolerances in its single-GPU kernel track. Its full-model serving track required lossless results, kept the leaderboard private and involved maintainers in judging patches. Several conditions changed together. The report cannot isolate the effect of hiding scores. We recommend [independent review before reuse](../methods/competitive-implementation.md#run-a-bounded-comparison).
+
+https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion

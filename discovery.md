@@ -1,24 +1,28 @@
 # What is worth swarming on?
 
-Ask one investigator for **the first probe worth funding**, the strongest competing use of that budget and the observation that would reverse the choice. If the target and measurements already exist, [decide whether to dispatch](operation.md#choose-the-next-assignment-from-measurements).
+Start with **one decision the evidence could change**. For a broad goal such as simplifying a system, ask one investigator for a consequential cost or failure, its likely cause and the cheapest way to disprove that diagnosis. If you already have a measured target, [choose the next assignment](operation.md#choose-the-next-assignment-from-measurements).
 
 ## Where to look first
 
-Trace a required outcome from a real caller through execution to verification. Look for recurring incidents, retries and workers waiting on the same decision. Confirm that the affected path is reachable on the named revision before assigning repairs. A credible breach of a required guarantee can outweigh many small savings.
+Trace a required outcome from a real caller through execution to verification. Look for repeated work, retries and writers waiting on the same decision. Confirm which path runs on the named revision. A credible breach of a required guarantee can outweigh many small savings.
+
+When the questions can be answered independently, [split the investigation](methods/parallel-investigation.md#dispatch-one-pass). Ask what else the same budget could buy and which observation would reverse the ranking.
 
 ### How does a symptom become a target?
 
-**What grows faster than useful output?** Vary one suspected driver while holding others stable. For example, does the cost follow total volume, item count or concurrent workers? Separate costs that accumulate across attempts from peaks within one attempt. Turn the [observed relationship](research/2026-12-16-swarm-discovery.md#how-does-a-symptom-become-a-target) into a limit competing implementations must meet at the same load. Specify the behavior they must preserve to prevent a win by skipping work.
+**What grows faster than useful output?** Ask a reader to distinguish the effects of volume, item count and concurrent workers. Separate repeated costs from peaks within one attempt. Turn the [observed relationship](research/2026-12-16-swarm-discovery.md#how-does-a-symptom-become-a-target) into a limit candidates must meet at the same load. Name the behavior they must preserve so skipping work earns no credit.
 
 **Can a reference generate assignments?** Turn an [agreed objective into executable milestones](research/2026-12-16-swarm-discovery.md#what-does-a-reference-establish). Identify the last point of agreement and the first observable divergence. Give that divergence to one owner. Use [differential execution](methods/parallel-implementation.md#differential-execution) to expose independent failures. Remeasure after each accepted repair to identify the next assignment.
 
 ### Would removing a mechanism help?
 
-Look for changes that repeatedly force several writers to keep duplicate rules or state in sync. Ask the owner to [show which paths actually run](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer). A run that never needs an optional path says little about whether it can go.
+Look for changes that repeatedly force agents to update several copies of a rule or reconcile duplicate state. Ask which handoffs protect the caller and which exist only to keep the copies in sync.
 
-Ask an independent reader to [find a caller or recovery path that still needs the mechanism](research/2026-12-16-swarm-discovery.md#would-removing-a-mechanism-help). Have a verifier [identify checks that must survive deletion](research/2026-12-16-architecture-discovery.md#which-checks-can-retire-with-the-code). A comparison between two implementations can retire with one of them. A check that each request takes effect once may still matter.
+- **Is the path redundant?** Have its owner [show when it actually runs](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer). A zero count on a workload that never needed the path tells us little.
+- **What would break?** Ask an independent reader to [find a caller or recovery path that still depends on it](research/2026-12-16-swarm-discovery.md#would-removing-a-mechanism-help). Have the verifier [separate checks of the old mechanism from checks of the surviving guarantee](research/2026-12-16-architecture-discovery.md#which-checks-can-retire-with-the-code). A comparison can retire with the old implementation. A check that each request takes effect exactly once may still matter.
+- **Which work would disappear?** Compare removal with cheaper reconciliation. Name a recurring coordination step the change should eliminate. Predict where [work could move instead](research/2026-12-16-architecture-discovery.md#did-the-work-disappear-or-move) so a verifier can [check the result after integration](operation.md#did-the-simplification-remove-work).
 
-Compare removal with making reconciliation cheaper. If the cost [moves to another component](research/2026-12-16-architecture-discovery.md#did-the-work-disappear-or-move), measure both versions on the same history. [Settle shared responsibilities before adding writers](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+If nobody can verify the surviving behavior, assign that observation first. If every edit depends on one new interface, [settle the shared responsibility](methods/parallel-implementation.md#should-the-software-change-before-adding-writers) before splitting the work.
 
 ### Which change would save agents more time?
 
@@ -33,11 +37,11 @@ Use a fixed case if it settles the question. If [a wider sweep could expose dist
 
 ## What earns more investment?
 
-Choose the cheapest probe that distinguishes the leading explanations. Specify the affected case, baseline, minimum useful gain or required behavior, independent check and spending limit.
+Choose the cheapest probe that distinguishes the leading explanations. Name the case, baseline, required behavior or minimum useful gain, independent check and spending limit.
 
-- **Start with one owner** for a single repair or a missing observation every proposal depends on. If the investigator keeps repeating one test, [try a fresh session](coordination.md#keep-the-session-fork-it-or-start-fresh).
-- **Build the evaluator first** when a serious violation can escape or repeated manual review would cost more than building, maintaining and checking it. [Challenge the judge](operation.md#protect-the-decision) before letting it select winners.
-- **Dispatch a wave** when agents can return distinct evidence, independently checkable contributions or competing solutions. [Choose the method](README.md#choose-by-what-comes-back) and [reserve capacity to judge the results](infrastructure.md#can-we-fund-the-next-wave).
-- **Recommend no campaign** if even the best plausible outcome cannot justify setup, trials and review. Name what could change that decision. Return unresolved priorities to the owner.
+- **Stop** if even the best plausible outcome cannot justify setup, trials and review. Record what could change that decision. Return unresolved priorities to the owner.
+- **Keep one owner** for a single repair or a missing observation every proposal needs. If the investigator keeps repeating one test, [try a fresh session](coordination.md#keep-the-session-fork-it-or-start-fresh).
+- **Build the evaluator first** if a serious violation can escape or repeated manual review would cost more than building and maintaining the check. [Challenge the judge](operation.md#protect-the-decision) before letting it select winners.
+- **Fund a wave** if independent work can change the decision. [Choose who should write next](methods/parallel-investigation.md#who-should-write-next) and [budget for verification](infrastructure.md#can-we-fund-the-next-wave). If the next result is a finding or a stronger check, [choose the method by that outcome](README.md#choose-by-what-comes-back).
 
 These choices are [Megaswarm's synthesis](research/2026-12-16-swarm-discovery.md).
