@@ -6,6 +6,8 @@ Choose this when **learning** can be split even if editing cannot. Multiple agen
 
 Synthesis from the review workflows and planning experiments below.
 
+For a proposed redesign, [split the investigation by evidence](../research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm). One reader can check the reference system, another compare options under the project's constraints and a third trace the callers each design must serve. Have the lead reconcile conflicting assumptions before commissioning prototypes.
+
 1. **Define what could change the decision.** For a black-box reference, split probes by independently observable behavior. For a disputed result, one reader can derive the obligation from the contract, another reconstruct the observed execution and another challenge the evaluator. Omit roles that cannot reveal distinct evidence.
 2. **Give each reader its own session and the same pinned scope.** [Choose what readers can see](../coordination.md#what-each-agent-sees) according to whether they should discover an answer independently or cover different inputs together. Keep writes with one owner.
 3. **Require a witness.** Return the claim, exact source or observation, strongest counterexample, what remains unknown and what would distinguish competing explanations. The lead checks the decisive evidence, groups duplicates by cause and preserves dissent. A vote cannot repair missing evidence.
