@@ -2,6 +2,8 @@
 
 Decide whether several coding agents can do better than one on **this assignment**. Get domain rules, permissions and acceptance authority from the target project.
 
+**No assignment yet?** [Find what is worth swarming on](discovery.md) in an unfamiliar project.
+
 Here to extend Megaswarm? Jump to the [research backlog](#research-backlog).
 
 ## Should you swarm?
