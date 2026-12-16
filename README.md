@@ -1,24 +1,17 @@
 # Megaswarm
 
-Would several coding agents outperform one on **this assignment**? Get domain rules, permissions and acceptance authority from the target project.
-
-- **No assignment yet?** [Find work worth funding](discovery.md).
-- **Already running?** [Go to the current result or blocker](#after-dispatch).
-- **Extending Megaswarm?** [Research backlog](#research-backlog).
-
 ## Should you swarm?
 
-What could another agent discover, implement or challenge independently? Who can reconcile the results in time?
-
+- **[Swarm](#choose-by-what-comes-back)** when agents can make independent progress or challenge a consequential decision. Reserve capacity to verify and integrate the result.
 - **Small change, one shared failure or one dependent chain.** Start solo. Probe a reference or restart with a concise handoff. Reconsider if independent failures emerge.
 - **Unclear intent.** Ask the owner. Investigate only what evidence can settle.
 - **Limited compute or review.** If you can judge only one alternative, use one writer. Complementary changes can [share a final review](coordination.md#when-the-evaluator-determines-the-split).
 
+[Identify high-impact work](discovery.md) or [diagnose a running swarm](#after-dispatch).
+
 In [one repository-building study](operation.md#what-the-cost-comparisons-measure), teams using one model throughout gained 1.2–4.7 percentage points on hidden tests at 2.6–3.8× the estimated inference cost when allowed to finish. Solo agents led at $3.
 
 ## Choose by what comes back
-
-Start with one playbook. Each distinguishes our synthesis from team reports and implementations.
 
 - **Findings or plans.** [Investigate in parallel](methods/parallel-investigation.md#dispatch-one-pass) even when edits would collide. Give one writer the findings if repairs are coupled.
 - **Complementary changes.** [Divide ownership and integrate a wave](methods/parallel-implementation.md#run-a-wave). If writers keep blocking each other, [check the architecture](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
@@ -49,19 +42,11 @@ Start with one playbook. Each distinguishes our synthesis from team reports and 
 
 ## Return an execution strategy
 
-Name the decisive constraint, strongest simpler alternative, supporting evidence and its limits. For solo work, say what would justify another agent.
+Use the target project's constraints, permissions and acceptance rules. Name the strongest simpler alternative, supporting evidence and its limits. For solo work, say what would justify another agent.
 
 For a swarm, specify first assignments, prerequisites, permitted edits, handoffs and acceptance authority. Explain what would disqualify the result, what stays blocked without evidence and when to reassign, shrink or stop within time, spend and review limits.
 
-See [evidence and corrections](research/README.md) for the studies and how to update the guidance.
-
-## Research backlog
-
-### Swarm research
-
-See [study instructions](research/follow-ups.md#take-one-item-in-a-fresh-session) and [selection pilot limitations](research/follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks).
-
-- [SW-14 Real assignment with a solo comparison](research/follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) when separately authorized
+See [evidence and corrections](research/README.md) for the original studies, evaluation limits and how to update the guidance.
 
 ## License
 
