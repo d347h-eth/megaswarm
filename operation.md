@@ -33,6 +33,8 @@ Check the [raw observation behind the report](research/2026-12-15-recurring-assi
 
 Record each owner's hypothesis and budget. Confirm gains beyond noise on the accepted revision. Keep the incumbent after rejection until new evidence justifies a retry. Retire resolved assignments and retain regression checks.
 
+**When should a new lead reopen a rejected approach?** Hand over the workload it lost on, the limiting condition and [what would justify another attempt](research/2026-12-16-campaign-leadership.md#which-condition-would-justify-a-new-assignment). If the condition changes, have one investigator repeat that comparison on the current base before restarting the team. Check which code actually runs. A lead can [keep one implementation for further work](research/2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) while leaving it disabled.
+
 ## Should the swarm wake again?
 
 Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for-two-weeks-of-work) for a finite goal. Keep a standing campaign when cases recur or decisions repeatedly wait on external events. Save the case, baseline, evidence, rejected approaches, owner and next event. Let workers stop while they wait. In a [simulation campaign](methods/deterministic-simulation.md#when-should-the-swarm-spend-more), the runner can keep exploring without waking a coding agent for every seed.
