@@ -14,6 +14,12 @@ When the questions can be answered independently, [split the investigation](meth
 
 **Can a reference generate assignments?** Turn an [agreed objective into executable milestones](research/2026-12-16-swarm-discovery.md#what-does-a-reference-establish). Identify the last point of agreement and the first observable divergence. Give that divergence to one owner. Use [differential execution](methods/parallel-implementation.md#differential-execution) to expose independent failures. Remeasure after each accepted repair to identify the next assignment.
 
+### Which findings can become invariants?
+
+Use an issue, design claim, specification or earlier failure to direct exploration. Before using it to reject work, [give readers different questions](research/2026-12-16-invariant-discovery.md#what-should-each-reader-return). One traces who owes what, when and under which assumptions. Another looks for a legitimate history the proposed rule would reject. Require the source and a distinguishing case. Let readers return no rule if the evidence falls short.
+
+Keep disputed claims advisory. Send the distinguishing case to the owner of the rule. Have one reviewer reconcile parallel drafts and [group findings by the protection they need](research/2026-12-16-invariant-discovery.md#how-many-assignments-does-a-defect-ledger-imply). One writer can repair a shared omission while the verifier [checks each distinct obligation](methods/adversarial-verification.md#which-checks-can-decide-the-claim).
+
 ### Would removing a mechanism help?
 
 Look for changes that repeatedly force agents to update several copies of a rule or reconcile duplicate state. Ask which handoffs protect the caller and which exist only to keep the copies in sync.

@@ -25,7 +25,11 @@ If inputs and order both matter, start with a short history that reaches the dec
 
 ### Which checks can decide the claim?
 
-**Invariant testing.** Derive the expected effect from the prior state and operation. Copying the implementation's answer into the model can hide an incorrect transition. A correct final total can hide an invalid intermediate step.
+**Invariant testing.** If agents [propose a rule from project evidence](../discovery.md#which-findings-can-become-invariants), have its owner approve the assumptions before it can block acceptance. Derive expected effects from the prior state and operation. Copying the implementation's answer into the model can hide an incorrect transition. A correct final total can hide an invalid intermediate step.
+
+When a rule governs timing, separate [acting too early from failing to act when required](../research/2026-12-16-invariant-discovery.md#which-claims-deserve-separate-checks). Give the verifier an early action, an omission past the deadline and a legitimate delay. Observe the actual effect. A queue entry can look correct even if no request reaches its recipient.
+
+Keep proposed checks separate from those approved to block acceptance. Before pooling results, compare [the rules each worker actually loaded](../research/2026-12-16-invariant-discovery.md#what-reaches-the-campaign) and which sites each check covered. Two checkouts of the same revision can load different local rules. Recheck affected sites after a shared edit.
 
 For each required behavior, [check what actually ran](../research/2026-12-16-invariant-coverage.md#what-belongs-in-the-denominator). An enabled check may evaluate a subject without making an assertion. Distinguish assertions made (*armed*) from violations reported (*fired*). Even an armed check can skip [the comparison that matters](../research/2026-12-16-verification-synthesis.md#can-the-same-observations-require-different-verdicts). If the setup supplies only one side of a comparison, fix it before spending more on seeds.
 
