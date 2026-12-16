@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-Start with [discovery](../discovery.md) if the project has no assignment yet. For [method selection](../README.md#choose-by-what-comes-back) or [a running swarm](../README.md#after-dispatch), follow the decision in the root guide. The playbooks and the guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) link directly to their evidence. Dated studies preserve historical findings, application advice and operational snapshots.
+[Discovery](../discovery.md) covers how to select a campaign. The root guide covers [method selection](../README.md#choose-by-what-comes-back) and [decisions after dispatch](../README.md#after-dispatch). Each playbook and the guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) link to the studies behind their recommendations.
 
 ## Follow a claim to the original evidence
 

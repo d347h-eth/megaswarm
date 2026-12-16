@@ -1,6 +1,6 @@
 # Did the rider's correction reach the work?
 
-December 15, 2026 · SW-09 · Supports [“Adapt a running swarm”](../operation.md#when-should-the-lead-interrupt-the-rider).
+December 15, 2026 · SW-09 · Supports [when the lead should interrupt the rider](../operation.md#when-should-the-lead-interrupt-the-rider).
 
 **Our synthesis.** Interrupt the human when the swarm needs a decision outside its mandate. Interrupt a worker when waiting would spread the wrong decision or allow an action that would be hard to undo. For isolated patches, the lead can often apply the new rule at review. We inspected source without running either project.
 

@@ -2,7 +2,7 @@
 
 December 16, 2026 · Evidence for [funding the next wave](../infrastructure.md#can-we-fund-the-next-wave).
 
-We traced launch decisions, cost records and retries in the pinned sources. The worked examples are predictions from code. We ran no upstream workloads and verified no provider invoices.
+We traced launch decisions, cost records and retries in the pinned sources. The launch examples are predictions from code. The reservation exercise is our proposal. The [cost comparisons](#what-the-cost-comparisons-measure) use published results. We ran no upstream workloads and verified no provider invoices.
 
 ## Can siblings pass the same spending check?
 
@@ -47,3 +47,37 @@ https://github.com/nanocodexyz/durable-cloudflare/blob/cae0ce9b0c4bd7a2451afeb83
 https://github.com/nanocodexyz/nanocode/tree/7cf552eee843cf9b06a1258b0f3ab511665b9c13
 
 **Client controls.** Clones share a Claude client's admission state. Separately constructed clients have their own. With eight requests awaiting responses, a first HTTP 429 or 529 reduces the limit to four. A retry delay can pause admissions. Accepted requests under load gradually expand the window. The speculative timer starts after admission and a duplicate needs a free slot (`crates/backends/claude/client/src/lib.rs:165–174,2913–2916,2970–2975,3409–3439`, `admission.rs:30–128`, `crates/backends/claude/src/agent/request.rs:608–630`). The Codex client's retry classifier treats exhausted credit as terminal and can retry rate limits (`crates/backends/codex/client/src/transport/api_error.rs:11–49,161–175,264–284`).
+
+## A reservation under contention
+
+**Proposed exercise.** The cap is $40. The planner and workers have spent $12. Outstanding jobs could still cost $8. Reserve $10 for recovery and final checks. That leaves $10 for new work. If a probe needs up to $6 for investigation and $2 for a writer to check the finding, fund one.
+
+Submit two such requests at once through the shared launcher with a mock provider. Only one can reserve the full $8. Its writer's $2 comes from that reservation. Record the outcome before starting either session. Test a lost acknowledgment while the reservation is held. See [how a planner can propose six starts with one left](#when-can-a-wave-exceed-the-limit).
+
+## What the cost comparisons measure
+
+Evidence for [comparing a swarm with one agent](../operation.md#is-the-swarm-helping).
+
+**Repository construction.** Across four comparisons using the same model for solo and team runs, teams finished 1.2–4.7 percentage points ahead on hidden tests at 2.6–3.8× the estimated inference cost. Solo agents led at the $3 checkpoint in all four comparisons.
+
+The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. They reconstructed some snapshots from recorded edits.
+
+On 10 of 30 ProgramBench tasks the gain changed sign across two GPT-5.6 Sol comparisons. Worker reasoning effort also changed on 15 tasks. On harder tasks, prompting one agent to probe the reference recovered much of the gain with GPT-5.6 Sol, with little benefit on the later models. In extended runs, restarting solo sessions from the same code helped early. Of three selected hard cases, the clearest late team advantage at equal cost came on `delta`, chosen in part for its large earlier gain.
+
+https://arxiv.org/html/2611.33893v1 (sections 2–5, tables 3–5, appendices A.2, C and E.1)
+
+**Nanocode, December 4, 2026, preliminary.** The team reports 66.2% with subagents off versus 64.1% stock on 49 common Terminal-Bench CPU tasks with GPT-6.2 Sol at max effort. The reported $1.73 versus $3.18 per pass are figures for the respective runs. The article gives no cost comparison restricted to those 49 tasks. The disabled run had reached 181 of 260 trials.
+
+https://nanocode.xyz/experiments/measuring-the-harness (Subagents and Effort)
+
+We counted 200 passes, 109 failures and one error across 310 distinct task and repeat pairs in the later public Sol run. This is one configuration on 62 tasks. It cannot settle the earlier on/off comparison.
+
+https://github.com/nanocodexyz/nanocode-eval-results/blob/69c8a2938515cecd828bb4acededd970a3b6958d/data/nanoeval/runs/731a3429-nanocode-gpt-6.2-sol/attempts.jsonl
+
+## What activity counts miss
+
+**Unfinished reconciliation.** The Nanocodex recursive harness notes report three zero scores when the lead ran out of time, once with 30 of 31 workers finished. The calibration missed its target and recorded changing source revisions for an unchanged binary. This was long-context classification, with no held-out coding result. Budget for the slowest necessary reply and reconciliation.
+
+https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/THREAD_NOTES.md#L336-L444
+
+**Misleading scale.** Commonware's four nearly simultaneous PRs formed a dependency chain. Sixteen PR descriptions shared one session reference. Neither PR count nor co-author trailers measure parallel agents. See the [session and commit evidence](2026-12-14-commonware.md#assistant-use-parallel-work-and-organizational-practice).

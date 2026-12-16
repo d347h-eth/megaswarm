@@ -1,100 +1,85 @@
 # Choosing swarm infrastructure
 
-**What must the next agent be able to recover, and who else could change it?** Keep the headless CLI if it can still do the work. Change the part that limits [accepted progress](operation.md#is-the-swarm-helping).
+**Which decision is the swarm losing, repeating or waiting on?** Keep the existing CLI while it can still do the work. Change the mechanism responsible for the delay or lost decision.
 
-- **Which work is mine?** The lead or task board decides readiness, ownership and reassignment. [Move live work out of Markdown](#moving-live-work-out-of-markdown) when the launcher needs to query it.
-- **Can another worker start?** [Check what the swarm has already promised to spend](#can-we-fund-the-next-wave).
-- **Where did I stop?** [Reconstruct the worker's context](coordination.md#keep-the-session-fork-it-or-start-fresh) from a handoff or session journal.
-- **What actually ran?** The job record points to the inputs, revision and output. [Test what the controller does with the verdict](#can-we-trust-the-swarm-to-run-unattended) before delegating follow-up actions.
-- **What should the next wave know?** Keep confirmed rules and their rationale in versioned instructions. [Limit what workers inherit](coordination.md#what-should-the-next-round-inherit) from earlier attempts.
+- [Assignment and ownership](#five-stages) belong to the lead or shared task board.
+- [Spending authority](#can-we-fund-the-next-wave) belongs where workers and their delegates can incur costs.
+- [Worker context](coordination.md#keep-the-session-fork-it-or-start-fresh) comes from the brief or session journal. Share [confirmed rules](coordination.md#what-should-the-next-round-inherit) separately.
+- [Execution and acceptance](#can-we-trust-the-swarm-to-run-unattended) need evidence of what ran, the verdict and what the controller allowed next.
 
 ## Five stages
 
-Megaswarm derived these stages from [implementations and campaigns](research/2026-12-16-swarm-infrastructure.md). Skip stages that solve a problem you don't have. A single laptop can need durable sessions. Several build hosts can take orders from one local lead.
+These are [Megaswarm's synthesis](research/2026-12-16-swarm-infrastructure.md). Skip stages that solve a problem you don't have. One local agent can need durable recovery. Several build hosts can take orders from a single dispatcher.
 
 ### 1. Local swarm
 
-**One lead can name every owner and reconcile the results.** Give each writer an isolated checkout. Keep standing rules in Markdown, patches in Git and a short shared record of assignments and evidence. Let workers request interface changes directly. Give one owner responsibility for integrating the combined revision.
+**One lead can reconcile the work.** Give writers isolated checkouts, versioned instructions and one shared record of assignments and evidence. Let owners settle local requests directly and name one integrator for the combined revision.
 
-[Goempo](coordination.md#lead-and-designated-owners) used a local Git origin and directed messages. [Anthropic](coordination.md#self-assignment-from-a-pool-of-ready-work) used Git-synchronized claim files. Two file names described the same defect. If workers keep selecting the same failure, reconcile the underlying cause before automating dispatch. A database can also accept two IDs for one defect.
+If workers duplicate repairs, check whether [separate claims describe the same defect](research/2026-12-16-swarm-topologies.md#claims-and-duplicate-work). Resolve the overlap before automating assignment.
 
 ### 2. Structured local orchestration
 
-**The lead repeatedly reconstructs what is ready or who took it.** [Move open work](#moving-live-work-out-of-markdown) into a record the launcher can query. For a shared queue, claim ready work before paying for a model session. Hand the worker its task and claim, renew while it runs and explicitly release unresolved work. Pass its artifact to a separate acceptance check.
+**The lead keeps reconstructing what is ready.** [Move live assignments](#moving-live-work-out-of-markdown) where the launcher can query blockers and outcomes. If one dispatcher can [recover from an existing tracker and workspaces](research/2026-12-16-swarm-infrastructure.md#what-can-stay-local), use those. A single search controller may need only candidate history and artifact references.
 
-- **One controller chooses candidates.** [Nanoevolve](research/2026-12-16-swarm-infrastructure.md#what-can-stay-local) can prepare a wave, let an external launcher run the agents and ingest results into a file-backed population. A candidate history can be enough.
-- **Workers take the next available task.** Nanocode's [directory board](research/2026-12-16-swarm-infrastructure.md#one-task-protocol-across-machines) adds claims and replies. Its published `nc-board run` example wraps `claude -p` and sets `--on-exit release` to return unresolved claims. The default can mark work done on exit zero.
-- **A tracker already records blockers.** [OpenAI's Symphony spec](research/2026-12-16-swarm-infrastructure.md#what-can-stay-local) keeps workflow policy in Markdown. One dispatcher can recover from the tracker and workspaces without a separate scheduler database.
+For workers taking ready tasks, [claim before starting a model session](research/2026-12-14-git-history.md#3-nanocode-assigns-work-before-spending-inference). Pass the worker its task and claim. Renew while it runs. If the process exits without a verdict, check for surviving jobs before [releasing unresolved work](research/2026-12-16-swarm-infrastructure.md#one-task-protocol-across-machines). Verify the artifact independently.
 
 ### 3. Distributed coordination
 
-**Several launchers could give out the same work.** Route competing claims to one authority or give each dispatcher a disjoint pool. Nanocode's `nc-board` uses `NC_BOARD_DIR` locally or `NC_BOARD_SQL` for a shared PostgreSQL log. [Beads replicas](research/2026-12-16-swarm-infrastructure.md#from-markdown-plans-to-a-queryable-work-queue) can exchange issue history while leases remain local. Check which workers actually compete for the same claim and [capacity limit](research/dst/nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit).
+**Launchers can assign the same work.** Settle competing claims at one authority or partition the work into disjoint pools. [Sharing task history can leave leases local](research/2026-12-16-swarm-infrastructure.md#from-markdown-plans-to-a-queryable-work-queue). Check that [capacity limits cover every claimant](research/dst/nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit) competing for a scarce resource.
 
-**Who must act on a message?** Attach progress, artifact references and follow-up tasks to the assignment. If a correction invalidates the plan, require acknowledgment by the current holder and have the judge check the revised requirement. [Nanocode's board](research/2026-12-16-swarm-infrastructure.md#one-task-protocol-across-machines) can refuse completion with pending steering messages. An ordinary reply is informational. The CLI's default board grants everyone management rights, so keep approval independent.
-
-**Is the shared plan itself contested?** [Cursor](coordination.md#recursive-planners-and-workers) saw stalls with a locked file and unclear ownership without the lock. If every worker must edit one plan, try private assignments and handoffs to a planner before moving that contention into SQL.
-
-**Short of build capacity?** Let one lead dispatch checks to remote hosts. [Nanocode's SSH runner](research/2026-12-15-distributed-execution.md#how-one-nanocode-check-could-run-twice) leases CPUs for simulation jobs. The lead can keep running the agents locally. Budget model sessions, builds, measurement slots and human review [separately](coordination.md#when-the-evaluator-determines-the-split).
+- If writers contend over one shared plan, [delegate private assignments](coordination.md#recursive-planners-and-workers) and let a planner reconcile the results.
+- Attach progress and artifact references to the task. For a [correction that changes acceptance](operation.md#when-should-the-lead-interrupt-the-rider), require acknowledgment and verify the effect. Check who can edit board status before trusting it as evidence of approval.
+- If only builds are scarce, [distribute checks](research/2026-12-15-distributed-execution.md#how-one-nanocode-check-could-run-twice) while keeping assignment local. Allocate model sessions, builds, timed comparisons and review [separately](coordination.md#when-the-evaluator-determines-the-split).
 
 ### 4. Durable agent infrastructure
 
-**A short handoff loses expensive progress.** Persist each session's journal and checkpoints. Nanocode's GateLog supports SQLite, PostgreSQL and Cloudflare Durable Objects. Keep an external record of running jobs, artifacts and verdicts. [Goempo's replays](research/2026-12-15-distributed-execution.md#goempos-surviving-replays-and-a-later-rollback) outlived agents. If a replacement can collect the result from a job ID, start there.
+**Replacing a worker loses expensive progress.** Find out what survives first. If a job ID lets a fresh worker [collect an existing result](research/2026-12-15-distributed-execution.md#goempos-surviving-replays-and-a-later-rollback), keep that ID and its inputs outside the conversation. Persist session journals and checkpoints when a short handoff cannot recover the work.
 
-**What comes back after restart?** [Nanocloud](research/2026-12-16-swarm-infrastructure.md#what-survives-moving-an-agent) can retain child records while cancelling running children. Reconcile original assignments against individual outputs before replacing missing workers. In [one interrupted simulation](research/2026-12-16-swarm-infrastructure.md#what-did-the-cloudflare-swarm-finish), every coordinator finished while expected worker calls were missing. If a remote command may have run, [resolve its effects before retrying](operation.md#claims-interruptions-and-recovery).
+A restored session can [list children that stopped when the parent disconnected](research/2026-12-16-swarm-infrastructure.md#what-survives-moving-an-agent). Reconcile the original assignments against actual jobs and individual outputs. [Resolve uncertain effects](operation.md#claims-interruptions-and-recovery) before retrying.
 
 ### 5. Shared agent platform
 
-**Several operators or recurring campaigns need the same delegation, approval and recovery rules.** Give workflows responsibility for [waking workers when a case can advance](operation.md#should-the-swarm-wake-again), collecting partial results and waiting for decisions across restarts. Keep publication under the [authorized owner's control](coordination.md#where-should-delegation-stop).
-
-[Centaur](research/2026-12-16-swarm-infrastructure.md#who-operates-shared-execution) stores requests and results in PostgreSQL and runs CLI agents in Kubernetes sandboxes. Slack and API clients can reconnect. Its workflow can preserve successful reviews when one reviewer fails. Keep that reviewer's question open. If one operator can already recover the queue and judge every handoff, a launcher may cover the same need.
+**Several campaigns need the same rules across sessions.** Let a [durable workflow](research/2026-12-16-swarm-infrastructure.md#who-operates-shared-execution) schedule named workers, preserve partial results, wait for rulings and [resume a case when its next step is ready](operation.md#should-the-swarm-wake-again). A failed review leaves that reviewer's question open. Keep [publication authority](coordination.md#where-should-delegation-stop) explicit. Stay with a launcher if one lead can already recover the queue and judge every handoff.
 
 ## Can we fund the next wave?
 
-**Our procedure.** Work back from the deadline. Book independent review of the integrated revision and leave the lead time to combine results. Reserve calls and sessions for those steps and for bounded retries. Set an earlier worker cutoff. [Finishing a turn can free a slot without restoring a session allowance](research/2026-12-16-swarm-economics.md#what-does-finishing-a-turn-free).
+1. **Protect completion.** Work back from the deadline. Reserve time, calls, sessions and review capacity for bounded retries, integration and independent verification. Set the worker cutoff earlier. [A free slot can coexist with an exhausted session allowance](research/2026-12-16-swarm-economics.md#what-does-finishing-a-turn-free).
+2. **Price the next start.** Subtract spend, remaining commitments and protected reserves from the cap. Fund only the attempts that fit. Check the size of [automatically proposed waves](research/2026-12-16-swarm-economics.md#when-can-a-wave-exceed-the-limit) before launching them.
+3. **Reserve once.** Check and reserve in one operation across competing launchers. [Child budgets](research/2026-12-16-swarm-economics.md#can-siblings-pass-the-same-spending-check) come out of the parent's reservation. A hard cap requires enforceable bounds on every charging path, including tools and delegates. [Test simultaneous requests](research/2026-12-16-swarm-economics.md#a-reservation-under-contention) that fit separately but exceed the cap together.
+4. **Settle by attempt.** Move reported charges from reserved to spent. Count duplicate receipts once. Keep the balance committed through cancellation or restart until descendants and pending charges are accounted for. Pause new spending if an unknown charge could exhaust the cap. Give every [safe retry](operation.md#claims-interruptions-and-recovery) its own reservation.
 
-**How much is left?** Suppose the cap is $40. The planner and workers have spent $12. Outstanding jobs could still cost $8. Keep $10 for recovery and final checks. That leaves $10 for new work. If each probe needs up to $6 for the investigator and $2 for a writer to check the finding, fund one. Check even an automatically sized wave. [Nanoevolve can propose six starts with one left](research/2026-12-16-swarm-economics.md#when-can-a-wave-exceed-the-limit).
+**Shared quota?** Pace the lead, workers, retries and speculative duplicates together. On [temporary throttling](research/2026-12-16-swarm-economics.md#whose-calls-slow-down), honor the delay, reduce concurrent calls and increase gradually after success. For exhausted credit, wait for a reset or new authorization.
 
-**Who can spend the last $10?** Have one lead or a shared launcher check and reserve the full $8 in one operation before dispatch. [Transfer part of the parent's reservation to each child](research/2026-12-16-swarm-economics.md#can-siblings-pass-the-same-spending-check). Test two simultaneous $8 requests with a mock provider. Only one should succeed. A hard cap requires enforceable bounds wherever agents can incur charges, including through tools and delegates.
-
-**When is money available again?** Match charges to attempt IDs and move those amounts from reserved to spent. Count a repeated receipt once. Keep the unpaid balance reserved through cancellations and restarts until all attempts and descendants are accounted for. If an unknown charge could exhaust a hard cap, pause new spending. Give each [safe retry](operation.md#claims-interruptions-and-recovery) its own reservation within the task's retry limit.
-
-**Who shares the provider quota?** Pace calls across all launchers sharing a request or token limit. Include the lead, automatic retries and speculative duplicates. On [temporary throttling](research/2026-12-16-swarm-economics.md#whose-calls-slow-down), honor the delay, reduce parallel calls and increase gradually after successful requests. If the allowance is exhausted, wait for a reset or new authorization.
-
-**Would another worker change the decision?** Name the distinct evidence it could deliver in time. If review is full, fund verification first. For recurring work, [compare matched waves with and without that worker](operation.md#should-we-keep-a-change-to-the-swarm) at the same cap. Recalculate the reservation before [changing model or reasoning effort](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust).
+**Another worker?** Name the distinct evidence it can deliver in time. If review is full, fund verification first. Recalculate the reservation before [changing model or effort](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust).
 
 ## Can we trust the swarm to run unattended?
 
-**Can the dispatcher enforce the rule?** Start with [a verdict the evaluator can defend](operation.md#protect-the-decision). Script the verdicts so a wrong decision in this exercise can be traced to orchestration. For a live interruption, [locate the original attempt](operation.md#claims-interruptions-and-recovery) instead.
+First [test the evaluator](operation.md#protect-the-decision). Then separate two decisions.
 
-In our proposed exercise two reviews must clear a parser change before a full archive replay. Review A covers new files and B covers compatibility with old ones. Use the real dispatcher, journal and collector on disposable data. Allow $1 per start with a $3 review cap. Check the dispatcher's records against an independent observer's log of starts, charges and requests to a fake replay service.
+**Will the controller enforce a known verdict?** Use the real dispatcher, journal and collector on disposable work. Script the verdicts. Independently record launches, charges and downstream actions.
 
-1. **Lose B's launch reply and restart the dispatcher.** Try [both outcomes](research/2026-12-16-swarm-qualification.md#did-the-worker-start). Recover a surviving worker or establish that B never started and launch it. Either way expect $2 even if a receipt arrives twice. If B's fate stays unknown, hold its reservation and pause the retry. If B ran, failed and needed one paid retry, expect $3 and refuse another start.
-2. **Watch the next job.** Two approvals on the target revision should start one replay of that revision. Repeat with B's approval withheld. Send a second copy of A's, then a pass from B's former owner after takeover. [A complete count can hide missing work](research/2026-12-16-swarm-qualification.md#which-workers-finished). B must remain unresolved. A rejection from the new owner must block replay.
+- [Lose the launch reply](research/2026-12-16-swarm-qualification.md#did-the-worker-start) and restart the dispatcher. Try a surviving worker and a request that never started. Recover the survivor or launch the missing worker. If the outcome stays unknown, hold its reservation and pause the retry.
+- Withhold a required approval. Deliver duplicate, obsolete and superseded replies. [Match identities and revisions](research/2026-12-16-swarm-qualification.md#which-workers-finished) before counting success. A required rejection must block the action. All current approvals together should trigger it once.
+- Force a paid retry and a duplicate receipt. Check both the cumulative charge and refusal of a start beyond the cap. Keep dispatch under a lead until the [rehearsal](research/2026-12-16-swarm-qualification.md#testing-the-handoff-with-two-reviewers) passes on the intended host.
 
-If either check fails, keep dispatch under a lead until the repair passes the same exercise on the intended host. A pass supports automating the tested handoff within the project's permissions. It leaves the reviewers' judgment untested.
-
-**Would we pay for two reviewers?** In a separate comparison, give [fresh agents past changes](research/2026-12-16-swarm-qualification.md#what-can-real-reviewers-settle) including a clean one and one that silently dropped a field when reading old files. Keep later fixes and the independent judge's fixtures private. Compare the pair with one reviewer assigned both questions [at equal total spend](operation.md#is-the-swarm-helping), including coordination and retries. Have the judge check missed defects and false alarms in both the reviews and the resulting launch decisions.
-
-A missed blocker rules out unattended approval. If B found the field loss and the lead cleared the change anyway, repair the handoff and replay B's report. [A tie on easy cases](research/2026-12-16-swarm-qualification.md#could-the-benchmark-distinguish-the-policies) gives little reason to expand. If only format changes benefit from a second reviewer, try that narrower rule on unseen patches, including one that breaks old files without changing the format.
+**Does delegation improve judgment?** Give [fresh reviewers](research/2026-12-16-swarm-qualification.md#what-can-real-reviewers-settle) known failures and clean changes. Withhold later fixes and the independent judge's cases. Compare with [one reviewer at equal total spend](operation.md#is-the-swarm-helping). Trace missed defects and false alarms through the final action. A missed blocker rules out unattended approval. A [tie on easy cases](research/2026-12-16-swarm-qualification.md#could-the-benchmark-distinguish-the-policies) gives little reason to expand. Confirm any narrower use on unseen work.
 
 ## Moving live work out of Markdown
 
-**Our procedure for changing the task record.** The [Beads history](research/2026-12-16-swarm-infrastructure.md#from-markdown-plans-to-a-queryable-work-queue) shows two separate changes. Agents first went from reading plans to querying dependencies. Later the project changed the storage backend. In Nanocode, selecting PostgreSQL opens a board there without copying the directory board.
+Separate [making assignments queryable](research/2026-12-16-swarm-infrastructure.md#from-markdown-plans-to-a-queryable-work-queue) from [switching the storage backend](research/2026-12-16-swarm-infrastructure.md#one-task-protocol-across-machines). Verify which records actually transfer.
 
-1. **Pick one wave.** Keep instructions and design rationale in version control. Give each open assignment a stable ID. Preserve blockers, routing labels, owners, pending decisions and references to each attempt's evidence. Keep [private findings](coordination.md#what-each-agent-sees) out of a board visible to competitors.
-2. **Pause dispatch for that wave.** Let active claims finish or account for each surviving job and its writer. Retire the old launcher's authority. Transfer unresolved work to the new board, leaving the old record readable.
-3. **Compare decisions.** Can the same workers claim the same ready tasks? Suppose integration requires an accepted patch and a separate review. With the writer done and review pending, integration must stay blocked. Losing one dependency or routing label can change the answer even if every task transferred.
-4. **Check ownership before resuming.** Where launchers compete, have two request one disposable task. Interrupt the winner, reassign and [test how the collector handles the late reply](#can-we-trust-the-swarm-to-run-unattended). If a stale worker can overwrite the result, keep one lead in charge of applying isolated outputs.
+1. Choose one wave. Preserve assignment IDs, blockers, routing labels, owners, pending decisions and references to each attempt's evidence. Keep instructions in version control and [private findings](coordination.md#what-each-agent-sees) out of competitors' view.
+2. Pause dispatch. Account for active claims, jobs and writers. Retire the old launcher's authority before the new one assigns anything. Leave the old record readable.
+3. Compare which workers can claim which tasks. Withhold a required approval in a disposable copy and verify integration stays blocked. Matching task counts can hide lost dependencies.
+4. Test [takeover and late replies](#can-we-trust-the-swarm-to-run-unattended). If a stale worker can overwrite a result, keep one lead in charge of applying isolated outputs.
 
 ## Where should agents run?
 
-Hosting is a separate choice at every stage. Follow the scarce resource and the required isolation.
-
-- **Local or self-hosted.** Keep execution near shared inputs when moving them costs more than parallel work saves. Centaur can run on local k3s. A team operating the platform can still delegate database operations to a managed provider.
-- **Cloud sandboxes.** When overlapping writers each need a full environment, [Ramp's Inspect](research/2026-12-16-swarm-infrastructure.md#who-operates-shared-execution) illustrates starting separate sessions from prepared snapshots. Confirm the actual starting revision. A queue routing messages to sessions cannot prevent two sessions taking the same assignment.
-- **Cloud workers with durable sessions.** For agents that spend much of a turn waiting on a model, Nanocode describes stateless Workers running the harness and a Durable Object storing each session. [Test how the parent collects replies](research/2026-12-16-swarm-infrastructure.md#what-did-the-cloudflare-swarm-finish) under memory and provider limits.
-- **Hybrid.** Nanocode describes editing in a virtual filesystem and waking a remote machine for native tools. [It calls these machines Hands](research/2026-12-16-swarm-infrastructure.md#what-survives-moving-an-agent). Verify the destination's revision and uncommitted edits. Check for shared writes even with separate sessions. Nanocloud sessions using the same hosted Hand share a workspace.
+- **Local or self-hosted.** Keep workers near shared inputs when moving them costs more than the parallel work saves. [Hosting the workflow](research/2026-12-16-swarm-infrastructure.md#who-operates-shared-execution) still leaves a choice of who operates the database.
+- **Cloud sandboxes.** Use separate environments for concurrent writers. Confirm the starting revision and claim ownership separately. Routing messages to sessions does not prevent duplicate assignments.
+- **Cloud workers with durable sessions.** When agents spend much of each turn waiting on a model, persist state between calls and release idle compute. [Test the parent's memory and request load](research/2026-12-16-swarm-infrastructure.md#what-did-the-cloudflare-swarm-finish) as replies accumulate.
+- **Hybrid.** Reserve remote machines for native tools. Check the destination's revision, local edits and writable directories. [Different sessions may share a workspace](research/2026-12-16-swarm-infrastructure.md#what-survives-moving-an-agent).
 
 ## Is the change worth keeping?
 
-Compare similar waves under the [same budget and judge](operation.md#should-we-keep-a-change-to-the-swarm). Count duplicate starts, lost assignments and repeated calls after recovery. Include hosting costs, operator time and waiting for verification alongside accepted results. If the parent stalls collecting replies, [wait on fewer IDs at once](research/2026-12-16-swarm-infrastructure.md#what-did-the-cloudflare-swarm-finish) before adding workers. If the judge is already saturated, [reduce dispatch](operation.md#the-evaluator-or-reviewer-cannot-keep-up).
+Compare similar waves under the [same budget and judge](operation.md#should-we-keep-a-change-to-the-swarm). Count duplicate starts, lost assignments and repeated calls after recovery. Include hosting costs, operator time and verification delays alongside accepted results. If the parent stalls collecting replies, try waiting on fewer IDs at once. If the judge is saturated, [reduce dispatch](operation.md#the-evaluator-or-reviewer-cannot-keep-up).
