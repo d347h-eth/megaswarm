@@ -1,6 +1,6 @@
 # Operating a swarm
 
-The **lead** coordinates the agents. The **rider** is the human directing the effort. The project sets acceptance and publication authority. Use these decisions to launch a wave, judge its results or [adapt a running swarm](#adapt-a-running-swarm). The guidance is Megaswarm's synthesis.
+The **lead** coordinates the agents and [intervenes when progress stalls](#when-to-intervene). The **rider** is the human directing the effort. The project sets acceptance and publication authority. The guidance is Megaswarm's synthesis.
 
 ## Assignments and handoffs
 
@@ -43,7 +43,7 @@ Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for
 
 **Are agents creating their own work?** Limit automatic review and repair rounds. At the limit, [pause both sides](research/2026-12-16-autonomous-campaigns.md#when-review-keeps-restarting) and escalate unresolved findings. Before reverting a rejected change, retire queued attempts and [check for surviving workers](#claims-interruptions-and-recovery) that could restore it.
 
-## Adapt a running swarm
+## When to intervene
 
 ### Which work deserves the rider's attention?
 

@@ -2,9 +2,11 @@
 
 ## Should you swarm?
 
-**Stay solo** when agents would duplicate work or share one blocker. **Swarm** for independent progress or independent judgment. Reserve capacity for verification and integration.
+**Swarm** when agents can test competing hypotheses, deliver independently verifiable changes or challenge a consequential assumption. Reserve time to check and integrate their work.
 
-[Find high-impact work](discovery.md) if the assignment is open. [Adapt a running swarm](#after-dispatch) if work is underway.
+**Stay solo** while every path depends on the same missing observation or decision. If you can verify only one alternative, [use one writer](coordination.md#when-the-evaluator-determines-the-split).
+
+[Find bottlenecks and verification gaps worth targeting](discovery.md) · [Resolve blockers and decide when to stop](#after-dispatch)
 
 ## Choose by what comes back
 
@@ -23,13 +25,13 @@
 
 ## After dispatch
 
-- Writers keep blocking each other. [Test whether an architectural change would free them](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
+- Writers keep blocking each other. [Identify the shared dependency](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 - A worker disappears. [Locate surviving work before retrying](operation.md#claims-interruptions-and-recovery).
 - An agent repeats one approach or loses context. [Decide whether to resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
 - Evidence proves unreliable. [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).
 - Results arrive. [Verify the combined result](operation.md#is-the-result-ready-for-acceptance) and [compare accepted progress with solo work](operation.md#is-the-swarm-helping).
-- Work recurs. [Decide which events warrant another worker](operation.md#should-the-swarm-wake-again).
+- A wave ends. [Choose the next step or stop](operation.md#choose-the-next-assignment-from-measurements). For recurring work, [decide which events warrant another worker](operation.md#should-the-swarm-wake-again).
 
 ## Return an execution strategy
 
