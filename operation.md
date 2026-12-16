@@ -58,6 +58,16 @@ Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for
 
 ## When to intervene
 
+### Where did progress stop?
+
+Pick one decision that is waiting on a contribution. Compare that attempt with one that reached acceptance. Follow the same task, revision and result through the first point where the paths differ.
+
+- **No result visible.** [Check the individual worker and the collector](research/2026-12-16-swarm-diagnosis.md#did-the-worker-finish-without-reaching-the-lead) before retrying. A parent can omit child events or wait for the entire batch. Compare each completion time with [when the observer last looked](research/2026-12-16-swarm-diagnosis.md#is-the-observer-falling-behind).
+- **All slots busy.** Find out [what holds each slot](research/2026-12-16-swarm-diagnosis.md#what-is-delaying-the-next-launch). A writer may have finished while review or publication delays the next start. Compare active attempts for duplicate work before buying capacity.
+- **Plenty of reviews, little accepted progress.** [Match a check to the returned change](research/2026-12-16-swarm-diagnosis.md#is-the-lead-actually-checking-the-work). Did it exercise the affected interaction on that revision? If changes are waiting on that check, free review capacity. If it passes while [the handoff still fails](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work), give one investigator the failing pair and repair the check.
+
+Change one constraint where possible. Verify that the blocked contribution now reaches its owner and still passes after the next integration.
+
 ### Which work deserves the rider's attention?
 
 **Which gains are worth keeping?** Group proposals by the outcome users experience. Show a before-and-after trace and [the cost of keeping the change](research/2026-12-16-swarm-rider.md#which-gains-were-worth-keeping). If two efforts accelerate the same step, measure what the second adds with the first in place.

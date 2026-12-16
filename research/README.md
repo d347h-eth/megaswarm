@@ -43,6 +43,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
 - [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
+- [Zhang et al. on checking cross-agent dependencies](https://arxiv.org/html/2609.32662v1) ([AsynCodeBench](https://github.com/KaituoZhang/AsynCodeBench))
 
 ## Using the studies
 
