@@ -17,9 +17,7 @@ Take two proposed assignments. If one worker paused, what could the other still 
 
 **One check serves many workers.** Allocate model sessions, builds, scarce evaluation slots and reviewer time separately. TempoLang distributes independent mutation cases, yet its optimization target serializes measurements sharing a run directory. Bun distributed saved compiler diagnostics by crate. Where cases can run independently, enumerate them first and reconcile every verdict. Where concurrent checks interfere, share a result from one revision or schedule comparisons in turn. Cap new assignments at what can be judged. See `research/2026-12-14-git-history.md` §§1–2 and “Repeating a change at scale” in `methods/parallel-implementation.md`.
 
-**When does a worker need a build host?** Nanocode describes editing in a virtual filesystem and waking a remote machine for native tools. If build slots are scarce, let agents prepare patches independently and reserve a slot only for the native check. Before combining a remote test with a review, verify that both saw the same revision and local edits.
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/README.md#L84-L101
+**When does a worker need a build host?** If slots are scarce, let agents prepare patches independently and [reserve a remote machine for the native check](infrastructure.md#where-should-agents-run). Before combining its result with a review, verify that both saw the same revision and local edits.
 
 **A verdict creates the next assignment.** Give the responsible worker the smallest distinguishing observation and the revision that produced it. A missing verdict calls for recovering the attempt. An unreached prerequisite calls for changing the setup. An observed violation calls for a repair. Keep the original case with the independent judge so a worker cannot gain credit by weakening it. See “Turn evidence into assignments” in `methods/adversarial-verification.md`.
 
@@ -39,7 +37,7 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 Use this when many independent failures are already visible and workers can recognize which one to take next. Workers choose and claim work as they become available. Have a shared check decide which failures still reproduce after integration. The cost shifts to keeping claims distinct, current and recoverable. Keep one owner for a disputed dependency.
 
-If workers share one scarce resource, [check which claims compete for it](research/dst/nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit). A limit of one per partition lets two partitions grant two claims.
+If several machines can assign work, [decide where claims are settled](infrastructure.md#3-distributed-coordination). If workers share one scarce resource, [check which claims compete for it](research/dst/nanocode.md#dst-39--partitioned-claims-and-renewal-under-a-capacity-limit). A limit of one per partition lets two partitions grant two claims.
 
 Anthropic reports that compiler agents chose their own tasks, claimed them through files synchronized by Git and merged other workers' changes. This worked across many failing tests. Sixteen agents converged on the same Linux build failure when it became the only obstacle. The report provides scale (nearly 2,000 sessions, just under $20,000) but no solo control or evidence of automated readiness checks.
 

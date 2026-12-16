@@ -35,6 +35,8 @@ Read **one** guide for the next result. The playbooks are Megaswarm's synthesis.
 
 Use `coordination.md` to split work, compare Goempo's designated owners with Cursor's recursive planners and other topologies, decide [where delegation should stop](coordination.md#where-should-delegation-stop) and choose what each agent sees.
 
+**What infrastructure does this swarm need?** [Choose among five stages](infrastructure.md) from local CLI agents to a shared platform. Decide [when to move work out of Markdown](infrastructure.md#moving-live-work-out-of-markdown), what must survive a restart and [where to run workers](infrastructure.md#where-should-agents-run).
+
 **Combine methods where the handoff is clear.** Parallel investigators can supply one writer with verified findings. One owner can run a competition and return a winning patch for integration. Independent reviewers can challenge each group's work, as in Bun. A calibrated critic can guide revisions. Adversarial verification can challenge the judge before selection or the combined result afterward.
 
 [Check what the evaluator can accept](operation.md#protect-the-decision) before dispatch. For recurring work, [decide whether a measurement warrants another assignment](operation.md#choose-the-next-assignment-from-measurements).

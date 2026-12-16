@@ -1,6 +1,6 @@
 # Evidence and corrections
 
-For current selection and end-to-end playbooks start with the repository's root `README.md`. Each playbook in `methods/` presents an adaptation alongside its supporting evidence. New evidence also lives in `coordination.md` and `operation.md`. The dated studies preserve historical findings, application advice and operational snapshots.
+For current selection and end-to-end playbooks start with the repository's root `README.md`. Each playbook in `methods/` presents an adaptation alongside its supporting evidence. The guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) cover decisions shared across methods. The dated studies preserve historical findings, application advice and operational snapshots.
 
 ## Follow a claim to the original evidence
 
@@ -10,6 +10,7 @@ For current selection and end-to-end playbooks start with the repository's root 
 - `research/2026-12-14-repository-evidence.md` reconstructs a worker handoff and four optimization decisions from public measurements. Its open Git questions led to the next study.
 - `research/2026-12-14-git-history.md` supersedes the initial access limits and resolves specific workflow questions. Use §§1–2 for TempoLang's target and December 2 policy change, §§3–4 for task claims and Goempo's measured revisions, §§5–7 for integration boundaries and Centaur's batch implementation.
 - `research/2026-12-14-commonware.md` separates merged code, research-branch changes and draft prototypes. The accompanying `research/evidence/2026-12-14-commonware.json` retains the sampling boundaries, revisions and measurements.
+- [Swarm infrastructure](2026-12-16-swarm-infrastructure.md) traces changes in how agents share tasks and recover sessions. It separates live cloud runs, simulated interruptions and supported deployment options.
 
 ### Deterministic simulation testing for coding swarms
 
