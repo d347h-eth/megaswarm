@@ -2,7 +2,7 @@
 
 ## Should you swarm?
 
-**Swarm** when agents can test competing hypotheses, deliver independently verifiable changes or challenge a consequential assumption. Reserve time to check and integrate their work.
+**Swarm** when agents can test competing hypotheses, deliver independently verifiable changes or challenge a consequential assumption.
 
 **Stay solo** while every path depends on the same missing observation or decision. If you can verify only one alternative, [use one writer](coordination.md#when-the-evaluator-determines-the-split).
 
