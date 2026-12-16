@@ -6,6 +6,8 @@ This is Megaswarm's synthesis. The upload example is hypothetical. The [implemen
 
 ## Would a fixed case settle the question?
 
+If the unknown is which sequence of completed calls reaches a state, try [stateful property-based testing](../research/2026-12-16-stateful-properties.md#which-histories-justify-another-agent). Give explorers distinct histories and require the verifier to witness the target transition. Add scheduling control when outcomes also depend on the order of pending work.
+
 Find the promise in the project's contract, follow a real caller through the decision and identify who can observe a violation. Agree with the owner on allowed faults, what survives each one and when the obligation begins. A failure outside those assumptions can raise a new question. Keep it separate from grounds for rejection.
 
 **Suppose a build service accepts an upload under a new immutable key.** Whenever status says `ready`, a fresh client must immediately be able to fetch the submitted bytes. Once faults stop and a refresh reads those bytes from the store, the next status query must say `ready`. A crash can lose outgoing work after a local commit. The store can acknowledge a write before readers see it.
