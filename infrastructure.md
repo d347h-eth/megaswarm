@@ -62,6 +62,19 @@ Megaswarm derived these stages from [implementations and campaigns](research/202
 
 **Would another worker change the decision?** Name the distinct evidence it could deliver in time. If review is full, fund verification first. For recurring work, [compare matched waves with and without that worker](operation.md#should-we-keep-a-change-to-the-swarm) at the same cap. Keep the extra worker if it reliably improves the accepted result, catches missed blockers or saves time through acceptance, including rework and review. Recalculate the reservation before [changing model or reasoning effort](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust).
 
+## Can we trust the swarm to run unattended?
+
+**Can the dispatcher enforce the rule?** In our proposed exercise two reviews must clear a parser change before a full archive replay. Review A covers new files and B covers compatibility with old ones. Use the real dispatcher, journal and collector on disposable data. Script the reviewers at $1 per start with a $3 review cap. Check the dispatcher's records against an independent observer's log of starts, charges and requests to a fake replay service.
+
+1. **Lose B's launch reply and restart the dispatcher.** Try [both outcomes](research/2026-12-16-swarm-qualification.md#did-the-worker-start). Recover a surviving worker or establish that B never started and launch it. Either way expect $2 even if a receipt arrives twice. If B's fate stays unknown, hold its reservation and pause the retry. If B ran, failed and needed one paid retry, expect $3 and refuse another start.
+2. **Watch the next job.** Two approvals on the target revision should start one replay of that revision. Repeat with B's approval withheld. Send a second copy of A's, then a pass from B's former owner after takeover. [A complete count can hide missing work](research/2026-12-16-swarm-qualification.md#which-workers-finished). B must remain unresolved. A rejection from the new owner must block replay.
+
+If either check fails, keep dispatch under a lead until the repair passes the same exercise on the intended host.
+
+**Would we pay for two reviewers?** In a separate comparison, give [fresh agents past changes](research/2026-12-16-swarm-qualification.md#what-can-real-reviewers-settle) including a clean one and one that silently dropped a field when reading old files. Keep later fixes and the independent judge's fixtures private. Compare the pair with one reviewer assigned both questions [at equal total spend](operation.md#is-the-swarm-helping), including coordination and retries. Have the judge check missed defects and false alarms in both the reviews and the resulting launch decisions.
+
+A missed blocker rules out unattended approval. If B found the field loss and the lead cleared the change anyway, repair the handoff and replay B's report. [A tie on easy cases](research/2026-12-16-swarm-qualification.md#could-the-benchmark-distinguish-the-policies) gives little reason to expand. If only format changes benefit from a second reviewer, try that narrower rule on unseen patches, including one that breaks old files without changing the format.
+
 ## Moving live work out of Markdown
 
 **Our procedure for changing the task record.** The [Beads history](research/2026-12-16-swarm-infrastructure.md#from-markdown-plans-to-a-queryable-work-queue) shows two separate changes. Agents first went from reading plans to querying dependencies. Later the project changed the storage backend. In Nanocode, selecting PostgreSQL opens a board there without copying the directory board.
