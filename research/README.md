@@ -16,11 +16,9 @@ Start with [discovery](../discovery.md) if the project has no assignment yet. Fo
 
 Use the [framework guide](../methods/deterministic-simulation.md) to design a project-specific simulator. The [comparison](dst/synthesis.md) explains which choices transfer across projects. The [study index](dst/README.md) links each question to its evidence and source revision.
 
-## Optional application
+## Historical application
 
-The original study from §11 onward concerns ArtGod. Its owner built the QEMU workbench ad hoc with Codex/Astra before the Megaswarm research. Keep ArtGod outside the DST studies, comparisons and synthesis.
-
-The portable study substitutes `$HOME` for local paths and omits the chat client's memory footer. The verbatim response remains locally in the Git-ignored `archive/2026-12-14-swarm-riding.md`.
+The December 14 notes use ArtGod as an application example. The [original study](2026-12-14-swarm-riding.md) includes project-specific observations and prompts from §11 onward. Paths refer to the original environment. The QEMU workbench predates Megaswarm and is excluded from the DST comparison. No part of that project is required to use the guides.
 
 ## Retrieval check on December 14, 2026
 
@@ -81,8 +79,6 @@ Change the shortest relevant guide when new evidence changes a swarm decision. P
 
 Revisit on changes to the controller, model, evaluator or integration policy, or when a fresh agent misapplies the guidance. Try a new read-only assignment without the author's context and require a source-backed choice against one agent. Retain only findings that change swarm selection or operation. Add a dated investigation only if the evidence needed to audit the decision would overwhelm its guide.
 
-## Deferred follow-up candidates
+## Study outcomes and remaining question
 
-The [root backlog](../README.md#research-backlog) links to every open item. Start with [swarm research and follow-up checks](follow-ups.md) for gaps in the current guides and questions requiring stronger evidence.
-
-The [three SW-16 pilots](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) tested recommendations. [SW-14](follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) would compare accepted work and cost on a separately authorized assignment.
+The [swarm studies](follow-ups.md) link each completed investigation to the guidance it informed. The [selection pilots](follow-ups.md#sw-16--further-adversarial-retrieval-and-selection-checks) tested recommendations. [SW-14](follow-ups.md#sw-14--a-real-assignment-with-a-solo-comparison) remains deferred. It would compare accepted work and cost on a real assignment.
