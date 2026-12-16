@@ -30,7 +30,7 @@ Ask which writers would still have to coordinate on the same follow-up edit. Tra
 
 ## Choose the next assignment from measurements
 
-Check the [raw observation behind the report](research/2026-12-15-recurring-assignments.md) on the named revision. Establish which code ran, what reached the consumer and which constraint still limits the outcome. Retire resolved assignments and keep the regression checks.
+Check the [raw observation behind the report](research/2026-12-15-recurring-assignments.md) on the named revision. Establish which code ran, what reached the consumer and which constraint still limits the outcome. Retire resolved assignments and keep the regression checks. [Recheck which workers can proceed](coordination.md#which-work-is-ready-now) before releasing another batch.
 
 - **Missing prerequisite or suspect measurement.** Give one owner the setup or reporting failure. Hold dependent repairs. If a bad verdict already guided work, [trace what it influenced](methods/competitive-implementation.md#when-the-evidence-changes).
 - **Required behavior failed.** Give the smallest reproducible violation to the responsible writer. Keep the original with the independent judge. Have one investigator distinguish shared causes before [splitting repairs](coordination.md#decompose-the-assignment).

@@ -22,6 +22,16 @@ Split by what workers can establish independently. Two readers can study the sam
 
 **One final review is available.** Use one writer if only one competing alternative can be judged. Complementary work can share a review when each owner checks their part and the reviewer can verify the [combined revision](methods/parallel-implementation.md#when-the-base-moves).
 
+### Which work is ready now?
+
+After each result, [check dependencies again](research/2026-12-16-dynamic-scheduling.md#how-many-workers-could-make-progress-now), including prerequisites outside the batch. Release independent work as its inputs pass verification. Retire tasks the result made obsolete. If each writer needs the others' unfinished work, [give one owner the shared decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work). Split again when each writer can demonstrate its part.
+
+**Which task gets the next slot?** If a prerequisite failed, decide whether to retry it or withdraw its dependents. [Changing priority](research/2026-12-16-dynamic-scheduling.md#what-can-changing-priority-fix) can help ready work fit a shared limit. Reserve capacity for a task that unblocks several others, even if cheaper tasks keep arriving.
+
+**Can an idle worker take it?** The dispatcher may count a worker [still assigned to its previous task](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent). Confirm a claim and receipt of the new brief before counting work as underway.
+
+If an agent can [explore ahead of a milestone](research/2026-12-16-dynamic-scheduling.md#when-can-work-move-ahead-of-the-milestone), agree on the input and budget. Keep the milestone open until its required comparison passes.
+
 ## Choose a topology
 
 Choose who assigns work, who resolves disagreements and who can accept the combined result. Mix topologies where the handoff is clear. A [designated owner](#lead-and-designated-owners) can distribute independent failures from a shared queue while the lead retains the integration decision.

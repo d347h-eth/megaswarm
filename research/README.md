@@ -42,6 +42,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Samway et al. on scaling inference with coding teams](https://arxiv.org/html/2610.17471v1) and [Lyu, Yin and Zhang on parallel subagents](https://arxiv.org/html/2611.33893v1) ([study code](https://github.com/cogito233/subagent-study))
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
+- [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
 - [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
 
 ## Using the studies
