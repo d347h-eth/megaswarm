@@ -73,7 +73,9 @@ Keep the accepted cases, comparisons, observations and verdict outside candidate
 - **Wrong alarm or escaped defect?** Have the verifier [challenge the protection](adversarial-verification.md#would-the-protection-reject-the-wrong-behavior). [Commonware's checker](../research/dst/commonware.md#dst-27--commonwares-false-stall-and-planted-stall) could count a delivery during its own queries and then wait for another.
 - **Confirmed violation without a planted defect?** Give one writer the failure and limit edits to the affected implementation. Shorten the history only if [both sizes replay the same disagreement](../research/dst/nanorust.md#what-must-survive-reduction) on the required implementations. Keep the original.
 
-**Can a second investigator finish independently?** One could look for lost dispatch across restarts while another tests early status after successful storage. Give each a separate setup, a fixed budget and the same protected read check. If both need the same missing observation, fund that first. Merge duplicate failures. Split repairs only when each has its own reproducer and the lead can review both.
+**Can a second investigator finish independently?** Suppose the corpus records `ready` and a successful read after a retry. Could a client read the bytes immediately? Give one owner the missing observation first. Have the verifier enforce the invariant on replay by reading through a fresh client at every `ready`. That settles the new execution only.
+
+If both explanations remain plausible, [split the investigation](adversarial-verification.md#run-a-verification-wave). One explorer seeds a fuzzer with the upload and varies restarts and retries to find a committed upload that was never sent. Another holds the requests fixed and varies when a stored object becomes visible relative to the reply and status query. Give each a budget and the same protected read check. Have the verifier distinguish missing dispatch from acknowledged but hidden bytes before assigning repairs. Merge duplicate failures.
 
 ## When should the swarm spend more?
 

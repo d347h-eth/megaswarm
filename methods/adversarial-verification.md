@@ -1,16 +1,41 @@
 # Adversarial verification and continuous discovery
 
-Use agents to find **which claims can be broken** or **which protections would miss a break**. Split by property, history or plausible defect class. Several agents waiting for one unreproducible trace will rarely help. First establish a replayable witness, controllable setup or independent observations that can settle the dispute.
+Use agents to **find counterexamples** or **expose gaps in the checks**. Start with one required behavior, when it must hold and what would disprove it. Split the investigation when workers can test distinct explanations or independently challenge a verdict.
 
 ## Turn evidence into assignments
 
-Pick the uncertainty that blocks the next decision. Withholding an event tests whether the [agent-generated setup](#did-the-agent-produce-the-intended-state) depends on it. Reinstating a defect tests whether the [detector rejects it](#would-the-protection-reject-the-wrong-behavior). When both are uncertain, qualify the history first, then give the accepted case to the worker challenging the detector. A trusted runner can perform the independent check in either campaign. For a fixed specification, [check what a proof can settle](#when-can-a-proof-settle-acceptance).
+Choose what to vary separately from how to judge the result. A recorded history can seed a fuzzer. A deterministic simulator can run the generated operations under different schedules. An independent verifier can check an invariant after each step and compare selected effects with a reference. Use only the parts needed to settle the claim. This is [Megaswarm's synthesis of the evidence](../research/2026-12-16-verification-synthesis.md).
 
-**Did the invariant test the disputed step?** A final total can be correct after an invalid intermediate step. [Check what the invariant could actually reject](../research/2026-12-16-invariant-coverage.md#who-gets-the-next-case). Give an unreached trigger to the scenario author, a missing observation to the harness owner and a false verdict to the verifier.
+### Which histories are worth exploring?
 
-## What should the swarm simulate?
+- **A known failure.** Replay the original on the affected build. If the verifier can already reproduce a violation and identify the responsible decision, give it to one repair owner.
+- **A workload to preserve.** Use [corpus replay](../research/2026-12-16-corpus-replay.md#what-is-worth-capturing-once) for repeated comparisons. Check that capture and conversion retain the state the candidate and the verifier need. Restoring reference state between calls lets the verifier [judge individual calls](../research/2026-12-16-verification-synthesis.md#can-a-replay-settle-one-claim-and-leave-another-open). Require the candidate to produce its own history for a claim about cumulative behavior.
+- **An unknown sequence of operations.** Use [stateful property-based testing](../research/2026-12-16-stateful-properties.md#which-histories-justify-another-agent). Give explorers different ways to reach the target. Record which operations succeeded, were rejected or were skipped. A long sequence can end before the disputed transition ever happens.
+- **Many possible inputs.** Use [coverage-guided fuzzing](../research/2026-12-16-coverage-guided-fuzzing.md#what-does-the-runner-reward) when new branches help select inputs for further mutation. The generator or checker itself can account for new coverage. Keep confirmed regressions and rare required cases even if the fuzzer drops them.
 
-If a scripted interruption settles the question, give it to one owner. If agents need to discover which event order exposes the failure, [design a deterministic simulator and prove one handoff](deterministic-simulation.md). If a simulator already exists, [check whether its judge catches the intended defect](deterministic-simulation.md#can-the-judge-catch-the-defect) before distributing cases.
+### What should the swarm simulate?
+
+Use a scripted interruption if it settles the claim. Use [deterministic simulation testing (DST)](deterministic-simulation.md) when the swarm needs to discover and replay the order of messages, timers or interruptions that exposes a failure.
+
+When both the requests and the schedule matter, start from a short history that reaches the decision. Hold the operations fixed and vary one ordering. Then vary the setup around a revealing order. [Check what actually ran](../research/2026-12-16-verification-synthesis.md#can-fuzzing-and-deterministic-simulation-use-the-same-case). An earlier change can make a later operation ineligible or change what the same seed selects.
+
+### Which checks can decide the claim?
+
+**Invariant testing.** Have the verifier derive the expected effect from the prior state and the operation. Copying the implementation's answer into the model can hide the error. Check the exact subject and step. A correct final total can hide an invalid intermediate state.
+
+For each required behavior, ask [what the check actually did](../research/2026-12-16-invariant-coverage.md#what-belongs-in-the-denominator). Was it enabled? Did it evaluate this case? Did it make an assertion (*armed*)? Did it report a violation (*fired*)? Even an armed check can skip [the comparison that matters](../research/2026-12-16-verification-synthesis.md#can-the-same-observations-require-different-verdicts). If the setup can only supply one side of a comparison, change the setup before running more seeds.
+
+**Differential fuzzing.** Run generated cases through both implementations. Require equivalent starting conditions, the same applicable rules and [comparable observations](../research/2026-12-16-differential-fuzzing.md#which-observations-overlap). Have the verifier adjudicate disagreements against the contract. If both paths share the disputed rule, challenge it with an independent expectation. For a fixed specification, [check what a proof can settle](#when-can-a-proof-settle-acceptance).
+
+**Can the verifier trust the setup and the judge?** To challenge a proposed cause, [withhold one event](#did-the-agent-produce-the-intended-state). Check that earlier steps still agree and whether the target is still reached. Once the history qualifies, test the judge by [restoring a known defect](#would-the-protection-reject-the-wrong-behavior) in a disposable build. Show the defect ran. Require rejection for the intended reason, a passing control and [blocked acceptance when evidence is missing](deterministic-simulation.md#can-the-judge-catch-the-defect).
+
+## Run a verification wave
+
+1. **Qualify one case.** Have an independent verifier demonstrate the controls above. Keep acceptance checks and original evidence outside the writers' control. If several agents will propose checks, give [one owner the shared observations and registration](../research/2026-12-16-invariant-coverage.md#can-the-checks-be-written-in-parallel) first.
+2. **Divide hypotheses.** Give each explorer a distinct history, input family or fault boundary and [a budget that leaves time for replay](../infrastructure.md#can-we-fund-the-next-wave). Ask which observation would distinguish its explanation. Let the runner distribute additional seeds. Count distinct required behaviors witnessed and judged.
+3. **Replay before assigning fixes.** Retain the builds, initial state, raw input, decoded operations, effective schedule, applicable rules, first discrepancy and verdict. The verifier replays from a known start and [reduces the case](../research/dst/nanorust.md#what-must-survive-reduction) only while the same decision, comparison and discrepancy survive. Keep the original.
+4. **[Route each unresolved claim](../research/2026-12-16-invariant-coverage.md#who-gets-the-next-case).** A missed transition goes to the scenario author. Lost state or a changed replay goes to the harness owner. A false verdict goes to the verifier. [One report can contain both a real disagreement and an untested case](../research/2026-12-16-corpus-replay.md#who-gets-a-mixed-result). Assign one writer per distinct cause reproduced on an unmodified build.
+5. **Confirm or stop.** Recheck the original and the controls on the combined revision. Require the trigger again or show why the repair prevents it. Keep a regression. Stop when the claim is settled, further trials repeat one gap or review capacity runs out. Withhold acceptance for unresolved requirements.
 
 ## Did the agent produce the intended state?
 
@@ -75,6 +100,8 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 https://github.com/tempoxyz/tempolang/actions/runs/49313535977/job/151737226187
 
 ## Keep generating useful work
+
+**Which cases should keep running?** Replay protected cases unchanged on the next revision. Let explorers vary copies separately. Before [pruning the corpus](../research/2026-12-16-corpus-replay.md#what-can-the-swarm-reduce), verify that the retained cases still exercise every required comparison with checks enabled. If a new build drops a comparison, investigate the lost evidence before crediting fewer failures.
 
 TempoLang's ledger asks contributors to add each measurement in a separate file with a ratchet, a limit that future contributions must preserve. The non-blocking push workflow splits mutation cases across six shards. A separate nightly execution workflow can open an issue on failure. Issue 1189 records such a failure. Automatic dispatch to agents and resolution remain unverified.
 

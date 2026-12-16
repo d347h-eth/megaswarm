@@ -25,9 +25,9 @@ Before funding parallel rewrites, ask an independent reader to [find a caller or
 
 ### Why look beyond one replay?
 
-Identify a required outcome the current checks could miss. Can the judge reject a known violation? Can a different event order change the result? Use a fixed case if it settles the question. If [a wider sweep could expose distinct failures](research/2026-12-16-swarm-discovery.md#why-look-beyond-one-replay), choose what to vary and [how another worker can reproduce the failure](methods/deterministic-simulation.md). One runner can explore many schedules. Add investigators when they can pursue different causes. Keep confirmed cases as regressions and [define what warrants another investigation](operation.md#should-the-swarm-wake-again).
+Use a fixed case if it settles the question. If [a wider sweep could expose distinct failures](research/2026-12-16-swarm-discovery.md#why-look-beyond-one-replay), [choose which inputs or histories to vary](methods/adversarial-verification.md#which-histories-are-worth-exploring). If event order can change the result, show [how another worker can replay that order](methods/deterministic-simulation.md). Keep confirmed cases as regressions and [define what warrants another investigation](operation.md#should-the-swarm-wake-again).
 
-**What did extra coverage buy?** In [coverage-guided fuzzing](research/2026-12-16-coverage-guided-fuzzing.md#should-the-lead-fund-another-round), a newly reached branch can belong to the generator or checker. Count distinct behaviors that reached a meaningful verdict. Extend the run while it exercises new parts of an unresolved rule within budget. Add an investigator for a different hypothesis about what the judge misses.
+**What did extra coverage buy?** In [coverage-guided fuzzing](research/2026-12-16-coverage-guided-fuzzing.md#should-the-lead-fund-another-round), a newly reached branch can belong to the generator or checker. Count distinct required behaviors the verifier could judge. Give the runner more trials while it reaches new parts of an unresolved rule within budget. Add an investigator for a different explanation of what the judge misses.
 
 ## What earns more investment?
 
