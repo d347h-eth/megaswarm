@@ -62,12 +62,20 @@ See [how delegated authority reaches the result consumer](research/2026-12-15-de
 
 ## What each agent sees
 
-Share the objective, current rulings, starting revision, permitted inputs and edits, judge, budget and [required handoff](operation.md#assignments-and-handoffs). Check the actual prompt, files, notes and history. Separate sessions can still inherit the same answer.
+Share the objective, current rulings, starting revision, permitted inputs and edits, judge, budget and [required handoff](operation.md#assignments-and-handoffs). Inspect prompts, shared files, history and [what the agent directory reveals](research/2026-12-16-agent-communication.md#can-quiet-reviewers-still-see-one-anothers-answers). Separate sessions can still inherit the same answer.
 
 - **Independent discovery.** Give readers original evidence and a question. Withhold suspected answers and peer conclusions. For [validation](methods/parallel-investigation.md#discovery-and-validation-need-different-context), reveal the specific claim and ask a fresh reader to disprove it.
 - **Complementary work.** Share confirmed facts, interfaces and coverage boundaries. Notify affected workers immediately when a decision invalidates their assignment.
 - **Competing ideas.** Withhold sibling solutions for independent starts. For refinement, disclose an audited parent, its limitations and selected attempts. Record shared ancestry.
 - **Critique and repair.** Give the [critic](methods/generator-evaluator.md#adapt-the-loop) the artifact and criteria without the writer's defense. Return a failed criterion and witness to the writer. Give a [scenario author](methods/adversarial-verification.md#did-the-agent-produce-the-intended-state) the last stage reached. Keep the verdict logic and withheld cases with the verifier. Once a case informs a repair, count it as known.
+
+### Which messages cannot wait?
+
+Send a [live update](research/2026-12-16-agent-communication.md#does-a-live-channel-pay) if another worker would act differently on receiving it now. Leave routine status to the completion report.
+
+- **One peer can act.** [Send the owner](research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) the revision, failing input, expected and observed effects, and which check is blocked. Keep the wider replay with the finder.
+- **Several owners rely on a disputed rule.** Ask their common decision owner for a ruling. [Publish it once](research/2026-12-16-agent-communication.md#when-does-writing-once-help) and notify affected workers. Check each recipient's behavior on a case that separates the interpretations. A send receipt cannot establish that the ruling took effect.
+- **The instruction replaces earlier work.** Identify what it supersedes. Check [queued follow-ups](research/2026-12-16-agent-communication.md#can-an-urgent-change-leave-an-older-task-queued) before reusing the session. Retire obsolete work or withhold its results. An urgent correction can run ahead of a stale assignment that still starts later.
 
 ### Keep the session, fork it or start fresh?
 
