@@ -1,5 +1,51 @@
 # Evidence and corrections
 
+## Projects and teams
+
+Thanks to the teams and authors who shared their code, experiments and results. The linked studies cite the revisions and runs behind each finding.
+
+### Repositories
+
+- **Paradigm** — [Centaur](https://github.com/paradigmxyz/centaur), [Reth](https://github.com/paradigmxyz/reth), [Solidus](https://github.com/paradigmxyz/solidus), [SolidCore / solidity-lean](https://github.com/paradigmxyz/solidity-lean)
+- **Tempo** — [Tempo](https://github.com/tempoxyz/tempo), [TempoLang](https://github.com/tempoxyz/tempolang), [Tempo Evals](https://github.com/tempoxyz/tempo-evals), [invariants-core](https://github.com/tempoxyz/invariants-core)
+- **Georgios Konstantopoulos** — [Goempo](https://github.com/gakonst/goempo), [Tempoflare](https://github.com/gakonst/tempoflare), [Nanocodex RLM](https://github.com/gakonst/nanocodex-rlm), [Swarms Proofs](https://github.com/gakonst/swarms-proofs)
+- **Nanocode** — [Nanocode](https://github.com/nanocodexyz/nanocode), [Nanocloud](https://github.com/nanocodexyz/nanocloud), [Durable Cloudflare](https://github.com/nanocodexyz/durable-cloudflare), [Nanoevolve](https://github.com/nanocodexyz/nanoevolve), [Nanorust](https://github.com/nanocodexyz/nanorust), [Nanoeval](https://github.com/nanocodexyz/nanoeval), [evaluation results](https://github.com/nanocodexyz/nanocode-eval-results)
+- **Commonware** — [Monorepo](https://github.com/commonwarexyz/monorepo), including the [StateLens](https://github.com/commonwarexyz/monorepo/pull/4997) and [Sandblaster](https://github.com/commonwarexyz/monorepo/pull/5176) drafts. Background review also covered [Alto](https://github.com/commonwarexyz/alto), [Constantinople](https://github.com/commonwarexyz/constantinople) and [Benchmarks](https://github.com/commonwarexyz/benchmarks).
+- **Anthropic** — [Claude's C Compiler](https://github.com/anthropics/claudes-c-compiler), [Code Migration Kit](https://github.com/anthropics/code-migration-kit-with-claude-code), [Claude Code plugins](https://github.com/anthropics/claude-plugins-official)
+- **Bun** — [Bun](https://github.com/oven-sh/bun) and the team's [Rust rewrite](https://bun.com/blog/bun-in-rust)
+- **Steve Yegge and the Gas Town team** — [Beads](https://github.com/gastownhall/beads)
+- **wevm** — [Uphill](https://github.com/wevm/uphill)
+- **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
+- **Antithesis** — [Antithesis Skills](https://github.com/antithesishq/antithesis-skills) and the [rqlite experiment](https://antithesis.com/blog/2026/mutation-testing/)
+- **OSS Garage** — [Bedrock](https://github.com/oss-garage/bedrock)
+
+### Engineering reports and integrations
+
+These projects informed the guides through reports, specifications or integrations in other repositories. Where an implementation was unavailable, the link goes to the published account.
+
+- **Paradigm** — [Matt Huang on swarm-native companies](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies), [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms), [Muse Spark Open Kernel Challenge](https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion)
+- **Tempo** — [Pyramid integration notes](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md), [Tuner and Rift through TempoLang](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md)
+- **OpenAI** — [Symphony](https://github.com/openai/symphony), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
+- **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/), [long-running harnesses](https://www.anthropic.com/research/harness-design-long-running-apps)
+- **Cursor** — [Scaling agents](https://cursor.com/blog/scaling-agents), [self-driving codebases](https://cursor.com/blog/self-driving-codebases), [swarm economics](https://cursor.com/blog/agent-swarm-model-economics)
+- **Google DeepMind** — [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
+- **Microsoft** — [Compose](https://github.com/microsoft/compose) and the [multi-repository migration study](https://arxiv.org/html/2612.06202v1)
+- **DoltHub** — Tim Sehn's [Gas Town](https://github.com/gastownhall/gastown) campaign on [DoltLite](https://github.com/dolthub/doltlite), from [initial build](https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town/) to [follow-up testing](https://www.dolthub.com/blog/2026-05-05-agents-need-tests-doltlite/)
+- **Ramp and Modal** — [Inspect](https://builders.ramp.com/post/why-we-built-our-background-agent) and [its execution environment](https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal)
+- **Vercel** — [Turborepo](https://github.com/vercel/turborepo) and [Anthony Shew's optimization campaign](https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans)
+- **Testing and simulation** — [Asymmetric Research](https://asymmetric.com/blog/under-the-hood/), [Unmesh Joshi on DST](https://martinfowler.com/articles/deterministic-simulation-testing.html), [Shuttle](https://github.com/awslabs/shuttle), [rqlite](https://github.com/rqlite/rqlite), [Foundry](https://github.com/foundry-rs/foundry), [proptest](https://github.com/proptest-rs/proptest), [LibAFL](https://github.com/AFLplusplus/LibAFL)
+- **Repair and review** — [AutoCodeRover](https://github.com/AutoCodeRoverSG/auto-code-rover) and its [original study](https://arxiv.org/html/2404.05427v1), [Sonar Foundation Agent](https://www.sonarsource.com/blog/introducing-sonar-foundation-agent/), [Gitar](https://www.sonarsource.com/blog/guardrails-for-a-multi-agent-system/), [HoneyBook](https://honeybook.engineering/we-accidentally-built-an-ai-code-reviewer-that-thinks-like-us-411f7c083629)
+- **Product decisions** — [Atlassian](https://www.atlassian.com/blog/jira/ai-built-prototype-to-production), [Flowtivity](https://flowtivity.ai/blog/rebuilt-design-system-claude-opus/), [Denis Stetskov](https://techtrenches.dev/p/shipping-ai-written-code)
+
+### Empirical studies
+
+- [Samway et al. on scaling inference with coding teams](https://arxiv.org/html/2610.17471v1) and [Lyu, Yin and Zhang on parallel subagents](https://arxiv.org/html/2611.33893v1) ([study code](https://github.com/cogito233/subagent-study))
+- [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
+- [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
+- [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
+
+## Using the studies
+
 [Discovery](../discovery.md) covers how to select a campaign. The root guide covers [method selection](../README.md#choose-by-what-comes-back) and [decisions after dispatch](../README.md#after-dispatch). Each playbook and the guides to [coordination](../coordination.md), [infrastructure](../infrastructure.md) and [operation](../operation.md) link to the studies behind their recommendations.
 
 ## Follow a claim to the original evidence
