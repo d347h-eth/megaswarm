@@ -43,6 +43,16 @@ See [the measurement study](research/2026-12-15-recurring-assignments.md) for a 
 
 Use the last round's evidence to decide which assignments to pause, which can continue and what would justify restarting. The responses below are adaptations of the cited cases.
 
+### Which work deserves the rider's attention?
+
+**Which gains are worth keeping?** Group proposals by the user task they change. Show a before-and-after trace or recording and the cost of keeping each change. If two efforts speed up the same step, have one owner measure what the second adds with the first in place. [Anthropic's engineers](research/2026-12-16-swarm-rider.md#which-gains-were-worth-keeping) judged 2 ms per send too little to justify maintaining a build plugin.
+
+**Should the swarm keep optimizing this score?** Check the winner on [a workload users rely on](research/2026-12-16-swarm-rider.md#what-did-the-benchmark-leave-out). If a better score brings no measurable benefit to that task, pause the search and propose measuring the task directly. If gains on one workload hurt another, show both results and ask the rider which takes priority and what loss would rule out the change. Recheck the incumbent under the agreed criteria.
+
+**Do workers need information or a ruling?** Trace [what delayed one release](research/2026-12-16-swarm-rider.md#why-were-agents-waiting). If the rider keeps reporting whether builds passed, arrange for agents to receive results for their own revisions within existing permissions. If several passing changes compete for the same release, bring their impact and dependencies to the person who decides what ships.
+
+**Room for another campaign?** Match the [rider's inbox](research/2026-12-16-swarm-rider.md#can-the-rider-take-on-more) against blocked work. Check how long decisions waited, when work resumed and which results passed review. If rulings arrive too late to change the work or the next round would overwhelm review, recommend deferring the lowest-priority effort.
+
 ### When should the lead interrupt the rider?
 
 **Can the project already answer?** If a migration breaks a supported file format, give the failing file to the parser owner. If support is undecided, pause removal of the reader and ask the human who owns compatibility. Also seek approval before exceeding delegated limits on spending, access or publication. Keep independent work moving.
