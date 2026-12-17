@@ -145,7 +145,7 @@ Compare distinct accepted results, missed obligations and later reversals at [eq
 
 ### Should we keep a change to the swarm?
 
-Identify the role that could change the outcome. Cheaper investigators save little if the writer repeats every probe. Set the minimum worthwhile gain and the regressions that rule it out.
+Identify [which role could change the outcome](coordination.md#which-role-needs-a-different-model). Set the minimum worthwhile gain and the regressions that rule it out.
 
 Start both setups from the same revision on the same cases. Vary one factor where possible. Check the actual role, model, effort, prompt and harness against the requested settings. Count [overrides and fallbacks](research/2026-12-15-model-evaluation.md) with the policy that allowed them. Record unknowns and judge bundled changes together.
 

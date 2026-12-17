@@ -66,6 +66,23 @@ Use separate roles when one mistaken rule could spread across a batch. Let revie
 
 Use a controller when a judge can rank candidates repeatedly and audited results can guide later attempts. The controller allocates experiments and selects parents. Each writer owns one candidate. Check [which parents the controller actually sends](research/2026-12-16-swarm-topologies.md#competing-populations) and keep unreviewed winners out of [later assignments](methods/competitive-implementation.md#when-agents-should-build-on-each-other). For one comparison, a lead can assign alternatives directly.
 
+## Which role needs a different model?
+
+Spend additional reasoning where **a mistaken judgment would send several workers in the wrong direction**. Examples include choosing between designs, interpreting a disputed guarantee and reconciling incompatible results. Give the disputed judgment to a capable lead or independent verifier. If nobody can test the proposed answer, spend the next attempt on a distinguishing check. Return unresolved intent to its owner.
+
+Try a cheaper worker for a bounded probe or a change with a stable interface and an independent check. Ask for the revision, input, predicted effect, observed result and replay command. Have the verifier repeat the decisive case and a nearby case that should still pass. If verification requires repeating the search, narrow the assignment or keep it with one writer.
+
+### What would another attempt change?
+
+- **Every worker lacks the same input, tool or ruling.** Assign the prerequisite once. Challenge a disputed check before judging worker ability.
+- **The worker still has a useful lead.** Keep it for the next discriminating test. If it keeps repeating one explanation, [restart with the verified evidence](#keep-the-session-fork-it-or-start-fresh) and ask for a competing explanation.
+- **Parts work alone and fail together.** Transfer the smallest failing combination to one integration owner. Preserve both local results. Ask which assumption fails across the handoff.
+- **The same local obligation fails under a trusted check.** Confirm the worker had the required inputs, permissions and time. If the miss persists, [try a more capable worker](research/2026-12-16-model-allocation.md#who-should-get-the-next-attempt) on that case within the remaining budget. Decide in advance which result would justify another attempt. Failure alone cannot identify a model limit.
+
+**What crosses the handoff?** Preserve the original task, current rulings, evidence and a recoverable checkpoint. [Locate surviving work](operation.md#claims-interruptions-and-recovery) before authorizing another writer. For interrupted work, transfer observations that would be expensive to reconstruct. For a suspect diagnosis, give the replacement a chance to interpret the facts independently. If the edits themselves are suspect, retain a clean starting point as well. [Evidence on transferring history varies](research/2026-12-16-model-allocation.md#what-should-the-replacement-inherit) with the direction and reason for the switch.
+
+**Was it worth it?** If the replacement saw the earlier findings, credit the handoff. To compare models, match the hints and [verify the actual model, effort and starting tree](research/2026-12-16-model-allocation.md#did-the-model-selector-change-the-model). Count [lead effort, review and rework](research/2026-12-16-model-allocation.md#does-the-cheaper-team-beat-doing-it-solo), including [work a new planner commissions](research/2026-12-16-model-allocation.md#can-changing-the-planner-change-the-worker-bill). Keep the switch only if [accepted work improves at comparable cost or time](operation.md#should-we-keep-a-change-to-the-swarm). No general price or failure-count threshold is established.
+
 ## Where should delegation stop?
 
 **Can a writer assign a helper?** Check the helper's account, inherited roles, tools, writable files and [share of the budget](infrastructure.md#can-we-fund-the-next-wave). A request to avoid edits relies on cooperation unless the workspace enforces it. Return work outside the assignment to the lead.
