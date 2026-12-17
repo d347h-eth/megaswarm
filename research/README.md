@@ -26,7 +26,7 @@ These projects informed the guides through reports, specifications or integratio
 
 - **Paradigm** — [Matt Huang on swarm-native companies](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies), [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms), [Muse Spark Open Kernel Challenge](https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion)
 - **Tempo** — [Pyramid integration notes](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md), [Tuner and Rift through TempoLang](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md)
-- **OpenAI** — [Symphony](https://github.com/openai/symphony), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
+- **OpenAI** — [Symphony](https://github.com/openai/symphony), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/), [harness engineering](https://openai.com/index/harness-engineering/)
 - **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/), [long-running harnesses](https://www.anthropic.com/research/harness-design-long-running-apps)
 - **Cursor** — [Scaling agents](https://cursor.com/blog/scaling-agents), [self-driving codebases](https://cursor.com/blog/self-driving-codebases), [swarm economics](https://cursor.com/blog/agent-swarm-model-economics)
 - **Google DeepMind** — [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
@@ -48,6 +48,7 @@ These projects informed the guides through reports, specifications or integratio
 - [KC and Budathoki on interrupted tasks](https://arxiv.org/html/2606.02875v2) and [Di Yang on recovery after failure](https://ioet-y.github.io/blog/failure-complementarity/) ([pilot data](https://github.com/IoET-y/failure-complementarity))
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
 - [Destefanis and Aste on coordination in coding teams](https://arxiv.org/html/2608.16801v1) ([run data and code](https://github.com/giuseppedestefanis/when-agents-coordinate))
+- [Wang et al. on sharing skills](https://arxiv.org/html/2612.07455v1) ([S-Code](https://github.com/sai-foundation/s-code)), [Tan et al. on forgetting](https://arxiv.org/pdf/2610.20563v1), [Cai et al. on resetting context](https://arxiv.org/html/2610.07447v1) and [Farahbakhsh et al. on AgentDiscover](https://arxiv.org/html/2610.05334v2)
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
 - [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
 - [Kang et al. on Paper2Frame](https://arxiv.org/html/2612.04688v1) and [Mediratta et al. on ParallACT](https://arxiv.org/html/2611.00314v1) ([paired tasks and grader](https://github.com/rm206/ParallACT_data_and_code))
