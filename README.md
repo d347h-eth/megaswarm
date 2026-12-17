@@ -33,7 +33,7 @@
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).
 - Agents are busy but little work is accepted. [Trace where progress stopped](operation.md#where-did-progress-stop).
 - Results arrive. [Verify the combined result](operation.md#is-the-result-ready-for-acceptance) and [compare accepted progress with solo work](operation.md#is-the-swarm-helping).
-- A wave ends. [Choose the next step or stop](operation.md#choose-the-next-assignment-from-measurements). For recurring work, [decide which events warrant another worker](operation.md#should-the-swarm-wake-again).
+- A wave ends. [Choose the next step or stop](operation.md#choose-the-next-assignment-from-measurements). Decide [what the next workers should inherit](coordination.md#what-should-the-next-round-inherit) and [when to restart recurring work](operation.md#should-the-swarm-wake-again).
 
 ## Return an execution strategy
 
