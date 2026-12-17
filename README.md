@@ -27,7 +27,7 @@
 
 - Workers are blocked. [Check what can run now](coordination.md#which-work-is-ready-now) or [resolve the shared dependency](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 - A worker disappears. [Locate surviving work before retrying](operation.md#claims-interruptions-and-recovery).
-- A worker stalls. [Check which model ran](coordination.md#did-the-requested-model-actually-run) and decide whether to [resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
+- A worker stalls. [Find the missing result](operation.md#where-did-progress-stop) before deciding whether to [resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
 - Evidence proves unreliable. [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
 - A ruling changes. [Notify affected workers and retire stale instructions](coordination.md#which-messages-cannot-wait).
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).

@@ -12,7 +12,7 @@ Assign isolated prototypes when each design has to demonstrate a different way o
 
 ## Run a bounded comparison
 
-A lead can run one wave manually. This is Megaswarm's adaptation of [Nanoevolve's selection and review paths](../research/2026-12-16-swarm-topologies.md#competing-populations) and [published trials](../research/2026-12-16-competing-architectures.md). Use [preference targets](#preference-targets) when the owner can judge pairs more reliably than a score.
+A lead can run one wave manually. This is Megaswarm's adaptation of [Nanoevolve's selection and review paths](../research/2026-12-16-swarm-topologies.md#competing-populations) and [published trials](../research/2026-12-16-competing-architectures.md). If the target uses [pairwise preferences](#preference-targets), check what the ranking can decide.
 
 1. **Qualify the comparison.** Name the incumbent, minimum useful gain and total budget. Decide [which implementation rules bind every candidate](parallel-implementation.md#which-rules-belong-in-every-assignment). Give an independent evaluator the workload, hard correctness conditions and scoring. [Challenge the evaluator](../operation.md#protect-the-decision). Run the unchanged incumbent through the candidate path. Stop if ordinary variation hides the desired gain or confirmation is unaffordable.
 2. **Plan a wave.** [Reserve review and confirmation capacity](../infrastructure.md#can-we-fund-the-next-wave). Give each writer a distinct hypothesis on the same base, permitted edits, public checks and time limit. Withhold sibling proposals and final cases. Record planned IDs and parents. Check prompts and planned costs before launch. Honor controller stops. Pause automatic promotion and new planning until review finishes.
@@ -32,9 +32,9 @@ Promote only when the required checks and gain hold for the intended use. A narr
 
 ## When agents should build on each other
 
-**Independent search.** Start writers from the same baseline and inspect [what they actually receive](../coordination.md#what-each-agent-sees). Omitting attempt history can still leave the parent's diff, previous lessons or another population's best idea in the prompt. Check both starting trees and prompts before claiming independent proposals.
+**Independent search.** Start writers from the same baseline and inspect [what each prompt actually includes](../research/2026-12-16-competing-architectures.md#what-if-a-contender-needs-a-different-executor). Omitting attempt history can still leave the parent's diff, previous lessons or another population's best idea in the prompt. Check both starting trees and prompts before claiming independent proposals.
 
-**Refinement.** Give each writer a reviewed parent, evidence of its remaining bottleneck and a reason to expect improvement. If several candidates excel under different conditions, keep those options available. MAP-Elites retains a high scorer for each combination of chosen features. Check whether those features distinguish approaches worth revisiting. [Separate populations can share winners](../research/2026-12-16-swarm-topologies.md#competing-populations).
+**Refinement.** Give each writer a reviewed parent, evidence of its remaining bottleneck and a reason to expect improvement. If several candidates excel under different conditions, keep those options available. Nanoevolve’s MAP-Elites retains a high scorer per occupied feature combination in each population. Check whether the workload [actually occupies different cells](../research/2026-12-16-swarm-qualification.md#could-the-benchmark-distinguish-the-policies). [Separate populations can share winners](../research/2026-12-16-swarm-topologies.md#competing-populations).
 
 ### Is another wave justified?
 
@@ -42,17 +42,17 @@ Promote only when the required checks and gain hold for the intended use. A narr
 
 ### Can the controller enforce the comparison?
 
-Before launching a [configured search](../research/2026-12-16-campaign-invalidation.md#before-borrowing-tempolangs-target), follow one assignment from plan to eligibility. Verify which process launches writers and which parent and wave size a switch actually selects. Enforce the budget before dispatch. Match baseline and candidate cases. Count visible confirmation cases as extra coverage and keep independent confirmation separate.
+Trace one assignment from plan to eligibility. [TempoLang’s reviewed target](../research/2026-12-16-campaign-invalidation.md#before-borrowing-tempolangs-target) sets `max_programs = 0`. Nanoevolve’s native runner would stop after the baseline. Its external planner needs a caller to start writers. Verify which process launches writers and which parent and wave size a switch actually selects. Enforce the budget before dispatch. Match baseline and candidate cases. Treat visible cases as known. Repeating a known case leaves performance on unseen inputs open.
 
 - **What triggers a stop?** Try a wave of valid ties, one with no eligible candidates and a return to a previous optimizer. Compare [what the controller counts](../research/2026-12-17-swarm-convergence.md#which-attempts-did-the-controller-count) with distinct attempts, valid comparisons and actual spend. Honor each stop. A spent budget or a failed search leaves the objective open unless the verifier confirms it.
 - **Can timed-out work become a parent?** Decide before launch. [Interrupt a writer after a valid edit](../research/dst/nanoevolve.md#dst-20--simulating-the-search-controller). Inspect the next plan and charge the attempt even if the edit qualifies.
 - **Can a score reverse later?** [Interrupt replay after an early success](../research/dst/nanoevolve.md#dst-21--candidate-acceptance-in-the-mev-example). Block ranking if the evaluator credits an incomplete run.
 - **Which settings ran?** [Check what the simulator loaded](../research/dst/nanoevolve.md#dst-22--cross-chain-simulation-in-the-hl-mev-example). Plant a violation that depends on the changed value. [Test rejection through the actual acceptance path](deterministic-simulation.md#can-the-judge-catch-the-defect).
-- **Can an unaudited candidate influence the next wave?** A controller may save a result before requesting review. Withhold a required verdict and verify that the entry cannot be selected, promoted or passed on as an example.
+- **Can an unaudited candidate influence the next wave?** [Nanoevolve’s external path](../research/2026-12-16-swarm-topologies.md#competing-populations) can save an eligible candidate before requesting review. Withhold a required verdict and verify that the entry cannot be selected, promoted or passed on as an example.
 
 ## When the evidence changes
 
-**What must stop?** The lead freezes selection, promotion and assignments that depend on the disputed result. Trace the suspect judge, input, baseline or binary through wins and losses, descendants, ratings, lessons and prompts. If the scope is unclear, pause the shared search and check everything since the last trustworthy comparison.
+**What must stop?** Freeze selection, promotion and assignments that depend on the disputed result. [TempoLang withdrew results and reassigned measurements](../research/2026-12-16-campaign-invalidation.md#what-tempolang-withdrew). The wider checks below are our synthesis. Trace the suspect judge, input, baseline or binary through wins and losses, descendants, ratings, lessons and prompts. If the scope is unclear, pause the shared search and check everything since the last trustworthy comparison.
 
 Withdraw affected verdicts. Preserve attempts, patches and spend. Cancel obsolete plans and [account for surviving jobs](../operation.md#claims-interruptions-and-recovery) before reusing slots. A recovered patch still needs a valid verdict. Check that automatic promotion stopped and tell downstream owners which copies need review. Independent work can continue.
 
@@ -66,10 +66,10 @@ Withdraw affected verdicts. Preserve attempts, patches and spend. Cancel obsolet
 
 Rank only candidates with valid evidence. Rebuild [lessons for the next round](../coordination.md#what-should-the-next-round-inherit) and scheduling decisions from those results. Inspect the next parent, starting tree, prompt and wave size. If withdrawn evidence still drives them, start a separate search from a verified base with the remaining budget.
 
-[Correcting the ranking can leave the next wave oversized](../research/2026-12-16-campaign-invalidation.md).
+[A worked example from Nanoevolve’s code](../research/2026-12-16-campaign-invalidation.md#which-decisions-can-survive-a-corrected-score) shows how a corrected ranking could still leave the next wave oversized.
 
 ## Preference targets
 
-Use pairwise judgments to allocate scarce review when a scalar objective is unreliable. With a [Bradley–Terry ranking](../research/2026-12-16-campaign-invalidation.md#which-judgments-can-influence-a-preference-ranking), check who supplied each comparison and how the fit handles missing human labels, ties and two unacceptable answers. A high rank alone cannot settle whether either option is acceptable.
+[Nanoevolve’s Bradley–Terry implementation](../research/2026-12-16-campaign-invalidation.md#which-judgments-can-influence-a-preference-ranking) can give a model judge weight without human labels. A tie and two unacceptable answers both contribute 0.5 to the fit. The fixtures demonstrate the ranking mechanism. Its benefit for shipped products remains open.
 
-Give the owner an explicit veto. Route close or disputed pairs for review and require independent acceptance before promotion. For successive critiques of one candidate, use [generator and evaluator](generator-evaluator.md).
+If the swarm uses this ranking, check who judged each pair. Route close or disputed pairs to the owner. Keep an explicit veto and require independent acceptance before promotion. For successive critiques of one candidate, use [generator and evaluator](generator-evaluator.md).

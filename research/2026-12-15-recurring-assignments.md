@@ -72,7 +72,7 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/docs/HOW-IT-WAS-BUILT.md#L53-L73
 
-The team credits agent 5 with the `changeValidatorStatus` fix at `d3b6743`. Agreement advanced through 4,165,926. At 4,165,927 another operation charged 100 gas too little. The retrospective attributes the next fix to rereading the validator array length. A later replay without reference corrections reached its requested stop at 10,129,393. The log records progress but cannot establish that every verification step ran.
+The team credits agent 5 with the `changeValidatorStatus` repair. The [handler and fixture landed at `dd8b16ec`](2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer). The progress log reports agreement through block 4,165,926 on `d3b6743`, 17 commits later. The advance belongs to the combined revision. At 4,165,927 another operation charged 100 gas too little. The retrospective attributes the next fix to rereading the validator array length. A later replay without reference corrections reached its requested stop at 10,129,393. The log records progress but cannot establish that every verification step ran.
 
 https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/FRONTIER.md#L123-L134
 
@@ -82,9 +82,9 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 ## When to retire the proposal
 
-TempoLang reports a 68% faster block builder in isolation. Under load on a different revision, small blocks made fixed costs dominate. The team left pipelining off by default and retested after changing block cadence and intake. At 150,000 offered transactions per second, throughput still fell 4.2% cold and 4.0% warm in two runs per arm.
+TempoLang reports a 68% faster block builder in isolation. Under load on a different revision, small blocks made fixed costs dominate. The team left pipelining off by default and retested after changing block cadence and intake. At 150,000 offered transactions per second, the team reported losses of 4.2% cold and 4.0% warm in two runs per arm. [Later review](2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) distinguishes the retest from the earlier results the team withdrew.
 
-Another three-run comparison at `807f595c` makes the tradeoff visible on one revision. Pipelining cut root time on the leader's path from 20.6 to 14.6 ms per block while throughput fell 12.2% cold and 13.5% warm. Keep the workload check. Reopen this proposal only if a new hypothesis addresses the loss.
+Another three-run comparison reports a drop in root time on the leader’s path from 20.6 to 14.6 ms per block while throughput fell 12.2% cold and 13.5% warm. [We could not match the reported build `807f595c`](2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) to a commit in the reviewed history. Use the report to choose what to remeasure. Require a verified build before using the size of the loss to rank candidates.
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/REAL_STATE.md#L4378-L4436
 

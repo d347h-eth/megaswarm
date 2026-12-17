@@ -1,6 +1,6 @@
 # Generator and evaluator
 
-Choose this when one agent can revise an artifact but tends to rationalize its own choices. The work can be **sequential**. A critic in a separate context observes the result and feeds its objections back to the writer. Each round can refine a single candidate.
+Choose this when a separate reviewer can inspect behavior the writer might miss and return a specific objection. The work can be **sequential**. A critic in a separate context observes the result and feeds its objections back to the writer. Each round can refine a single candidate.
 
 ## First establish who can judge
 
@@ -29,6 +29,6 @@ https://www.anthropic.com/research/multiagent-systems (Measuring coordination)
 1. Have the decision owner supply contrasting examples and non-negotiable behaviors. Check whether the critic can distinguish them and explain the difference. Reserve separate examples or a final owner review to challenge apparent progress.
 2. Share the criteria with the generator. Give the critic the actual output, access to relevant behavior and a fresh context without the writer's defense. Require a concrete observation per judgment. Treat unobserved behavior as unresolved. Route ambiguity to the owner.
 3. Hand a specific failure back to one writer. Retain earlier candidates and the unchanged baseline. If the critic changes its standard, [rejudge affected comparisons](competitive-implementation.md#when-the-evidence-changes) before using its feedback to choose a winner.
-4. Compare with one writer given the same criteria and budget. Measure accepted improvements, reviewer time, disagreement with the owner and cost per round. Stop at acceptance, a plateau, drift, repeated human reversals or the review limit. Falling back to one writer and a final human decision is reasonable.
+4. Compare with one writer given the same criteria and budget. Measure accepted improvements, reviewer time, disagreement with the owner and cost per round. Stop at acceptance, a plateau, a disputed criterion or the review limit. Falling back to one writer and a final human decision is reasonable.
 
 This procedure is Megaswarm’s synthesis. If a shared instruction caused the failures, [resolve it once](../operation.md#reviewers-keep-finding-the-same-mistake). If the owner can only compare alternatives in pairs, see [preference targets](competitive-implementation.md#preference-targets).

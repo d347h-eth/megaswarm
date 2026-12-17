@@ -4,10 +4,10 @@ Split the investigation when agents can **change the same decision with independ
 
 ## Dispatch one pass
 
-1. **Define the decision.** For a black-box reference, divide the observable behaviors. For a [proposed redesign](../research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), one reader might check the reference, another compare viable designs under the project's constraints and a third trace which callers each must serve. For a disputed result, separate reconstructing the run from challenging the judge. Omit roles that cannot return distinct evidence.
+1. **Define the decision.** For a replay mismatch, [separate tracing the first difference from looking for additional cases](parallel-implementation.md#differential-execution). For a [proposed redesign](../research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), one reader might check the reference, another compare viable designs under the project's constraints and a third trace which callers each must serve. For a disputed result, separate reconstructing the run from challenging the judge. Omit roles that cannot return distinct evidence.
 2. **Fix the scope.** Give each reader a separate session, the same revision, the relevant workload and a budget. [Choose what they can see](../coordination.md#what-each-agent-sees). Keep writes with one owner during investigation.
-3. **Require a witness.** Ask for the claim, exact source or observation, strongest counterexample, remaining uncertainty and the next test that would distinguish explanations. Have the lead check decisive evidence. Group duplicates by cause. Keep each source, how the reader found it and any dissent.
-4. **Account for every question.** Keep usable results if a worker fails. [Recover a missing answer](../operation.md#claims-interruptions-and-recovery) only if it matters and budget remains. If answers conflict, compare assumptions and commission one test that distinguishes them. A vote cannot resolve missing evidence.
+3. **Require a witness.** Ask for the claim, exact source or observation, strongest counterexample, remaining uncertainty and the next test that would distinguish explanations. Have the lead [check decisive evidence](../research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm). Group duplicates by cause. Keep each source, how the reader found it and any dissent.
+4. **Account for every question.** [Keep the other readers’ findings](../research/2026-12-16-swarm-topologies.md#independent-review-and-validation) if a worker fails. [Recover a missing answer](../operation.md#claims-interruptions-and-recovery) only if it matters and budget remains. If answers conflict, compare assumptions and commission one test that distinguishes them. A vote cannot resolve missing evidence.
 
 ## What could make every reader wrong?
 
@@ -34,4 +34,4 @@ If several proposals need the same prerequisite, give it one owner. Let others c
 
 [Goempo's replay owner](../research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) sent the first mismatch to the package owner. A later replay advanced beyond the failing case. Multiple changes landed between the two runs, so the record establishes the handoff and the combined result only.
 
-Judge the pass by [which decisions the independent findings changed](../operation.md#spending-rises-while-accepted-progress-stalls). If readers only repeat each other's findings, stop adding reviewers.
+Judge the pass by [which decisions the findings changed](../operation.md#what-activity-counts-miss). Before adding another reviewer, ask which failure the current readers could both miss. If that matters, [compare their verdicts on known cases](../research/2026-12-16-swarm-qualification.md#testing-the-handoff-with-two-reviewers).

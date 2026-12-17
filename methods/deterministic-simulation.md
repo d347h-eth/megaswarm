@@ -32,7 +32,7 @@ Ask the verifier for [two histories that should produce different verdicts](../r
 
 **When can more writers join?** Trace each uncontrolled value to its source. Give [one writer the shared clock, randomness or I/O interface](../research/2026-12-16-incremental-determinism.md#what-changes-when-more-agents-edit-the-path). Assign independent callers to other writers once a verifier can vary that input and replay the decision. Check which implementation each build actually uses. A [declared input](../research/2026-12-16-incremental-determinism.md#what-can-still-vary-with-zero-reported-gap) can still read host time.
 
-Track remaining unchecked code and named exceptions. [Recheck the combined revision](../research/2026-12-16-incremental-determinism.md#can-two-passing-edits-exceed-one-limit) when writers share a limit. Review new exclusions even if deletions offset them. [A floor on checked lines](../research/2026-12-16-incremental-determinism.md#can-two-passing-edits-exceed-one-limit) can penalize simplification.
+Track remaining unchecked code and named exceptions. [Recheck the combined revision](../research/2026-12-16-incremental-determinism.md#can-two-passing-edits-exceed-one-limit) when writers share a limit. Review new exclusions even if deletions offset them. A minimum count of checked lines can penalize deleting unnecessary code.
 
 ## What must the verifier see?
 

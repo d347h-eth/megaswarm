@@ -26,21 +26,21 @@ Have a reader outside the proposed change [check the contested assumption](resea
 
 **One check serves many workers.** Enumerate cases and reconcile every verdict. [Share a result](research/2026-12-16-swarm-topologies.md#parallel-reviews-and-shared-checks) when workers need the same observation from the same build. Run interfering measurements in turn. If build slots are scarce, prepare patches independently and [reserve a host for the native check](infrastructure.md#where-should-agents-run). Match its revision and local edits to the reviewed patch.
 
-**One final review is available.** Use one writer if only one competing alternative can be judged. Complementary work can share a review when each owner checks their part and the reviewer can verify the [combined revision](methods/parallel-implementation.md#when-the-base-moves).
+**One final review is available.** [Choose one writer](research/2026-12-16-swarm-discovery.md#which-change-would-save-agents-more-time) if only one alternative can be judged against the baseline. Complementary work can share a review when each owner checks their part and the reviewer can verify the [combined revision](methods/parallel-implementation.md#when-the-base-moves).
 
 ### Which work is ready now?
 
-Replan when a result arrives, a required input changes or a task stalls. Ask each waiting owner **what exact result would let them start, who can supply it and which check will become possible**. Include dependencies outside the current batch. A parent task can be waiting for a child that is free to run.
+Replan when a result arrives, a required input changes or a task stalls. Ask each waiting owner **what exact result would let them start, who can supply it and which check will become possible**. Check dependencies outside the batch.
 
 - **Split** once each worker can return a checkable result without the other's unfinished edits. [Release ready work](research/2026-12-16-dynamic-scheduling.md#how-many-workers-could-make-progress-now) as inputs pass verification. A slow unrelated worker need not hold up the next assignments.
 - **Merge** investigations that reproduce the same cause. When writers keep changing each other's assumptions, give [one owner the contested decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work). Keep distinct failing cases. Split again after a working handoff demonstrates the shared rule.
 - **Retire** work whose result can no longer change the decision. Confirm the original problem disappeared on the integrated revision. Stop or redirect pending attempts, account for [surviving work](operation.md#claims-interruptions-and-recovery) and notify downstream owners. If a prerequisite failed, decide whether to repair it, replace it or withdraw dependent work.
 
-**Is there a real cycle?** Follow the waits and check who can claim the work. A child may be ready while its parent waits. If no owner can start, have the lead settle the [shared decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work) or take responsibility for the prerequisite.
+**Is there a real cycle?** Check [what actually blocks each claim](research/2026-12-16-dynamic-scheduling.md#how-many-workers-could-make-progress-now). A parent can wait for a child that is free to run. If the waits form a cycle, identify the input or [shared decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work) that can release a worker. Assign it once and verify which task becomes runnable.
 
 **Which task gets the next slot?** Prefer work that makes a consequential test possible or releases blocked owners who can act on the result. When a required task repeatedly loses to cheaper starts, identify what would slip if it waited another round. If that would block acceptance, [reserve the next slot it can use](research/2026-12-16-dynamic-scheduling.md#what-can-changing-priority-fix). Check that the allocation actually advances a waiting task. If review is full, fund verification first.
 
-**Can an idle worker take the assignment?** Confirm the claim and the delivered brief. A dispatcher can count [an idle agent still assigned elsewhere](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent).
+**Can an idle worker take the assignment?** Confirm the claim and the delivered brief. In [Nanocode’s dispatch code](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent), the planner can count an idle worker whose launch record still points to its old assignment.
 
 Ask whether a milestone restricts starting work or only accepting it. [Explore early](research/2026-12-16-dynamic-scheduling.md#when-can-work-move-ahead-of-the-milestone) only where permitted, with a fixed input and budget. Keep the milestone open until its required check passes.
 
@@ -60,13 +60,13 @@ Have competing launchers [settle claims together](infrastructure.md#3-distribute
 
 ### Recursive planners and workers
 
-Delegate planning when several areas can advance on separate decisions and one lead cannot keep them supplied. Each planner owns its area's combined result. Workers return findings and unresolved dependencies to that planner. Take cross-area disagreements to the nearest planner with authority over both.
+Delegate planning when several areas can advance on separate decisions and one lead cannot keep them supplied. Each planner owns its area's combined result. [Return each worker’s findings](research/2026-12-16-swarm-topologies.md#planning-and-reconciliation) and unresolved dependencies to its planner. Take cross-area disagreements to the nearest planner with authority over both.
 
-If every patch queues behind one integrator, let owners integrate routine work where permitted and [send disputed interactions to a reconciler](research/2026-12-16-swarm-topologies.md#planning-and-reconciliation). Remove a planning layer that only forwards decisions.
+If every patch queues behind one integrator, let owners integrate routine work where permitted and [send disputed interactions to a reconciler](research/2026-12-16-swarm-topologies.md#planning-and-reconciliation).
 
 ### Implementer, independent reviewers and fixer
 
-Use separate roles when one mistaken rule could spread across a batch. Let reviewers challenge the proposal independently, then give one fixer the reconciled objections. Escalate errors in the shared rule before applying local repairs everywhere. Reserve review capacity for affected work. For one artifact, the [original writer can revise it](methods/generator-evaluator.md).
+Use separate roles when one mistaken rule could spread across a batch. Let [reviewers challenge the proposal independently](research/2026-12-16-swarm-topologies.md#parallel-reviews-and-shared-checks), then give one fixer the reconciled objections. Escalate errors in the shared rule before applying local repairs everywhere. Reserve review capacity for affected work. For one artifact, the [original writer can revise it](methods/generator-evaluator.md).
 
 ### Controller and competing populations
 
@@ -89,7 +89,7 @@ Ask each writer **what would still block the next edit if everyone agreed on the
 - **Separate paths keep needing the same correction.** Give one writer the common rule. Have each caller's owner bring a case that could require different behavior. Keep the verifier's expected result independent of the shared implementation.
 - **Every proposal assumes the same mechanism is necessary.** Ask a fresh reader [which caller still needs it](research/2026-12-17-campaign-learning.md#who-challenges-an-inherited-design). If only one exception survives, narrow the work to it. If the verifier can exercise the affected callers without it, [test removal](operation.md#did-the-simplification-remove-work) before funding more optimizations.
 
-For a recurring defect, give a background reviewer the rule and a legitimate exception. Send confirmed violations to the writers and [disputed rules](operation.md#reviewers-keep-finding-the-same-mistake) to the owner.
+For a recurring defect, give a [background reviewer](research/2026-12-17-campaign-learning.md#who-challenges-an-inherited-design) the rule and a legitimate exception. Send confirmed violations to the writers and [disputed rules](operation.md#reviewers-keep-finding-the-same-mistake) to the owner.
 
 ### Which assignments survive the change?
 
@@ -111,7 +111,7 @@ When testing a model change, check [which parent and prompt each writer received
 
 **Can that helper judge the patch?** If the writer can redirect the review or select what reaches the approver, use the findings for repairs. Assign acceptance checks to an independent reviewer reporting directly to the decision owner. For blind review, check which peer reports the reviewer can read.
 
-**Who controls publication?** A workflow that publishes every draft lets the writer choose the message. Where approval is required, bind it to the exact artifact and destination. Verify that publication stops if either changes or approval is missing. An independent lead may combine verification, approval and publication if authorized for all three.
+**Who controls publication?** A workflow that publishes every draft lets the writer choose the message. Where approval is required, bind it to the exact artifact and destination. Verify that publication stops if either changes or approval is missing.
 
 See [how delegated authority reaches the result consumer](research/2026-12-15-delegated-authority.md).
 
@@ -136,12 +136,12 @@ Send a live update when a peer can act on it now. Leave routine status for the h
 
 - **One peer can act within the agreed rules.** [Send the owner](research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) the revision, failing input, expected and observed effects, and the blocked check. The owner verifies the local change. The finder repeats the wider comparison. For planner-routed work, return both results to the assigning planner.
 - **Findings overlap or conflict.** Compare the first differing observation under the same assumptions. Keep one repair owner for duplicates and preserve distinct witnesses. For incompatible interpretations, send both cases and the affected work to the nearest lead authorized to decide. Pause only the dependent edits.
-- **A ruling changes several assignments.** Publish the decision once, name what it replaces and notify every affected writer and verifier. Share the corrected requirement with independent investigators while withholding proposed solutions. Check [queued follow-ups](research/2026-12-16-agent-communication.md#can-an-urgent-change-leave-an-older-task-queued). An urgent correction can arrive first and an older task can still start later. [Check that affected workers applied the ruling](operation.md#when-should-the-lead-interrupt-the-rider) before accepting dependent work.
+- **A ruling changes several assignments.** Name what the ruling replaces and [check that every affected owner uses it](research/2026-12-16-agent-communication.md#which-workers-must-apply-a-shared-ruling). Share the corrected requirement with independent investigators while withholding proposed solutions. Check [queued follow-ups](research/2026-12-16-agent-communication.md#can-an-urgent-change-leave-an-older-task-queued). A queued task can restore old instructions after an urgent correction.
 
 ### Keep the session, fork it or start fresh?
 
 - **Retain** a worker for a [correction to its own report](research/2026-12-16-swarm-context.md#when-can-the-same-worker-take-a-follow-up).
-- **Fork** when independent follow-ups need the same costly investigation. Check [which turn and corrections survived](research/2026-12-16-swarm-context.md#which-history-survives). Count an inherited assumption as one source.
+- **Fork** when different follow-ups can reuse the same investigation. Check [which turn and corrections survived](research/2026-12-16-swarm-context.md#which-history-survives). Count an inherited assumption as one source.
 - **Start fresh** for a [separate review](research/2026-12-16-swarm-topologies.md#independent-review-and-validation). Check the [actual brief](research/2026-12-16-swarm-context.md#does-a-fresh-session-give-independent-judgment) for conclusions inherited from the previous attempt.
 - **Rebuild** when continuity is uncertain. Recover the ruling, revision, unresolved checks and remaining limits from outside the conversation. Make them mandatory in the brief. If they do not fit, split the task or narrow it with the owner. Leave prior explanations optional.
 
