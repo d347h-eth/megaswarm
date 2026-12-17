@@ -163,9 +163,15 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 ## Is the swarm helping?
 
-Compare with a capable solo agent on comparable assignments using the same evidence, tools, judge and acceptance authority. Give the solo agent a credible chance to succeed, including any cheap reference probe or [fresh start](coordination.md#keep-the-session-fork-it-or-start-fresh) available to the team.
+**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision.
 
-Compare distinct accepted results, missed obligations and later reversals at [equal spend and, separately, equal time](#what-the-cost-comparisons-measure). Include planning, coordination, failed attempts, waiting, confirmation and integration. Report reviewer time and time to acceptance. If no result qualified, report the spend and zero wins.
+- **A better answer.** If a writer and its tests assume the same disputed behavior, [probe it independently](research/2026-12-17-swarm-advantages.md#did-a-second-agent-change-the-answer). If the probe settles the question, return the case to one writer for repair and an independent verifier for confirmation. Try the same probe with one agent on comparable work.
+- **A competing design.** Ask the lead [which part of the alternative survived](research/2026-12-17-swarm-advantages.md#which-part-of-a-rival-design-survived). If one component settled the dispute, narrow the next comparison to that decision and recheck the combined result.
+- **Earlier delivery.** Look for [required contributions that can overlap](research/2026-12-17-swarm-advantages.md#could-the-lead-still-use-the-return). If the owner would have no time for repairs after the last worker returns, route decisive findings early or narrow the batch. Record when the combined result passes its required review, even if workers continue running.
+
+Compare with a capable solo agent using the same cases, evidence, tools, judge and acceptance authority. Give it access to the same cheap probes and [fresh starts](coordination.md#keep-the-session-fork-it-or-start-fresh). To judge a policy that allows delegation, [count all assigned cases](research/2026-12-17-swarm-advantages.md#which-comparisons-count), including runs that stayed solo. To credit concurrency, show which work overlapped and how the lead used it.
+
+Count distinct accepted results, missed obligations and later reversals at [equal spend and, separately, equal time](#what-the-cost-comparisons-measure). Include planning, coordination, failed attempts, waiting, confirmation and integration. Compare [time to acceptance](research/2026-12-17-swarm-advantages.md#which-budget-matters) where both succeeded. Report tasks solved only by each side, reviewer time and spend. If nothing qualified, report zero wins.
 
 ### Should we keep a change to the swarm?
 
