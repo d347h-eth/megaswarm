@@ -4,7 +4,7 @@ Use agents to **find counterexamples** or **expose gaps in the checks**. Name th
 
 ## Turn evidence into assignments
 
-Decide what to vary, how to control execution and who judges the result. A fuzzer can vary a recorded history, a simulator can reorder pending work, and an independent verifier can check each transition. Use the smallest combination that settles the claim. This is [Megaswarm's synthesis](../research/2026-12-16-verification-synthesis.md).
+Decide what to vary, how to control execution and who judges the result. A fuzzer can vary a recorded history, a simulator can reorder pending work, and an independent verifier can check each transition. Use the smallest combination that settles the claim. This is [Megaswarm's synthesis](../research/2026-12-16-verification-synthesis.md). If the guarantee itself is unclear, [derive it from project evidence](../discovery.md#which-findings-can-become-invariants) first.
 
 ### Which histories are worth exploring?
 
@@ -25,15 +25,24 @@ If inputs and order both matter, start with a short history that reaches the dec
 
 ### Which checks can decide the claim?
 
-**Invariant testing.** If agents [propose a rule from project evidence](../discovery.md#which-findings-can-become-invariants), have its owner approve the assumptions before it can block acceptance. Derive expected effects from the prior state and operation. Copying the implementation's answer into the model can hide an incorrect transition. A correct final total can hide an invalid intermediate step.
+**Invariant testing.** Derive expected effects from the prior state and operation. Copying the implementation's answer into the model can hide an incorrect transition. A correct final total can hide an invalid intermediate step.
 
-When a rule governs timing, separate [acting too early from failing to act when required](../research/2026-12-16-invariant-discovery.md#which-claims-deserve-separate-checks). Give the verifier an early action, an omission past the deadline and a legitimate delay. Observe the actual effect. A queue entry can look correct even if no request reaches its recipient.
-
-Keep proposed checks separate from those approved to block acceptance. Before pooling results, compare [the rules each worker actually loaded](../research/2026-12-16-invariant-discovery.md#what-reaches-the-campaign) and which sites each check covered. Two checkouts of the same revision can load different local rules. Recheck affected sites after a shared edit.
+When a rule governs timing, separate [acting too early from failing to act when required](../research/2026-12-16-invariant-discovery.md#which-claims-deserve-separate-checks). For example, a request may need prior authorization and then be due on the next dispatch. Check premature delivery, omission past the deadline and a legitimate wait followed by timely delivery. Observe the recipient. A correct queue entry alone cannot prove delivery.
 
 For each required behavior, [check what actually ran](../research/2026-12-16-invariant-coverage.md#what-belongs-in-the-denominator). An enabled check may evaluate a subject without making an assertion. Distinguish assertions made (*armed*) from violations reported (*fired*). Even an armed check can skip [the comparison that matters](../research/2026-12-16-verification-synthesis.md#can-the-same-observations-require-different-verdicts). If the setup supplies only one side of a comparison, fix it before spending more on seeds.
 
 **Differential fuzzing.** Run generated cases through both implementations. Require equivalent starting conditions, applicable rules and [comparable observations](../research/2026-12-16-differential-fuzzing.md#which-observations-overlap). Have the verifier adjudicate disagreements against the contract. If both paths share the disputed rule, challenge it independently. For a fixed specification, [consider a proof](#when-can-a-proof-settle-acceptance).
+
+### What work does a proposed invariant create?
+
+Follow one allowed case and one violation through the current build. Assign the first missing step. Split later work only when each owner can demonstrate its contribution without guessing the earlier result.
+
+- **The trigger never occurs.** Give a scenario author the last witnessed state. Start with a fixed case. [Generate histories](#which-histories-are-worth-exploring) if the sequence is unknown. If the failure depends on pending work or fault order, give one writer [the smallest missing simulation control](deterministic-simulation.md#what-should-the-first-writer-build).
+- **The effect is invisible.** Have the harness owner capture the decisive observation before retry or recovery erases it. Ask another reader to trace every path that can commit the effect, including alternate handlers.
+- **The judge accepts the violation or rejects the allowed case.** Give the verifier both histories and the intended distinction. [Challenge the protection](#would-the-protection-reject-the-wrong-behavior) before assigning product repairs.
+- **The violation survives independent replay.** Give one repair owner the earliest wrong decision. Keep the checker, original case and acceptance verdict with the verifier.
+
+Keep drafts outside the approved checks. A rule owner settles the [claim and assumptions](../discovery.md#which-findings-can-become-invariants). The verifier demonstrates the controls below. Before pooling results, confirm [which rules each worker loaded](../research/2026-12-16-invariant-discovery.md#what-reaches-the-campaign) and which paths they exercised. Even identical revisions can load different local rules.
 
 ## Run a verification wave
 
@@ -73,6 +82,8 @@ For each required behavior, [check what actually ran](../research/2026-12-16-inv
 6. **Choose the next challenge.** Record the actual detection and unresolved cases. Reopen the class if the check regresses or a distinct occurrence could escape it. Stop when the selected cases are accounted for or review capacity runs out.
 
 ## Keep generating useful work
+
+**When should a finding reopen discovery?** After a confirmed escape, retain the failing history and identify the assumption the old check missed. Ask where else agents rely on that assumption. [Return to the rule owner](../discovery.md#which-findings-can-become-invariants) if its scope changed. Otherwise try one distinct occurrence against the existing check. Reopen affected cases after shared edits. Close duplicates once the same protection rejects every required violation.
 
 **Which cases should keep running?** Replay protected cases unchanged on the next revision. Let explorers vary copies. Keep rare required transitions and confirmed regressions even if they add no new branches. Before [pruning the corpus](../research/2026-12-16-corpus-replay.md#what-can-the-swarm-reduce), verify that retained cases still exercise each required comparison with checks enabled.
 

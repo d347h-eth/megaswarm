@@ -16,9 +16,15 @@ When the questions can be answered independently, [split the investigation](meth
 
 ### Which findings can become invariants?
 
-Use an issue, design claim, specification or earlier failure to direct exploration. Before using it to reject work, [give readers different questions](research/2026-12-16-invariant-discovery.md#what-should-each-reader-return). One traces who owes what, when and under which assumptions. Another looks for a legitimate history the proposed rule would reject. Require the source and a distinguishing case. Let readers return no rule if the evidence falls short.
+**Start with a consequence the project cannot afford.** Pick a decision where a wrong result might look successful. Ask what a caller must observe and what the existing checks could miss. A report can justify exploration immediately. Before letting a proposed invariant reject another agent's work, establish the rule and demonstrate the check.
 
-Keep disputed claims advisory. Send the distinguishing case to the owner of the rule. Have one reviewer reconcile parallel drafts and [group findings by the protection they need](research/2026-12-16-invariant-discovery.md#how-many-assignments-does-a-defect-ledger-imply). One writer can repair a shared omission while the verifier [checks each distinct obligation](methods/adversarial-verification.md#which-checks-can-decide-the-claim).
+1. **Split the evidence.** Pin the revision and [give readers distinct sources](research/2026-12-16-invariant-discovery.md#what-should-each-reader-return). From an issue, old fix or prior finding, reconstruct the trigger, harm and expected response. From designs and comments, extract assumptions that must hold for a decision to be safe. From a specification or paper, preserve its preconditions and identify which apply to this implementation. Treat copies of one account as a single source.
+2. **Require a testable claim.** Each reader returns the source passage, actor, trigger, required or forbidden effect, observation point and exceptions. Ask for one history that would disprove it. A reader can return no supported rule. Keep guesses about how to instrument it separate.
+3. **Try to disprove the interpretation.** Give a fresh reader the proposed rule and original evidence. Seek a permitted history the rule would reject or a violation it would allow. For conflicting sources, compare versions and assumptions on the same case. Send unresolved intent to the rule owner. Use disputed claims only to choose where to observe.
+4. **Reconcile before dispatch.** Have one reviewer merge equivalent claims while retaining sources. [Group findings by the protection they need](research/2026-12-16-invariant-discovery.md#how-many-assignments-does-a-defect-ledger-imply). Several reports can share one repair. One report can also imply separate duties, such as waiting for permission and then acting before a deadline.
+5. **Assign the missing evidence.** Ask a verifier what the current check would reject. If it already [checks each distinct obligation](methods/adversarial-verification.md#which-checks-can-decide-the-claim) and the case passes, retain the case and stop. Otherwise [give the first gap to its owner](methods/adversarial-verification.md#what-work-does-a-proposed-invariant-create). Prioritize consequential gaps that can recur across assignments.
+
+We adapted [a draft workflow with reported trials](research/2026-12-16-invariant-discovery.md#what-reaches-the-campaign). Its second audit prompt alone establishes no independent approval.
 
 ### Would removing a mechanism help?
 
