@@ -19,7 +19,7 @@
 
 ## Organize the agents
 
-1. [Choose a topology](coordination.md#choose-a-topology). Assign ownership, write boundaries and independent acceptance authority.
+1. [Choose a topology](coordination.md#choose-a-topology). Set ownership, write boundaries, [shared implementation rules](methods/parallel-implementation.md#which-rules-belong-in-every-assignment) and independent acceptance authority.
 2. [Challenge the evaluator](operation.md#protect-the-decision). Before unattended execution, [test whether the swarm enforces its verdict](infrastructure.md#can-we-trust-the-swarm-to-run-unattended).
 3. [Choose infrastructure](infrastructure.md) and [reserve capacity for retries and review](infrastructure.md#can-we-fund-the-next-wave) before [dispatch](operation.md#assignments-and-handoffs).
 

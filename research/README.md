@@ -14,8 +14,9 @@ Thanks to the teams and authors who shared their code, experiments and results. 
 - **Anthropic** — [Claude's C Compiler](https://github.com/anthropics/claudes-c-compiler), [Code Migration Kit](https://github.com/anthropics/code-migration-kit-with-claude-code), [Claude Code plugins](https://github.com/anthropics/claude-plugins-official)
 - **Bun** — [Bun](https://github.com/oven-sh/bun) and the team's [Rust rewrite](https://bun.com/blog/bun-in-rust)
 - **Steve Yegge and the Gas Town team** — [Beads](https://github.com/gastownhall/beads)
-- **wevm** — [Uphill](https://github.com/wevm/uphill)
-- **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
+- **wevm** — [Uphill](https://github.com/wevm/uphill) and its [TigerStyle pack](https://github.com/wevm/uphill/tree/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle)
+- **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle), [TigerStyle](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
+- **kapetan-io** — [Tiger](https://github.com/kapetan-io/tiger), the Go checker [used by Goempo](https://github.com/gakonst/goempo/tree/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/vendor/github.com/kapetan-io/tiger)
 - **Antithesis** — [Antithesis Skills](https://github.com/antithesishq/antithesis-skills) and the [rqlite experiment](https://antithesis.com/blog/2026/mutation-testing/)
 - **OSS Garage** — [Bedrock](https://github.com/oss-garage/bedrock)
 
