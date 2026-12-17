@@ -10,6 +10,18 @@ https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/
 
 **Our synthesis.** Ask one writer for a change the local rules permit and a second for the assumption it could break. Settle the disputed case before repeating the instruction across a swarm. We inspected source and Git history without running the projects. These examples cannot isolate the effect of TigerStyle on swarm productivity or correctness.
 
+## Which rules cross language boundaries?
+
+[Nanocode's Rust guide](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/TIGER_STYLE.md#L26-L32) ties lifecycle and ownership rules to the SDK's [agent instructions](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/AGENTS.md#L12-L18). All three bindings credit those instructions. We found no separate TigerStyle guide in the inspected bindings.
+
+- [TypeScript](https://github.com/nanocodexyz/nanocode-ts/blob/a4c8bfd3ce63a74e23c2ba884a1228bd9d620918/AGENTS.md#L5-L14) translates the Rust enum rule into a discriminated union. Only closing and closed sessions carry a completion promise (`src/Session.ts:33–36,206–217`).
+- [Swift](https://github.com/nanocodexyz/nanocode-swift/blob/df06855f74f97ec8f7545a76462ae18962f787ca/AGENTS.md#L7-L17) keeps the lock restriction on the Rust side and explicitly permits a lock around shared Swift tables (`Sources/Nanocode/Runtime.swift:151–168`).
+- [The C binding](https://github.com/nanocodexyz/libnanocode/blob/e52214ed27ef9a6b65a7ee5bf115c2807b4aeffe/AGENTS.md#L7-L17) requires a lock-free queue on the Rust side and specifies when the host may receive callbacks. After successful startup in poll mode, the sender queues messages and `nanocode_poll` delivers them. Startup errors can call the host directly (`src/bridge.rs:35–51,191–195,249–276,292–308`).
+
+**Our synthesis.** Give a shared guarantee to both writers and ask the verifier to observe it from the caller's side. For poll mode, queue a message, confirm the callback waits for a poll and check what the host receives. A queue implementation check alone cannot settle callback timing.
+
+Nanocode [selects correctness and style](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/.agents/uphill/uphill.yaml#L114-L119) from Uphill's TigerStyle pack. The pack [recognizes six languages](https://github.com/wevm/uphill/blob/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle/metrics/syntax.ts#L4-L16), but its [integer width check](https://github.com/wevm/uphill/blob/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle/metrics/tigerstyle.ts#L148-L149) applies only to Rust and Zig. We found no evidence that all three bindings run this pack.
+
 ## Can a writer replace fixed storage with bounded growth?
 
 TigerBeetle calls for both fixed upper bounds and no allocation after initialization. Tempoflare explicitly adopts static allocation. Its build configuration divides a shared memory budget among fixed arrays in the state store. A writer who respects the item limit but allocates another buffer during execution would still violate that design.
