@@ -44,6 +44,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
 - [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
 - [Zhang et al. on checking cross-agent dependencies](https://arxiv.org/html/2609.32662v1) ([AsynCodeBench](https://github.com/KaituoZhang/AsynCodeBench))
+- [Li et al. on dynamic concurrency failures](https://arxiv.org/html/2610.10263v1) ([annotated runs](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact))
 
 ## Using the studies
 

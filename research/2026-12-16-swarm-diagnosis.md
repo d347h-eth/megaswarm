@@ -69,3 +69,21 @@ https://cursor.com/blog/agent-swarm-model-economics (Contention between planners
 https://arxiv.org/html/2609.32662v1#A5.T6 (also §§3.2–3.4 and Appendix B)
 
 **Our check.** Compare the last accepted build, the first passing handoff and the current build on the same case. If both owners' isolated checks pass but the pair fails, assign one investigator the interaction. If the pair keeps passing while unrelated work remains, leave its owners free to move on.
+
+## What actually timed out?
+
+**December 17 follow-up.** We counted 1,043 `review.json` and 19 `exclusion.json` files at `d7e7b399` in Li et al.'s trajectory release. Across the review files, 650 have nonempty `retained_patterns`, with 804 entries, matching the paper's Table 4. Of those 650, `outcome_relation` is `both_pass` in 161 and `parallel_only_pass` in 15. An annotated coordination problem can cost time without preventing the evaluated result.
+
+https://arxiv.org/html/2610.10263v1 (§§3, 6)
+
+**Three contrasting records.** In each of these NL2Repo cases the parallel run's `parallel/cell.json` lines 9–37 show a timeout and completed evaluation. We followed the cited events in `parallel_evidence`. The consequences are the annotators' interpretations. We did not rerun the jobs.
+
+- **Result available.** On `docopt-ng` the parent issued a blocking wait, received a timeout and waited on the same task again (parent log lines 263–265). The evaluated solution passed. Recover the artifact and check which required reviews are still missing before restarting.
+- **Result unused.** On `unidecode` two verifier results identified the same defect (journal lines 11 and 23). The review records no resolution of that finding before closure. The solution failed. Ask who accepted or rejected the finding and why. Its presence alone cannot explain the final failure.
+- **Check superseded.** On `pylama` the parent edited code after the recorded test result. The trace ends with cancellation (main log lines 145, 225–230). The solution failed. Ask for verification of the actual final revision before attributing the failure to the edit.
+
+https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/docopt-ng/claude/review.json#L1047-L1095
+
+https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/unidecode/claude/review.json#L1134-L1174
+
+https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/pylama/kimi/review.json#L814-L850

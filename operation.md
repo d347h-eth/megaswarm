@@ -60,13 +60,14 @@ Use [one bounded loop](research/2026-12-16-autonomous-campaigns.md#one-start-for
 
 ### Where did progress stop?
 
-Pick one decision that is waiting on a contribution. Compare that attempt with one that reached acceptance. Follow the same task, revision and result through the first point where the paths differ.
+Name the decision that is waiting and the last revision that earned acceptance. Compare one blocked contribution with one that got through. Follow the same attempt from assignment to execution, delivery, independent check and integration. **Intervene at the first missing result.** A busy worker or a completed turn alone says little about progress.
 
-- **No result visible.** [Check the individual worker and the collector](research/2026-12-16-swarm-diagnosis.md#did-the-worker-finish-without-reaching-the-lead) before retrying. A parent can omit child events or wait for the entire batch. Compare each completion time with [when the observer last looked](research/2026-12-16-swarm-diagnosis.md#is-the-observer-falling-behind).
-- **All slots busy.** Find out [what holds each slot](research/2026-12-16-swarm-diagnosis.md#what-is-delaying-the-next-launch). A writer may have finished while review or publication delays the next start. Compare active attempts for duplicate work before buying capacity.
-- **Plenty of reviews, little accepted progress.** [Match a check to the returned change](research/2026-12-16-swarm-diagnosis.md#is-the-lead-actually-checking-the-work). Did it exercise the affected interaction on that revision? If changes are waiting on that check, free review capacity. If it passes while [the handoff still fails](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work), give one investigator the failing pair and repair the check.
+- **No visible result.** [Check the worker and the collector](research/2026-12-16-swarm-diagnosis.md#did-the-worker-finish-without-reaching-the-lead) before retrying. Compare completion time with [when the observer last looked](research/2026-12-16-swarm-diagnosis.md#is-the-observer-falling-behind). If a return is missing but the artifact survives, [recover the attempt](#claims-interruptions-and-recovery) and check the artifact. A batch can be waiting for just one child.
+- **Everyone is busy, but one decision is stuck.** Ask each blocked owner which result would let it proceed. If they all name the same missing input, give it one owner and pause dependent starts. If the input exists, find [what still holds the slots](research/2026-12-16-swarm-diagnosis.md#what-is-delaying-the-next-launch). A reviewer or publishing step can be blocking collection after writers finish.
+- **Completed work changes nothing.** Match each return to the current requirement, its consumer and the decision it changed. [Check for a finding nobody acted on](research/2026-12-16-swarm-diagnosis.md#what-actually-timed-out) before commissioning the same work. If the original need disappeared, close the assignment, cancel queued copies and keep stale results out of acceptance.
+- **The checks pass but the handoff fails.** [Match each check to the changed revision](research/2026-12-16-swarm-diagnosis.md#is-the-lead-actually-checking-the-work) and an input that would expose the old behavior. Compare the [last working pair of components](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work) with the current pair. Give one investigator the first failing interaction. A check near a return in time may have exercised unrelated work.
 
-Change one constraint where possible. Verify that the blocked contribution now reaches its owner and still passes after the next integration.
+Change one constraint where possible. Confirm that the blocked contribution now reaches its owner, passes the relevant check and stays accepted through the next integration. If the queue merely moves, trace the next wait. If the intervention adds cost without improving [accepted progress](#is-the-swarm-helping), undo it or shrink the wave.
 
 ### Which work deserves the rider's attention?
 
@@ -88,7 +89,7 @@ Apply existing requirements directly. Escalate unresolved intent, conflicting pr
 
 ### Workers keep fixing the same failure
 
-Compare their earliest failing observations. If [two claims name one defect](coordination.md#self-assignment-from-a-pool-of-ready-work), keep one writer and preserve distinct evidence. If one failure masks the rest, [survey for independent failures](methods/parallel-implementation.md#differential-execution) separately from the strict run.
+Compare the earliest failing observation, proposed cause, starting tree and input. Keep deliberate independent replication when it tests a contested claim. If [two claims name one defect](coordination.md#self-assignment-from-a-pool-of-ready-work), keep one writer and preserve distinct witnesses. If one failure hides others, [survey separately](methods/parallel-implementation.md#differential-execution). After the fix, check which failures remain before releasing more work.
 
 ### Reviewers keep finding the same mistake
 
@@ -100,15 +101,15 @@ Trace agreement to its sources. [Give a fresh reader the original observations](
 
 ### Planners reverse one another or the lead falls behind
 
-Give a disputed decision to the [nearest common planner](coordination.md#recursive-planners-and-workers). Send the ruling to both groups and check the first combined change. Delegate unrelated decisions to area owners. If one integrator stalls the wave, allow local integration where authorized and reserve joint review for interactions.
+Look at the decisions waiting for the lead. If unrelated approvals queue behind one person, delegate routine rulings within established authority. If several agents need the same answer, give it to the [nearest common planner](coordination.md#recursive-planners-and-workers), notify affected owners and check the first combined change. If owners already agree, verify whether dependent failures clear as the change propagates. Look for shorter waits without more reversals.
 
 ### The evaluator or reviewer cannot keep up
 
-Pause new assignments and protect confirmation of the strongest outstanding result. [Serialize interfering measurements](coordination.md#when-the-evaluator-determines-the-split). [Group common edits](methods/parallel-implementation.md#repeating-a-change-at-scale) while retaining exceptions and individual verdicts. Resume only when review fits the [remaining budget](infrastructure.md#can-we-fund-the-next-wave).
+Compare time waiting for review with time spent checking and repairing. If finished work piles up, reduce new starts and protect confirmation of the strongest result. [Serialize interfering measurements](coordination.md#when-the-evaluator-determines-the-split). If reviewers repeat the same work, [group common edits](methods/parallel-implementation.md#repeating-a-change-at-scale), retaining exceptions and individual verdicts. Resume only when review fits the [remaining budget](infrastructure.md#can-we-fund-the-next-wave). If the checks miss failures, repair them before adding reviewers. If verification keeps repeating the entire investigation, narrow what workers must return to one reproducible case. [Reconsider the split](#spending-rises-while-accepted-progress-stalls) if the lead still has to redo it.
 
 ### Competing candidates plateau
 
-Stop ranking if the evaluator cannot distinguish candidates. [Check ancestry and prompts](methods/competitive-implementation.md#when-agents-should-build-on-each-other) for a shared failed idea. Before switching models or strategy, confirm [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) under the same conditions. Honor controller stops and keep the incumbent when confirmation is unaffordable or gains disappear.
+Stop ranking if the evaluator cannot distinguish candidates. If workers keep trying the same losing idea, [inspect parents, prompts and inherited lessons](methods/competitive-implementation.md#when-agents-should-build-on-each-other). Give one fresh worker the evidence and the constraint that defeated the earlier approach. Require a different prediction before funding another build. Check [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) under the same conditions. Honor controller stops and keep the incumbent when confirmation is unaffordable or gains disappear.
 
 ### Spending rises while accepted progress stalls
 
