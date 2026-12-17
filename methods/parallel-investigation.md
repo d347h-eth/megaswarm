@@ -6,8 +6,18 @@ Split the investigation when agents can **change the same decision with independ
 
 1. **Define the decision.** For a black-box reference, divide the observable behaviors. For a [proposed redesign](../research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), one reader might check the reference, another compare viable designs under the project's constraints and a third trace which callers each must serve. For a disputed result, separate reconstructing the run from challenging the judge. Omit roles that cannot return distinct evidence.
 2. **Fix the scope.** Give each reader a separate session, the same revision, the relevant workload and a budget. [Choose what they can see](../coordination.md#what-each-agent-sees). Keep writes with one owner during investigation.
-3. **Require a witness.** Ask for the claim, exact source or observation, strongest counterexample, remaining uncertainty and the next test that would distinguish explanations. Have the lead check decisive evidence, group duplicates by cause and preserve dissent.
+3. **Require a witness.** Ask for the claim, exact source or observation, strongest counterexample, remaining uncertainty and the next test that would distinguish explanations. Have the lead check decisive evidence. Group duplicates by cause. Keep each source, how the reader found it and any dissent.
 4. **Account for every question.** Keep usable results if a worker fails. [Recover a missing answer](../operation.md#claims-interruptions-and-recovery) only if it matters and budget remains. If answers conflict, compare assumptions and commission one test that distinguishes them. A vote cannot resolve missing evidence.
+
+## What could make every reader wrong?
+
+Ask each reader **where the expected answer came from and what would change it**. Repeating a run can confirm the observation. If both readers derived the expectation from the same reference, count it as one source. A fresh session can still inherit a proposed fix through the task itself.
+
+- **Shared interpretation.** Give one reader the requirements and a real caller. Ask for a case where two interpretations predict different outcomes. [Record the expected result before revealing the patch](../research/2026-12-17-correlated-failures.md#what-did-both-readers-inherit). If the sources conflict, ask the owner to rule on that case.
+- **Shared design or check.** [Ask a challenger](../research/2026-12-17-correlated-failures.md#who-challenges-the-shared-design) for two inputs the design treats as identical but the caller must distinguish. If both verdicts use the same helper, measure the effect at the caller by another route. Resolve a faulty assumption once before assigning local fixes.
+- **Repeated probes.** If readers tried the same inputs, give one investigator a missing condition. [Return counterexamples directly to the lead](../research/2026-12-17-correlated-failures.md#when-should-investigators-exchange-findings) even when the assigned check passes. Withhold proposed fixes from other investigators until they report. Route each confirmed cause to one owner and replay the witnesses on the integrated revision.
+
+**Would another model help?** Name the kind of miss a new reviewer might catch. [Vary the model and the inherited workspace separately](../research/2026-12-17-correlated-failures.md#would-changing-models-cover-more-failures). Compare with another pass by the original model at comparable spend. Track unique confirmed findings, shared misses on known cases and false alarms. Check [which findings survived review](../research/2026-12-17-correlated-failures.md#what-can-disappear-in-review). Keep the draft for direct comparison with any rewrite by the reviewer.
 
 ## Who should write next?
 

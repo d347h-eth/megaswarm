@@ -36,6 +36,7 @@ These projects informed the guides through reports, specifications or integratio
 - **Vercel** — [Turborepo](https://github.com/vercel/turborepo) and [Anthony Shew's optimization campaign](https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans)
 - **Testing and simulation** — [Asymmetric Research](https://asymmetric.com/blog/under-the-hood/), [Unmesh Joshi on DST](https://martinfowler.com/articles/deterministic-simulation-testing.html), [Shuttle](https://github.com/awslabs/shuttle), [rqlite](https://github.com/rqlite/rqlite), [Foundry](https://github.com/foundry-rs/foundry), [proptest](https://github.com/proptest-rs/proptest), [LibAFL](https://github.com/AFLplusplus/LibAFL)
 - **Repair and review** — [AutoCodeRover](https://github.com/AutoCodeRoverSG/auto-code-rover) and its [original study](https://arxiv.org/html/2404.05427v1), [Sonar Foundation Agent](https://www.sonarsource.com/blog/introducing-sonar-foundation-agent/), [Gitar](https://www.sonarsource.com/blog/guardrails-for-a-multi-agent-system/), [HoneyBook](https://honeybook.engineering/we-accidentally-built-an-ai-code-reviewer-that-thinks-like-us-411f7c083629)
+- **Independent review** — [Shopify's Helix](https://shopify.engineering/helix) and [Kodus on review recall](https://kodus.io/en/ai-code-review-recall/)
 - **Product decisions** — [Atlassian](https://www.atlassian.com/blog/jira/ai-built-prototype-to-production), [Flowtivity](https://flowtivity.ai/blog/rebuilt-design-system-claude-opus/), [Denis Stetskov](https://techtrenches.dev/p/shipping-ai-written-code)
 
 ### Empirical studies
@@ -50,6 +51,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
 - [Geng and Neubig on asynchronous delegation](https://arxiv.org/html/2603.21489v2) and [Chang et al. on task switching](https://arxiv.org/html/2611.02017v1) ([Switch-SWE](https://github.com/Miraclecsc/Switch-SWE))
 - [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
+- [Nogueira et al. on failure independence](https://arxiv.org/html/2607.02808v1), [Konstantinou, Tambon and Papadakis on test generation](https://arxiv.org/html/2607.05139v1) and [Xiang et al. on cross-model code review](https://arxiv.org/html/2607.21656v1)
 - [Zhang et al. on checking cross-agent dependencies](https://arxiv.org/html/2609.32662v1) ([AsynCodeBench](https://github.com/KaituoZhang/AsynCodeBench))
 - [Li et al. on dynamic concurrency failures](https://arxiv.org/html/2610.10263v1) ([annotated runs](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact))
 

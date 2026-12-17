@@ -106,7 +106,7 @@ Pause only work that depends on the disputed rule. Have an independent reader co
 
 ### The swarm agrees on an unsupported interpretation
 
-Trace agreement to its sources. [Give a fresh reader the original observations](methods/parallel-investigation.md#discovery-and-validation-need-different-context) without the proposed answer. Suspend decisions if the judge [accepts a known violation](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior). Ask the owner to resolve ambiguity.
+Before adding reviewers, [trace what their answers depend on](methods/parallel-investigation.md#what-could-make-every-reader-wrong). Check whether a dissenting result reached the lead. [Give a fresh reader the original observations](methods/parallel-investigation.md#discovery-and-validation-need-different-context) and a way to challenge the shared assumption. Suspend dependent decisions if the judge [accepts a known violation](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior). Ask the owner to resolve ambiguity.
 
 ### Planners reverse one another or the lead falls behind
 
