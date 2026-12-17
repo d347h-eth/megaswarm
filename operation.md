@@ -163,7 +163,7 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 ## Is the swarm helping?
 
-**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision.
+**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision. If the team keeps repeating the same handoff, [ask what would eliminate it](coordination.md#change-ownership-or-challenge-the-architecture).
 
 - **A better answer.** If a writer and its tests assume the same disputed behavior, [probe it independently](research/2026-12-17-swarm-advantages.md#did-a-second-agent-change-the-answer). If the probe settles the question, return the case to one writer for repair and an independent verifier for confirmation. Try the same probe with one agent on comparable work.
 - **A competing design.** Ask the lead [which part of the alternative survived](research/2026-12-17-swarm-advantages.md#which-part-of-a-rival-design-survived). If one component settled the dispute, narrow the next comparison to that decision and recheck the combined result.
