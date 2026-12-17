@@ -18,7 +18,7 @@ For each [independent contribution](coordination.md#decompose-the-assignment), n
 
 Require a pass on every mandatory case for the submitted revision. A confirmed violation can rule out a candidate early. A missing or disputed result blocks acceptance. [Locate the attempt](#claims-interruptions-and-recovery) before retrying. If a bad result advanced, [trace the verdict through selection](#protect-the-decision).
 
-Check [how complementary patches interact](methods/parallel-implementation.md#when-the-base-moves) or [what actually transferred from a winning candidate](methods/competitive-implementation.md#what-a-win-actually-establishes). Give the [authorized owner](coordination.md#where-should-delegation-stop) the verdict and remaining uncertainty.
+Check [how complementary patches interact](methods/parallel-implementation.md#when-the-base-moves) or [what actually transferred from a winning candidate](methods/competitive-implementation.md#what-a-win-actually-establishes). If several paths survived integration, [identify which one each caller uses](methods/parallel-implementation.md#did-two-writers-take-on-the-same-behavior). Recheck after removing any path. Give the [authorized owner](coordination.md#where-should-delegation-stop) the verdict and remaining uncertainty.
 
 Close a satisfied assignment, [assign a confirmed failure](#choose-the-next-assignment-from-measurements) or [wait for the event that can settle it](#should-the-swarm-wake-again). Evaluate [whether the swarm helped](#is-the-swarm-helping) separately.
 
@@ -46,7 +46,7 @@ Record the losing workload and revision, [why the approach lost](research/2026-1
 
 Separate **what to maintain, what to try next and what to enable**. A lead can [retain a better-tested implementation](research/2026-12-16-campaign-leadership.md#did-the-new-conditions-change-the-decision) while leaving it disabled. If a useful part could also help the incumbent, [test that part separately](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) before paying for the whole design.
 
-When [handing the campaign to another lead](research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), distinguish active code from merged but unused work. Pass on rejected alternatives, unresolved checks, remaining budget and [who can authorize the next trial](#when-should-the-lead-interrupt-the-rider). Identify the next owner, hypothesis and spending limit. Stop if no affordable result would change a decision.
+When [handing the campaign to another lead](research/2026-12-16-campaign-leadership.md#what-reached-the-next-swarm), distinguish active code from merged but unused work. For [temporary paths](methods/parallel-implementation.md#did-two-writers-take-on-the-same-behavior), pass on the owner and the case that would allow retirement. Include rejected alternatives, unresolved checks, remaining budget and [who can authorize the next trial](#when-should-the-lead-interrupt-the-rider). Identify the next owner, hypothesis and spending limit. Stop if no affordable result would change a decision.
 
 ## Should the swarm wake again?
 
@@ -95,7 +95,14 @@ Compare the earliest failing observation, proposed cause, starting tree and inpu
 
 ### Reviewers keep finding the same mistake
 
-Pause work using the suspect instruction. Have an independent reader check one disputed case. [Verify the corrected rule on a sample](methods/parallel-implementation.md#repeating-a-change-at-scale) before resuming. Recheck earlier work that relied on it.
+Pause only work that depends on the disputed rule. Have an independent reader compare a rejected case with a similar case the owner allows.
+
+- If writers and reviewers applied different instructions, [correct the briefs](coordination.md#which-implementation-rules-reach-each-role).
+- If the shared rule is wrong, have its owner revise the instructions, [review changes to the judge separately](#protect-the-decision) and [notify affected agents](coordination.md#which-messages-cannot-wait).
+- If each patch follows the rule but the combination fails, give [one investigator the failing interaction](#where-did-progress-stop).
+- If the rule is sound and the violations are real, assign one owner per confirmed cause. Run a check across the batch if it can reliably distinguish the two cases at low cost.
+
+[Verify the correction on a sample](methods/parallel-implementation.md#repeating-a-change-at-scale) before resuming. Recheck affected work, including earlier approvals.
 
 ### The swarm agrees on an unsupported interpretation
 
@@ -138,9 +145,11 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 **What can the judge establish?** Freeze the cases, expected effects and thresholds before dispatch. Within the project's permissions, automate only decisions the verifier can establish independently. Use partial checks for feedback. If a writer can change the reference, cases, scoring or observations, require independent reproduction with protected checks.
 
+**What blocks acceptance?** A [scoring command can succeed despite a missed target](research/2026-12-17-quality-measurements.md#would-a-higher-score-demonstrate-a-repair). If a check only reports violations of a mandatory rule, send the report to a reviewer who can withhold approval. A total can establish that the batch fits its budget. If each writer has a limit, check each separately.
+
 **Can one writer rely on another's check?** Use types to exclude invalid states, compiler checks for bounds and [a linter for forbidden dependencies](research/2026-12-15-shared-rules.md#goempo-gives-storage-a-filesystem). A well-typed reply can still [misreport whether a write ran](research/2026-12-17-constraint-enforcement.md#did-the-claimed-mutation-run). Have the verifier check [each required effect](research/2026-12-17-constraint-enforcement.md#can-one-writers-improvement-hide-anothers-regression) on the combined revision and [replay the order](methods/adversarial-verification.md#what-should-the-swarm-simulate) if timing matters.
 
-**Would the wrong repair still pass?** Send a known solution, a shortcut that skips work and a [repair that clears the first error but breaks the same promise](research/2026-12-17-constraint-enforcement.md#could-the-repair-disable-the-protection) through the same path. Require the solution to pass and both bad changes to block acceptance. [Verify the exact violation](research/dst/reth.md#when-a-false-record-makes-a-test-pass). An unrelated panic earns no credit. Withhold a required input and confirm acceptance stays blocked.
+**Would the wrong repair still pass?** Send a known solution, a shortcut that skips work and a [repair that clears the first error but breaks the same promise](research/2026-12-17-constraint-enforcement.md#could-the-repair-disable-the-protection) through the same path. Require the solution to pass and both bad changes to fail for the [predicted reason](research/dst/reth.md#when-a-false-record-makes-a-test-pass). Withhold a required input in a separate attempt. Before relying on automatic acceptance, [verify the controller blocks both rejected and incomplete results](infrastructure.md#can-we-trust-the-swarm-to-run-unattended).
 
 **What if there is only one full run?** Try the controls on [a representative case](research/2026-12-15-independent-evaluation.md) or on repeatable stages. Tell the owner what remains unknown. Reserve the final run for the fixed combined revision after local checks. Require every mandatory verdict before acceptance or [parent selection](methods/competitive-implementation.md#when-agents-should-build-on-each-other).
 
