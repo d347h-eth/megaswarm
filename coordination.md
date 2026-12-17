@@ -14,6 +14,16 @@ Split by what workers can establish independently. Two readers can study the sam
 - **A disputed guarantee.** [Divide histories or defect classes](methods/adversarial-verification.md#turn-evidence-into-assignments) among explorers. Give the verifier control of the continuation and verdict.
 - **Missing intent.** Send the decision to its owner. Keep only investigations that could supply new evidence for the ruling.
 
+### Who checks the plan?
+
+Ask for an independent challenge when one assumption could misdirect several workers. Give a fresh reader the original goal, limits and access to the affected callers. Before showing the split, ask [what the swarm must deliver, preserve or retire](research/2026-12-17-planner-verification.md#which-obligations-did-the-planner-miss). Compare with the actual briefs. Which obligation lacks an active owner? Which planned change invalidates another worker's starting point?
+
+- **Proposed shared component.** Ask which existing path comes closest and what it demonstrably lacks. If one probe can settle the choice, [skip the design panel](research/2026-12-17-planner-verification.md#when-should-a-design-review-hold-up-the-writers). Let permitted work common to both plans proceed. Protect time for assembly and verification.
+- **A finding contradicts the plan.** Ask the lead which assignment changed or [what evidence ruled the finding out](research/2026-12-17-planner-verification.md#did-the-lead-use-the-contrary-evidence). Give the writer the decisive observation. If several agents keep reconstructing it, try one owner from investigation through repair. Keep independent acceptance.
+- **Required work looks infeasible.** Compare the forecast with verified completions and remaining capacity. [Revisit priorities](research/2026-12-17-planner-verification.md#when-should-the-lead-reopen-the-split) as that evidence changes. If several assignments depend on a failed assumption, ask for a fresh split of just those obligations.
+
+Keep a local repair with its owner. If the lead repeatedly ignores verified results, ask the rider to reconsider who plans the work. Before transferring control, have the successor [reconstruct current rulings](#keep-the-session-fork-it-or-start-fresh), surviving work and unresolved checks. Judge the new split by whether the missing result reaches its caller and [survives verification](operation.md#where-did-progress-stop).
+
 ### When the evaluator determines the split
 
 **One failure masks the rest.** Preserve the first strict failure. Use a [diagnostic copy with reference substitutions](methods/parallel-implementation.md#differential-execution) to expose later disagreements. Group them by cause before assigning writers. If none can be isolated, keep one owner on the first.
