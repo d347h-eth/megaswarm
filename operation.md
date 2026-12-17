@@ -74,7 +74,7 @@ Apply existing requirements directly. Escalate unresolved intent, conflicting pr
 
 **Propagate and verify the ruling.** Replace obsolete assignments. If an isolated patch is nearly complete, checking it may cost less than redirecting the writer. If a step cannot safely continue or repeat, [verify that it stopped](#claims-interruptions-and-recovery). Update affected writers, judges, delegates and [replacement briefs](coordination.md#keep-the-session-fork-it-or-start-fresh).
 
-[An acknowledgment can precede application of a correction](research/2026-12-15-supervision.md). Match each result to the governing decision and attempt. Ask what already ran and [what remains queued](coordination.md#which-messages-cannot-wait). [Exercise the distinguishing case](research/2026-12-16-agent-communication.md#which-workers-must-apply-a-shared-ruling) on the combined change. Hold late approvals until verified and [revisit decisions that used superseded criteria](methods/competitive-implementation.md#when-the-evidence-changes).
+[Acknowledging a correction](research/2026-12-15-supervision.md) can precede acting on it. Check what already ran and [what remains queued](coordination.md#which-messages-cannot-wait). Give each affected owner the same [case that separates the old and new interpretations](research/2026-12-16-agent-communication.md#which-workers-must-apply-a-shared-ruling). Compare the actual effects against the ruling, then repeat on the combined revision. Hold late approvals and [revisit decisions made under superseded criteria](methods/competitive-implementation.md#when-the-evidence-changes).
 
 ### Workers keep fixing the same failure
 
