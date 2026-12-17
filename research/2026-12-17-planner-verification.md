@@ -14,6 +14,18 @@ December 17, 2026 · Evidence for [challenging a plan](../coordination.md#who-ch
 
 [Glen's field report](https://steve-glen.com/case-studies/unfork-case-study/report/) (chapters 3–4, 12 and 22, excerpts E24, E31, E37, E57–60 and E64). These are the author's reconstructions from transcripts and repository evidence. The author [changed names in the account of two private repositories](https://steve-glen.com/case-studies/unfork-case-study/appendix/).
 
+## Could both writers be right?
+
+**Check the split before adding local tests.** Mediratta et al. constructed pairs of requirements that one solution could satisfy together. In their “contradictory” cases, mechanically combining the two reference patches fails by design. These are deliberately coupled tasks. An actual conflict over what users should get still needs a ruling.
+
+**Our calculation from [ParallACT](https://arxiv.org/html/2611.00314v1) (§§3–4, Tables 1 and 10).** On 50 such cases with Claude Opus 4.8, parallel writers each had their own tests and no communication. The authors report 98% for A, B and the union of their individual passes. That puts both individual passes in the same 49 cases. Only 19 combined results passed. **At least 30 pairs passed both local checks and still failed together.** Giving one agent both requirements and the full tests yielded 49 joint passes.
+
+Without access to those tests, the separate writers achieved 16% joint success. Passing the first writer's tree to the second without edit history reached 54%. One agent given both requirements reached 62%. Those comparisons vary information and execution, so they cannot isolate a staffing effect or predict the benefit of switching mid-run.
+
+**Source check.** In the [released instances](https://github.com/rm206/ParallACT_data_and_code/tree/c212deb174fbc8980212cc1bde5b3f047941f332/dataset/v1), we intersected the paths after `diff --git a/` in `agentA_solution` and `agentB_solution` per file. All 50 contradictory pairs shared a path, but so did 10 of 35 complementary pairs whose reference changes work together. Overlap warrants a question about behavior. It cannot settle ownership.
+
+The [grader](https://github.com/rm206/ParallACT_data_and_code/blob/c212deb174fbc8980212cc1bde5b3f047941f332/eval/grade.py#L115-L170) credits any successful combination, including model reconciliation. See also `eval/grade.py:68–91`, `eval/README.md:13–32` and `running_instances/common/engine/scenarios.py:71–113`. We checked the task set and grading logic. The pass rates come from the paper.
+
 ## When should a design review hold up the writers?
 
 **Check what the plan adds to the system.** In Paper2Frame a reviewer in a separate context first derives the required behavior from the source paper. It then examines where the coding agent proposes to implement each operation. The reviewer can flag a missing value, a default that would undo a step or a duplicate of an existing component. The coding agent checks objections against the paper and revises confirmed mismatches.
