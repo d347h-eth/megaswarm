@@ -118,7 +118,7 @@ Compare time waiting for review with time spent checking and repairing. If finis
 
 ### Competing candidates plateau
 
-Stop ranking if the evaluator cannot distinguish candidates. If workers keep trying the same losing idea, [inspect parents, prompts and inherited lessons](methods/competitive-implementation.md#when-agents-should-build-on-each-other). Give one fresh worker the evidence and the constraint that defeated the earlier approach. Require a different prediction before funding another build. Check [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) under the same conditions. Honor controller stops and keep the incumbent when confirmation is unaffordable or gains disappear.
+Stop ranking if the evaluator cannot distinguish candidates. Before [funding another wave](methods/competitive-implementation.md#is-another-wave-justified), check [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) and [what they inherited](methods/competitive-implementation.md#when-agents-should-build-on-each-other). If each repair revives an earlier failure, keep both cases. Check whether workers were changing each other's inputs. Pause overlapping writes, [locate surviving work](#claims-interruptions-and-recovery) and name one integrator. Have an independent verifier replay both cases on the submitted revision. Take conflicting requirements to their owner. Honor controller stops.
 
 ### Spending rises while accepted progress stalls
 
