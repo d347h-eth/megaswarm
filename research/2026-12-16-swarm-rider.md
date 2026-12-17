@@ -36,7 +36,7 @@ https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/ (Zed
 
 ## Can the rider take on more?
 
-**Personal practice.** Georgios Konstantopoulos describes handling one decision at a time in an inbox.
+**Personal practice.** Georgios Konstantopoulos describes handling one decision at a time in an inbox. His performance display was still in development.
 
 https://www.paradigm.xyz/writing/swarms (November 20, 2026, “Experiment with new ways to interact.”)
 

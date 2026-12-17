@@ -8,6 +8,8 @@ Each finding links to its evidence and limits. Source paths refer to the upstrea
 
 https://www.paradigm.xyz/writing/swarms
 
+https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies
+
 ## Nanocode
 
 Revision `7cf552eee843cf9b06a1258b0f3ab511665b9c13`

@@ -46,9 +46,9 @@ Cursor's February browser report describes removing a bottleneck where every cha
 
 https://cursor.com/blog/self-driving-codebases (Removing the integrator and Commit correctness)
 
-Cursor's July report describes a neutral agent resolving merge conflicts and a reconciler combining conflicting design documents. When workers flagged an overgrown file, the system blocked new commits while another agent split it.
+Cursor's July report describes a neutral agent resolving merge conflicts and a reconciler combining conflicting design documents. When workers flagged an overgrown file, the system blocked new commits while another agent split it. In the Grok 4.5 SQLite runs, the most contested file saw 7,771 conflicts under the old harness and 47 under the new one. The runs differed in duration and several mechanisms changed together. These counts cannot isolate the effect of pausing writers.
 
-https://cursor.com/blog/agent-swarm-model-economics (Failure modes)
+https://cursor.com/blog/agent-swarm-model-economics (Failure modes and A deep dive into the runs)
 
 ## What the history established
 

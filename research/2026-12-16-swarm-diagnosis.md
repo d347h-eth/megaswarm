@@ -46,7 +46,7 @@ See also lines 17–24, 309–315 and 332–334 at this pin. The [recovery study
 
 ## Are the writers converging or undoing work?
 
-**Cursor reports** planners reversing each other's edits. The team separately allowed focused changes that temporarily broke dependents. Locate the disputed decision. If owners alternate between incompatible assumptions, [give one planner the ruling](../operation.md#planners-reverse-one-another-or-the-lead-falls-behind). If they agree, check whether consumers converge on the new behavior across integrations.
+**Cursor reports** planners reversing each other's edits. The team separately allowed focused changes that temporarily broke dependents. Locate the disputed decision. If owners alternate between incompatible assumptions, [give one planner the ruling](../operation.md#planners-reverse-one-another-or-the-lead-falls-behind). If they agree, check whether consumers converge on the new behavior across integrations. Several coordination mechanisms changed together in Cursor's experiment.
 
 https://cursor.com/blog/agent-swarm-model-economics (Contention between planners and Ossification)
 

@@ -157,7 +157,7 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 **What does a retry establish?** Distinguish wrong results, timeouts and missing evidence. Retain first attempts and all costs. Compare strategies under the same budget and retry rules. To replace a score with new executions, [repeat the full set on one build](research/2026-12-15-independent-evaluation.md#what-to-check-in-other-runners).
 
-**Who can change the criteria?** Workers can propose revisions. The authorized owner adopts them. Suspend affected selection and [review changes to the judge separately](research/2026-12-16-swarm-qualification.md#changes-to-the-judge). Repeat the controls. Leave [disputed judgments](methods/generator-evaluator.md#first-establish-who-can-judge) with their owner.
+**Who can change the criteria?** Workers can propose revisions. The authorized owner adopts them. Suspend affected selection and [review changes to the judge separately](research/2026-12-16-swarm-qualification.md#changes-to-the-judge). Repeat the controls. For subjective outcomes, [calibrate the critic](methods/generator-evaluator.md#adapt-the-loop) with the owner and reserve disputed choices for them.
 
 ## Is the swarm helping?
 

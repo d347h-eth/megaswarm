@@ -40,11 +40,11 @@ https://cursor.com/blog/scaling-agents
 
 https://cursor.com/blog/self-driving-codebases
 
-**Cursor's July report.** A reconciler combined conflicting design documents and a neutral agent intervened on merge conflicts. Resolving exceptions differs from having every change wait for one integrator.
+**Cursor's July report.** In the later harness a reconciler combined conflicting design documents, and a neutral agent intervened on merge conflicts. Resolving exceptions differs from having every change wait for one integrator. In the SQLite experiment the old Grok 4.5 run accumulated over 70,000 merge conflicts before being paused inside two hours. The new run recorded under 1,000 in four hours. Several mechanisms changed together. The withheld query suite measured a subset of compatibility. These results cannot isolate one mechanism or establish a benefit over one agent.
 
 https://cursor.com/blog/agent-swarm-model-economics
 
-The [integration study](2026-12-15-concurrent-integration.md#when-to-intervene) covers how workers flagged a contested file for splitting. Goempo's direct requests and Cursor's planner routing give two precedents for [sharing interface decisions](../coordination.md#what-each-agent-sees).
+The [integration study](2026-12-15-concurrent-integration.md#when-to-intervene) covers a contested file in the later experiment. Goempo's direct requests and Cursor's planner routing give two precedents for [sharing interface decisions](../coordination.md#what-each-agent-sees).
 
 ## Parallel reviews and shared checks
 

@@ -17,21 +17,24 @@ Thanks to the teams and authors who shared their code, experiments and results. 
 - **wevm** — [Uphill](https://github.com/wevm/uphill) and its [TigerStyle pack](https://github.com/wevm/uphill/tree/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle)
 - **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle), [TigerStyle](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
 - **kapetan-io** — [Tiger](https://github.com/kapetan-io/tiger), the Go checker [used by Goempo](https://github.com/gakonst/goempo/tree/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/vendor/github.com/kapetan-io/tiger)
+- **Antithesis** — Tempo’s [Reth state-root checks](dst/tempo.md#dst-14--antithesis-and-reth-state-root-checks) and [multi-node workloads](dst/tempo.md#dst-15--antithesis-and-multi-node-zones)
 - **OSS Garage** — [Bedrock](https://github.com/oss-garage/bedrock)
 
 ### Engineering reports and integrations
 
-- **Paradigm** — [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms) and [Goempo's work assignments](2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer)
-- **Tempo** — [Pyramid's use of Nanocode](2026-12-16-swarm-infrastructure.md#what-survives-moving-an-agent) and [Tuner comparisons](2026-12-16-differential-fuzzing.md#can-both-sides-still-replay-a-saved-case)
-- **OpenAI** — [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/), [harness engineering](https://openai.com/index/harness-engineering/)
-- **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/)
-- **Cursor** — [Scaling agents](https://cursor.com/blog/scaling-agents), [self-driving codebases](https://cursor.com/blog/self-driving-codebases), [planner and integration changes](https://cursor.com/blog/agent-swarm-model-economics)
+These projects informed the guides through reports, specifications or integrations in other repositories. Where an implementation was unavailable, the link goes to the published account.
+
+- **Paradigm** — [Matt Huang on swarm-native companies](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies), [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms), [Muse Spark Open Kernel Challenge](https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion)
+- **Tempo** — [Pyramid integration notes](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md), [Tuner and Rift through TempoLang](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md)
+- **OpenAI** — [Symphony](https://github.com/openai/symphony), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/), [harness engineering](https://openai.com/index/harness-engineering/)
+- **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/), [long-running harnesses](https://www.anthropic.com/research/harness-design-long-running-apps), [Anthropic's Lean proof experiment](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
+- **Cursor** — [Scaling agents](https://cursor.com/blog/scaling-agents), [self-driving codebases](https://cursor.com/blog/self-driving-codebases), [swarm economics](https://cursor.com/blog/agent-swarm-model-economics)
+- **Google DeepMind** — [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
 - **Microsoft** — [Compose](https://github.com/microsoft/compose) and the [multi-repository migration study](https://arxiv.org/html/2612.06202v1)
 - **DoltHub** — Tim Sehn's [Gas Town](https://github.com/gastownhall/gastown) campaign on [DoltLite](https://github.com/dolthub/doltlite), from [initial build](https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town/) to [follow-up testing](https://www.dolthub.com/blog/2026-05-05-agents-need-tests-doltlite/)
 - **Ramp and Modal** — [Inspect](https://builders.ramp.com/post/why-we-built-our-background-agent) and [its execution environment](https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal)
 - **Vercel** — [Turborepo](https://github.com/vercel/turborepo) and [Anthony Shew's optimization campaign](https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans)
-
-[Shuttle in Reth](dst/reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code), [Foundry in Tempo](2026-12-16-stateful-properties.md#which-coverage-claims-transfer), [proptest in Tempo](2026-12-16-stateful-properties.md#can-the-model-predict-the-disputed-value) and [LibAFL in TempoLang](2026-12-16-coverage-guided-fuzzing.md#what-does-the-runner-reward) are project integrations. These records establish integration. Whether coding agents used the tools remains open.
+- **Testing and simulation** — [Shuttle](https://github.com/awslabs/shuttle) in [Reth](dst/reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code), [Foundry](https://github.com/foundry-rs/foundry) in [Tempo’s Specs workflow](2026-12-16-stateful-properties.md#which-coverage-claims-transfer), [proptest](https://github.com/proptest-rs/proptest) in [Tempo’s storage tests](2026-12-16-stateful-properties.md#can-the-model-predict-the-disputed-value) and [LibAFL](https://github.com/AFLplusplus/LibAFL) in [TempoLang](2026-12-16-coverage-guided-fuzzing.md#what-does-the-runner-reward). These integrations leave agent use unverified.
 
 ## Using the studies
 
@@ -39,7 +42,9 @@ Thanks to the teams and authors who shared their code, experiments and results. 
 
 ## Follow a claim to the original evidence
 
-- [The initial account](2026-12-14-swarm-riding.md) records the interpretation of Paradigm and the projects examined on December 14. Check the later Git evidence before relying on an early conclusion.
+- `research/2026-12-14-swarm-riding.md` §§1–10 preserve the initial interpretation of Paradigm, the named projects and adjacent experiments. Matt Huang offers an organizational thesis. Georgios Konstantopoulos describes personal practice and proposals. Neither establishes an optimal agent count or a universal integration policy.
+  https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies
+  https://www.paradigm.xyz/writing/swarms
 - `research/2026-12-14-repository-evidence.md` reconstructs a worker handoff and four optimization decisions from public measurements. Its open Git questions led to the next study.
 - `research/2026-12-14-git-history.md` supersedes the initial access limits and resolves specific workflow questions. Use §§1–2 for TempoLang's target and December 2 policy change, §§3–4 for task claims and Goempo's measured revisions, §§5–7 for integration boundaries and Centaur's batch implementation.
 - `research/2026-12-14-commonware.md` separates merged code, research-branch changes and draft prototypes. The accompanying `research/evidence/2026-12-14-commonware.json` retains the sampling boundaries, revisions and measurements.
@@ -60,7 +65,7 @@ The December 14 notes use ArtGod as an application example. The [original study]
 Eighteen fresh read-only sessions each received a different hypothetical assignment and access to the repository without the author's conversation. They were asked for a choice, support, qualifications and their reading order. The review checked the cited passages against the decisions.
 
 - **First nine at `33c1125`.** Agents distinguished complementary work from competing solutions and identified cases for solo work or waiting for a decision. They used specific evidence, including the exclusion of corrected replay state and the difference between reaching a state and detecting an error. One had to search the archive for surviving jobs. Subjective evaluation had little support beyond deferring to the owner.
-- **Nine after expansion.** Fresh agents used the added evidence to notice that pairwise ranking can hide outright rejection, distinguish lease lapse from takeover and challenge what a promotion script transfers. Some looked for the newer sources in the dated archive, prompting the clarification above.
+- **Nine after expansion.** Fresh agents used the added evidence to separate calibrated critique from unresolved intent, notice that pairwise ranking can hide outright rejection, distinguish lease lapse from takeover and challenge what a promotion script transfers. Some looked for the newer sources in the dated archive, prompting the clarification above.
 
 Reading order was self-reported. The responses cited and applied named evidence. There was no comparison group for this check.
 
@@ -100,7 +105,7 @@ The rubric covered the contract, recovery conditions, delivery history, detector
 
 ## Evidence attribution review on December 15, 2026
 
-The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
+The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
 
 Two qualifications matter when reusing the archive. In `research/2026-12-14-git-history.md` §1 the wave reset is an engine option. The pinned TempoLang target leaves it disabled. See [the target configuration](2026-12-16-campaign-invalidation.md#before-borrowing-tempolangs-target). For the cost findings in `research/2026-12-14-swarm-riding.md` §6.5, see [what the cost comparisons measure](../operation.md#what-the-cost-comparisons-measure) before comparing scores at different budgets.
 

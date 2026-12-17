@@ -60,6 +60,10 @@ https://www.paradigm.xyz/writing/swarms
 
 [Decide which rules to give writers](../methods/parallel-implementation.md#which-rules-belong-in-every-assignment) and when a repair needs the rule owner's approval. [The evidence](2026-12-15-shared-rules.md) traces Goempo's import check, Nanocode's counted exceptions and Commonware's maintainer decision. We predicted the import rejection from source. We found no record of that rejection or who could grant an exception.
 
+### SW-13 — Did the team stop using a swarm?
+
+[Cursor removed one integration role](2026-12-16-swarm-topologies.md#planning-and-reconciliation) while planners kept assigning work. [Commonware’s draft](https://github.com/commonwarexyz/monorepo/blob/634fb1e2056725f79bc465ef0d922d787bd50378/sandblaster/README.md#L42-L53) dropped an optimizer and canceled proposed pilots. [Nanocodex RLM](2026-12-15-evidence-reduction.md#when-the-records-need-judgment) missed its calibration target and the [runner still offered both strategies](https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/src/strategies/mod.rs#L12-L17). None of these records establishes that a team abandoned swarming.
+
 ## Follow-up checks
 
 ### SW-15 — Independent editorial review

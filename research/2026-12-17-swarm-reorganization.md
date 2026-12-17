@@ -2,7 +2,7 @@
 
 December 17, 2026 · Evidence for [reorganizing a running swarm](../coordination.md#when-should-the-lead-reorganize-the-swarm).
 
-We checked work records and Git history from Goempo and TempoLang alongside engineering reports from Cursor and OpenAI. We did not rerun the campaigns. The guide's recommendations are our synthesis.
+We checked work records and Git history from Goempo and TempoLang alongside engineering reports from Cursor and OpenAI. Anthropic's lab experiment illustrates one way to divide authority. We did not rerun the campaigns. The guide's recommendations are our synthesis.
 
 ## How many repairs do the findings justify?
 
@@ -22,9 +22,11 @@ In a separate comparison, the team [chose one pipeline to maintain](https://gith
 
 **Separate assignment, design and acceptance.** Goempo's [package owners](https://github.com/gakonst/goempo/blob/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/docs/HOW-IT-WAS-BUILT.md#L53-L75) requested interface changes directly while the lead reassigned work and published the result. Cursor [removed a universal integration step](https://cursor.com/blog/self-driving-codebases) when it delayed unrelated changes. Its [later engineering report](https://cursor.com/blog/agent-swarm-model-economics) describes keeping shared design decisions with planners and bringing in a neutral agent on conflicts. These teams placed authority differently. Neither report establishes a staffing threshold.
 
+**Frontier-lab experiment.** In [Anthropic's Lean run](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) the lead let free helpers claim work across groups. When one dependency dominated, the lead concentrated workers there while helpers continued subdividing it. Central priority and local assignment coexisted. This was a proof exercise with mechanical checking and a [budget extension](2026-12-17-planner-verification.md#when-should-the-lead-reopen-the-split).
+
 ## Should writers share more code or less?
 
-**One file attracted unrelated changes.** [Cursor's engineering report](https://cursor.com/blog/agent-swarm-model-economics) distinguishes conflicting design decisions from repeated edits to an overgrown file. For the latter, workers flagged the file, the harness blocked new commits and an outside agent split it.
+**One file attracted unrelated changes.** [Cursor's engineering report](https://cursor.com/blog/agent-swarm-model-economics) distinguishes conflicting design decisions from repeated edits to an overgrown file. For the latter, workers flagged the file, the harness blocked new commits and an outside agent split it. Cursor changed several parts of the harness together. The reported reduction in conflicts cannot isolate the effect of splitting files.
 
 **Three paths implemented one rule.** [TempoLang's architecture group](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/EXEC_ENGINE.md#L75-L96) recorded separate owners for duplicate receipt generation and a defect in the data passed to all three paths.
 

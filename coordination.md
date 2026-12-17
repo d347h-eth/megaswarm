@@ -18,6 +18,8 @@ Split by what workers can establish independently. Two readers can study the sam
 
 Have a reader outside the proposed change [check the contested assumption](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer). Give each affected owner a chance to confirm the diagnosis or reject it with evidence. If the disputed mechanism never ran, withdraw the claim about its effect. Revise [only the assignments that depended on it](#which-assignments-survive-the-change).
 
+**Required work looks infeasible.** Compare the forecast with verified completions and remaining capacity. [Revisit priorities](research/2026-12-17-planner-verification.md#when-should-the-lead-reopen-the-split) as that evidence changes. If several assignments depend on a failed assumption, ask for a fresh split of just those obligations.
+
 ### When the evaluator determines the split
 
 **One failure masks the rest.** Preserve the first strict failure. Use a [diagnostic copy with reference substitutions](methods/parallel-implementation.md#differential-execution) to expose later disagreements. Group them by cause before assigning writers. If none can be isolated, keep one owner on the first.
@@ -77,7 +79,7 @@ Use a controller when a judge can rank candidates repeatedly and audited results
 - **Several investigations point to one repair.** If every report depends on the same measurement, have a verifier check the effect by another route. Give one writer the smallest input that isolates the cause. Keep distinct cases for replay. [Matching symptoms can hide separate causes](research/2026-12-17-swarm-reorganization.md#how-many-repairs-do-the-findings-justify).
 - **One failure hides the rest.** With an executable reference, have a verifier [expose later failures](methods/parallel-implementation.md#differential-execution) while the owner fixes the first. Add writers only for failures that reproduce independently on equivalent inputs. Recheck which assignments survive the first repair.
 - **A comparison settles a design choice.** Once the agreed test distinguishes the alternatives on the intended workload, give one owner the [selected interface](research/2026-12-17-swarm-reorganization.md#when-can-competitors-start-building-together). Move contenders onto complementary changes they can verify against it. Keep a rival if it still tests an open question or serves a distinct workload. Verify the combination before adopting it.
-- **Everyone waits for the lead.** If unrelated work queues for assignment, [let workers claim ready cases](#self-assignment-from-a-pool-of-ready-work) within their authority. If workers keep reversing the same decision, [give it one owner](research/2026-12-17-swarm-reorganization.md#which-decisions-stay-central).
+- **Everyone waits for the lead.** If unrelated work queues for assignment, [let workers claim ready cases](#self-assignment-from-a-pool-of-ready-work) within their authority. If workers keep reversing the same decision, [give it one owner](research/2026-12-17-swarm-reorganization.md#which-decisions-stay-central). The lead can set one priority while workers divide the work themselves.
 
 ### Change ownership or challenge the architecture?
 
@@ -100,6 +102,8 @@ At the next comparable edit, check whether the predicted wait or repeated repair
 ## Did the requested model actually run?
 
 A reused session can [carry over the old harness](research/2026-12-15-model-evaluation.md#how-could-the-recorded-choice-differ-from-execution). Match the request to [the worker and turn that returned the patch](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust). Keep the requested settings, any fallback and the recorded model and effort separate. If the runtime leaves a setting unknown, leave it unknown in the comparison.
+
+When testing a model change, check [which parent and prompt each writer received](research/2026-12-16-model-allocation.md#did-the-model-selector-change-the-model). A cheaper planner can [commission more expensive work](research/2026-12-16-model-allocation.md#can-changing-the-planner-change-the-worker-bill). Compare total spend through [review and acceptance](operation.md#should-we-keep-a-change-to-the-swarm).
 
 ## Where should delegation stop?
 

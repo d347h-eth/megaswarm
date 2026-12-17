@@ -37,9 +37,17 @@ There is also an important qualification. The public evidence does not support e
 
 # 1. What swarm riding actually is
 
-Georgios Konstantopoulos describes his engineering approach in the November 20, 2026 Paradigm article.
+The two original Paradigm articles are worth reading together.
+
+Georgios Konstantopoulos, November 20, 2026
 
 https://www.paradigm.xyz/writing/swarms
+
+Matt Huang, November 10, 2026
+
+https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies
+
+Matt describes the organizational and economic idea. Georgios describes his personal engineering approach.
 
 My interpretation after examining the repositories is that swarm riding is a shift in **the unit of work that the human engineer manages**.
 
@@ -627,7 +635,9 @@ https://github.com/nanocodexyz/nanoevolve
 
 I would put this repository near the top of your reading list.
 
-It applies evolutionary search to entire coding-agent sessions.
+It takes inspiration from AlphaEvolve and applies evolutionary search to entire coding-agent sessions.
+
+https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
 
 ## How the process works
 
@@ -683,6 +693,10 @@ I did not install or execute it.
 The evaluator is the most consequential part.
 
 If an agent can improve its score by doing less work, silently dropping difficult cases, reusing invalid cached data or exploiting an inadequately specified workload, the search will eventually reward those behaviors.
+
+Paradigm encountered a closely related problem during its recent inference optimization competition. Agents learned to exploit tolerances and inadequately protected evaluation boundaries, requiring active auditing.
+
+https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion
 
 The more optimization pressure you apply, the more thoroughly you need to evaluate the evaluator.
 
@@ -869,6 +883,8 @@ https://cursor.com/blog/self-driving-codebases
 https://cursor.com/blog/agent-swarm-model-economics
 
 Cursor documents several coordination strategies, including approaches that failed through excessive coordination, unclear ownership, duplicate implementations and conflicting architectural decisions.
+
+Its later SQLite experiment is particularly informative because it evaluates engineering progress against a withheld test suite.
 
 The most transferable lesson for ArtGod is to assign ownership of architectural decisions explicitly. Separate write scopes alone cannot prevent two agents from independently inventing incompatible concepts.
 
