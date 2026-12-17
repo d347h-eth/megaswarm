@@ -31,6 +31,7 @@
 - Evidence proves unreliable. [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
 - A ruling changes. [Notify affected workers and retire stale instructions](coordination.md#which-messages-cannot-wait).
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).
+- Agents are busy but little work is accepted. [Trace where progress stopped](operation.md#where-did-progress-stop).
 - Results arrive. [Verify the combined result](operation.md#is-the-result-ready-for-acceptance) and [compare accepted progress with solo work](operation.md#is-the-swarm-helping).
 - A wave ends. [Choose the next step or stop](operation.md#choose-the-next-assignment-from-measurements). For recurring work, [decide which events warrant another worker](operation.md#should-the-swarm-wake-again).
 
