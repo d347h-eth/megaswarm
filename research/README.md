@@ -17,12 +17,12 @@ Thanks to the teams and authors who shared their code, experiments and results. 
 - **wevm** — [Uphill](https://github.com/wevm/uphill) and its [TigerStyle pack](https://github.com/wevm/uphill/tree/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle)
 - **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle), [TigerStyle](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
 - **kapetan-io** — [Tiger](https://github.com/kapetan-io/tiger), the Go checker [used by Goempo](https://github.com/gakonst/goempo/tree/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/vendor/github.com/kapetan-io/tiger)
-- **Antithesis** — Tempo’s [Reth state-root checks](dst/tempo.md#dst-14--antithesis-and-reth-state-root-checks) and [multi-node workloads](dst/tempo.md#dst-15--antithesis-and-multi-node-zones)
+- **Antithesis** — [Agent instructions](https://github.com/antithesishq/antithesis-skills), [hosted mutation testing](https://antithesis.com/blog/2026/mutation-testing/), Tempo’s [Reth state-root checks](dst/tempo.md#dst-14--antithesis-and-reth-state-root-checks) and [multi-node workloads](dst/tempo.md#dst-15--antithesis-and-multi-node-zones)
 - **OSS Garage** — [Bedrock](https://github.com/oss-garage/bedrock)
 
 ### Engineering reports and integrations
 
-These projects informed the guides through reports, specifications or integrations in other repositories. Where an implementation was unavailable, the link goes to the published account.
+First-party reports, specifications and project integrations support different claims. A team’s engineering work can inform the guides even where it predates its use of agents.
 
 - **Paradigm** — [Matt Huang on swarm-native companies](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies), [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms), [Muse Spark Open Kernel Challenge](https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion)
 - **Tempo** — [Pyramid integration notes](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md), [Tuner and Rift through TempoLang](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md)

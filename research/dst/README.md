@@ -1,8 +1,8 @@
 # Deterministic simulation testing for coding swarms
 
-The [framework guide](../../methods/deterministic-simulation.md) draws on [33 implementation studies and four related comparisons](synthesis.md). The review concluded on December 15, 2026. Surviving studies keep their original IDs.
+The [framework guide](../../methods/deterministic-simulation.md) draws on [33 implementation studies and five related comparisons](synthesis.md). The review concluded on December 15, 2026. The original study IDs are preserved, including the gap at DST-30.
 
-Each finding links to its evidence and limits. Source paths refer to the upstream revisions below. The studies distinguish reported outcomes from predictions based on source, proposed controls and measured runs. No simulator was run for this inventory.
+These studies cover how teams hardened their systems and how agents could use those checks. Each finding links to its evidence and limits. Source paths refer to the upstream revisions below. The studies distinguish reported outcomes from predictions based on source, proposed controls and measured runs. No simulator was run for this inventory.
 
 ## References
 
@@ -246,6 +246,12 @@ https://github.com/tigerbeetle/tigerbeetle/blob/7837010de8437bff16dd43953853d638
 
 https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
 
+### DST-29 — Antithesis as an external execution environment
+
+[Check which judge caught the planted defect](comparisons.md#dst-29--antithesis-as-an-external-execution-environment). The report shows 39 distinct run IDs for 46 reported runs. No raw histories or parallel comparison were available.
+
+https://antithesis.com/blog/2026/mutation-testing/
+
 ### DST-41 — Sharing a ready Bedrock guest
 
 [Fork before dispatch](comparisons.md#dst-41--sharing-a-ready-bedrock-guest) when tests need the same running guest. The missing scheduled command is a prediction from source. No matching run trace was found.
@@ -258,7 +264,7 @@ https://github.com/oss-garage/bedrock
 
 ### DST-31 — Compare the implementation studies
 
-[What must a swarm reproduce to judge a repair?](synthesis.md) covers all 33 implementation studies and four related comparisons. Independent repair handoffs are sparsely documented. Gains over solo work remain unmeasured.
+[What must a swarm reproduce to judge a repair?](synthesis.md) covers all 33 implementation studies and five related comparisons. Independent repair handoffs are sparsely documented. Gains over solo work remain unmeasured.
 
 ### DST-32 — Write guidance for building a project-specific DST framework
 

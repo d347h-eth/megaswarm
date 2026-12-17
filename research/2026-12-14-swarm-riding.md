@@ -118,7 +118,7 @@ Nanoevolve implements this pattern.
 
 Agents attempt to falsify the system's guarantees, discover missing scenarios, challenge assumptions and demonstrate weaknesses in the evaluation itself.
 
-TempoLang and Paradigm's Solidity verification projects provide examples.
+TempoLang, Paradigm's Solidity verification projects and Antithesis provide examples.
 
 ### Continuous autonomous improvement
 
@@ -856,11 +856,15 @@ One particularly relevant incident involved evaluating an unchanged binary while
 
 That is directly relevant to multiple agents operating on ArtGod simultaneously.
 
-## TigerBeetle
+## TigerBeetle and Antithesis
 
 https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md
 
 https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
+
+https://antithesis.com/blog/2026/mutation-testing/
+
+Antithesis reports an agent inferring 13 safety properties and challenging them on deliberately faulty builds. The team reports falsifying 11 across 46 runs. Two remained unresolved. The [later comparison](dst/comparisons.md#dst-29--antithesis-as-an-external-execution-environment) separates changes to the driver and checks from the effect of running more trials.
 
 ## Anthropic's parallel compiler project
 
