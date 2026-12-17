@@ -57,6 +57,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Nogueira et al. on failure independence](https://arxiv.org/html/2607.02808v1), [Konstantinou, Tambon and Papadakis on test generation](https://arxiv.org/html/2607.05139v1) and [Xiang et al. on cross-model code review](https://arxiv.org/html/2607.21656v1)
 - [Zhang et al. on checking cross-agent dependencies](https://arxiv.org/html/2609.32662v1) ([AsynCodeBench](https://github.com/KaituoZhang/AsynCodeBench))
 - [Li et al. on dynamic concurrency failures](https://arxiv.org/html/2610.10263v1) ([annotated runs](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact))
+- [Xiaoyang Cao et al. on search visibility](https://arxiv.org/html/2612.10221v1), [Paradigm 3 on swarm performance](https://www.paradigm3.org/research/swarms/) and [Sun et al. on NOVA](https://arxiv.org/html/2612.08441v1)
 
 ## Using the studies
 
