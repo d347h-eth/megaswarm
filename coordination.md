@@ -16,14 +16,7 @@ Split by what workers can establish independently. Two readers can study the sam
 
 ### Who checks the plan?
 
-Ask for an independent challenge when one assumption could misdirect several workers. Give a fresh reader the original goal, limits and access to the affected callers. Before showing the split, ask [what the swarm must deliver, preserve or retire](research/2026-12-17-planner-verification.md#which-obligations-did-the-planner-miss). Compare with the actual briefs. Which obligation lacks an active owner? Which planned change invalidates another worker's starting point?
-
-- **Proposed shared component.** Ask [which existing path comes closest](#change-ownership-or-challenge-the-architecture) and what it demonstrably lacks. If one probe can settle the choice, [skip the design panel](research/2026-12-17-planner-verification.md#when-should-a-design-review-hold-up-the-writers). Before waiting for another review, name the decision it could reverse and the latest time a writer could still act on it. Start permitted work common to both plans.
-- **Two valid changes could undo each other.** Ask each writer for a case that [passes its own checks but breaks the other requirement](research/2026-12-17-planner-verification.md#could-both-writers-be-right). Give one owner both requirements for the contested decision. If the second writer builds on the first, pass along the behavior to preserve and replay both cases after the handoff.
-- **A finding contradicts the plan.** Ask the lead which assignment changed or [what evidence ruled the finding out](research/2026-12-17-planner-verification.md#did-the-lead-use-the-contrary-evidence). Give the writer the decisive observation. If several agents keep reconstructing it, try one owner from investigation through repair. Keep independent acceptance.
-- **Required work looks infeasible.** Compare the forecast with verified completions and remaining capacity. [Revisit priorities](research/2026-12-17-planner-verification.md#when-should-the-lead-reopen-the-split) as that evidence changes. If several assignments depend on a failed assumption, ask for a fresh split of just those obligations.
-
-Keep a local repair with its owner. If the lead repeatedly ignores verified results, ask the rider to reconsider who plans the work. Before transferring control, have the successor [reconstruct current rulings](#keep-the-session-fork-it-or-start-fresh), surviving work and unresolved checks. Judge the new split by whether the missing result reaches its caller and [survives verification](operation.md#where-did-progress-stop).
+Have a reader outside the proposed change [check the contested assumption](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer). Give each affected owner a chance to confirm the diagnosis or reject it with evidence. If the disputed mechanism never ran, withdraw the claim about its effect. Revise [only the assignments that depended on it](#which-assignments-survive-the-change).
 
 ### When the evaluator determines the split
 
@@ -41,11 +34,11 @@ Replan when a result arrives, a required input changes or a task stalls. Ask eac
 - **Merge** investigations that reproduce the same cause. When writers keep changing each other's assumptions, give [one owner the contested decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work). Keep distinct failing cases. Split again after a working handoff demonstrates the shared rule.
 - **Retire** work whose result can no longer change the decision. Confirm the original problem disappeared on the integrated revision. Stop or redirect pending attempts, account for [surviving work](operation.md#claims-interruptions-and-recovery) and notify downstream owners. If a prerequisite failed, decide whether to repair it, replace it or withdraw dependent work.
 
-**Is there a real cycle?** Follow the waits and check who can actually claim work. If a worker can produce the missing input, let it proceed. If the chain loops back with nobody able to start, settle the disputed decision or supply an agreed input so one side can demonstrate its behavior. If the work is inseparable, [give one writer the coupled part](research/2026-12-16-dynamic-scheduling.md#which-result-unlocks-the-next-test). Verify the real interaction before closing the dependency.
+**Is there a real cycle?** Follow the waits and check who can claim the work. A child may be ready while its parent waits. If no owner can start, have the lead settle the [shared decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work) or take responsibility for the prerequisite.
 
 **Which task gets the next slot?** Prefer work that makes a consequential test possible or releases blocked owners who can act on the result. When a required task repeatedly loses to cheaper starts, identify what would slip if it waited another round. If that would block acceptance, [reserve the next slot it can use](research/2026-12-16-dynamic-scheduling.md#what-can-changing-priority-fix). Check that the allocation actually advances a waiting task. If review is full, fund verification first.
 
-**Reuse or start fresh?** [Retain the worker](#keep-the-session-fork-it-or-start-fresh) for a related follow-up that can use its trace. Give an unrelated investigation or blind challenge a clean session. Avoid [interrupting unfinished work](research/2026-12-16-dynamic-scheduling.md#when-should-an-idle-slot-stay-empty) just to fill a slot. Confirm that the worker claimed the new task and received its brief. A dispatcher can count an [idle agent still assigned elsewhere](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent).
+**Can an idle worker take the assignment?** Confirm the claim and the delivered brief. A dispatcher can count [an idle agent still assigned elsewhere](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent).
 
 Ask whether a milestone restricts starting work or only accepting it. [Explore early](research/2026-12-16-dynamic-scheduling.md#when-can-work-move-ahead-of-the-milestone) only where permitted, with a fixed input and budget. Keep the milestone open until its required check passes.
 
@@ -71,7 +64,7 @@ If every patch queues behind one integrator, let owners integrate routine work w
 
 ### Implementer, independent reviewers and fixer
 
-Use separate roles when one mistaken rule could spread across a batch. Let reviewers challenge the proposal independently, then give one fixer the reconciled objections. Escalate errors in the shared rule before applying local repairs everywhere. Reserve review capacity for affected work. [Keep an additional reviewer](operation.md#spending-rises-while-accepted-progress-stalls) when their findings justify the cost. For one artifact, the [original writer can revise it](methods/generator-evaluator.md).
+Use separate roles when one mistaken rule could spread across a batch. Let reviewers challenge the proposal independently, then give one fixer the reconciled objections. Escalate errors in the shared rule before applying local repairs everywhere. Reserve review capacity for affected work. For one artifact, the [original writer can revise it](methods/generator-evaluator.md).
 
 ### Controller and competing populations
 
@@ -84,7 +77,7 @@ Use a controller when a judge can rank candidates repeatedly and audited results
 - **Several investigations point to one repair.** If every report depends on the same measurement, have a verifier check the effect by another route. Give one writer the smallest input that isolates the cause. Keep distinct cases for replay. [Matching symptoms can hide separate causes](research/2026-12-17-swarm-reorganization.md#how-many-repairs-do-the-findings-justify).
 - **One failure hides the rest.** With an executable reference, have a verifier [expose later failures](methods/parallel-implementation.md#differential-execution) while the owner fixes the first. Add writers only for failures that reproduce independently on equivalent inputs. Recheck which assignments survive the first repair.
 - **A comparison settles a design choice.** Once the agreed test distinguishes the alternatives on the intended workload, give one owner the [selected interface](research/2026-12-17-swarm-reorganization.md#when-can-competitors-start-building-together). Move contenders onto complementary changes they can verify against it. Keep a rival if it still tests an open question or serves a distinct workload. Verify the combination before adopting it.
-- **Everyone waits for the lead.** If unrelated work queues for assignment, [let workers claim ready cases](#self-assignment-from-a-pool-of-ready-work) within their authority. If workers keep reversing the same decision, [give it one owner](research/2026-12-17-swarm-reorganization.md#which-decisions-stay-central). The lead can set one priority while workers divide the work themselves.
+- **Everyone waits for the lead.** If unrelated work queues for assignment, [let workers claim ready cases](#self-assignment-from-a-pool-of-ready-work) within their authority. If workers keep reversing the same decision, [give it one owner](research/2026-12-17-swarm-reorganization.md#which-decisions-stay-central).
 
 ### Change ownership or challenge the architecture?
 
@@ -104,22 +97,9 @@ Retire superseded requests and [locate surviving jobs](operation.md#claims-inter
 
 At the next comparable edit, check whether the predicted wait or repeated repair disappeared and the result still passed integration. Include time spent on the switch. If the cost merely moved to another worker or reviewer, [reconsider the split](operation.md#should-we-keep-a-change-to-the-swarm).
 
-## Which role needs a different model?
+## Did the requested model actually run?
 
-Spend additional reasoning where **a mistaken judgment would send several workers in the wrong direction**. Examples include choosing between designs, interpreting a disputed guarantee and reconciling incompatible results. Give the disputed judgment to a capable lead or independent verifier. If nobody can test the proposed answer, spend the next attempt on a distinguishing check. Return unresolved intent to its owner.
-
-Try a cheaper worker for a bounded probe or a change with a stable interface and an independent check. Ask for the revision, input, predicted effect, observed result and replay command. Have the verifier repeat the decisive case and a nearby case that should still pass. If verification requires repeating the search, narrow the assignment or keep it with one writer.
-
-### What would another attempt change?
-
-- **Every worker lacks the same input, tool or ruling.** Assign the prerequisite once. Challenge a disputed check before judging worker ability.
-- **The worker still has a useful lead.** Keep it for the next discriminating test. If it keeps repeating one explanation, [restart with the verified evidence](#keep-the-session-fork-it-or-start-fresh) and ask for a competing explanation.
-- **Parts work alone and fail together.** Transfer the smallest failing combination to one integration owner. Preserve both local results. Ask which assumption fails across the handoff.
-- **The same local obligation fails under a trusted check.** Confirm the worker had the required inputs, permissions and time. If the miss persists, [try a more capable worker](research/2026-12-16-model-allocation.md#who-should-get-the-next-attempt) on that case within the remaining budget. Decide in advance which result would justify another attempt. Failure alone cannot identify a model limit.
-
-**What crosses the handoff?** Preserve the original task, current rulings, evidence and a recoverable checkpoint. [Locate surviving work](operation.md#claims-interruptions-and-recovery) before authorizing another writer. For interrupted work, transfer observations that would be expensive to reconstruct. For a suspect diagnosis, give the replacement a chance to interpret the facts independently. If the edits themselves are suspect, retain a clean starting point as well. [Evidence on transferring history varies](research/2026-12-16-model-allocation.md#what-should-the-replacement-inherit) with the direction and reason for the switch.
-
-**Was it worth it?** If the replacement saw the earlier findings, credit the handoff. To compare models, match the hints and [verify the actual model, effort and starting tree](research/2026-12-16-model-allocation.md#did-the-model-selector-change-the-model). Count [lead effort, review and rework](research/2026-12-16-model-allocation.md#does-the-cheaper-team-beat-doing-it-solo), including [work a new planner commissions](research/2026-12-16-model-allocation.md#can-changing-the-planner-change-the-worker-bill). Keep the switch only if [accepted work improves at comparable cost or time](operation.md#should-we-keep-a-change-to-the-swarm). No general price or failure-count threshold is established.
+A reused session can [carry over the old harness](research/2026-12-15-model-evaluation.md#how-could-the-recorded-choice-differ-from-execution). Match the request to [the worker and turn that returned the patch](research/2026-12-15-model-evaluation.md#which-worker-records-would-we-trust). Keep the requested settings, any fallback and the recorded model and effort separate. If the runtime leaves a setting unknown, leave it unknown in the comparison.
 
 ## Where should delegation stop?
 
@@ -148,21 +128,17 @@ Before extending a [new or revised rule](research/2026-12-17-implementation-inst
 
 ### Which messages cannot wait?
 
-Send a [live update](research/2026-12-16-agent-communication.md#does-a-live-channel-pay) if another worker could use it now to avoid invalid work or unblock a decision. Keep routine progress for the handoff.
+Send a live update when a peer can act on it now. Leave routine status for the handoff.
 
 - **One peer can act within the agreed rules.** [Send the owner](research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) the revision, failing input, expected and observed effects, and the blocked check. The owner verifies the local change. The finder repeats the wider comparison. For planner-routed work, return both results to the assigning planner.
 - **Findings overlap or conflict.** Compare the first differing observation under the same assumptions. Keep one repair owner for duplicates and preserve distinct witnesses. For incompatible interpretations, send both cases and the affected work to the nearest lead authorized to decide. Pause only the dependent edits.
 - **A ruling changes several assignments.** Publish the decision once, name what it replaces and notify every affected writer and verifier. Share the corrected requirement with independent investigators while withholding proposed solutions. Check [queued follow-ups](research/2026-12-16-agent-communication.md#can-an-urgent-change-leave-an-older-task-queued). An urgent correction can arrive first and an older task can still start later. [Check that affected workers applied the ruling](operation.md#when-should-the-lead-interrupt-the-rider) before accepting dependent work.
 
-**What changes as the swarm grows?** If each of `n` workers sends one update to every peer, that round costs `n × (n − 1)` deliveries. If several agents keep requesting the same fact, [put it in the shared brief](research/2026-12-16-agent-communication.md#when-does-writing-once-help). When one output already supplies the next worker's input, try dropping the extra report. If the lead spends its time forwarding routine requests, let the two owners talk directly within their authority.
-
-Count repeated questions and rejected sends separately from useful exchanges. A single broadcast can still demand a read from every worker. Verify who received it before relying on it. Keep the change if comparable assignments show less waiting or rework without more missed corrections or higher total cost. Restore direct contact if decisions arrive late. There is no established team-size threshold for switching channels.
-
 ### Keep the session, fork it or start fresh?
 
-- **Retain** a worker that can use its last trace to correct a report or choose a distinguishing input.
+- **Retain** a worker for a [correction to its own report](research/2026-12-16-swarm-context.md#when-can-the-same-worker-take-a-follow-up).
 - **Fork** when independent follow-ups need the same costly investigation. Check [which turn and corrections survived](research/2026-12-16-swarm-context.md#which-history-survives). Count an inherited assumption as one source.
-- **Restart** an investigator that keeps testing one example while obligations go unchecked. Supply the same code, original scope and verified coverage. Protect the reference across the first build. Compare [new cases settled at equal spend](research/2026-12-16-swarm-context.md#when-did-a-restart-help), including repeated work. An early gain can disappear by the end.
+- **Start fresh** for a [separate review](research/2026-12-16-swarm-topologies.md#independent-review-and-validation). Check the [actual brief](research/2026-12-16-swarm-context.md#does-a-fresh-session-give-independent-judgment) for conclusions inherited from the previous attempt.
 - **Rebuild** when continuity is uncertain. Recover the ruling, revision, unresolved checks and remaining limits from outside the conversation. Make them mandatory in the brief. If they do not fit, split the task or narrow it with the owner. Leave prior explanations optional.
 
 **Test the handoff.** Change a requirement on a disposable task. [Rebuild before and after acknowledgment](research/2026-12-16-swarm-context.md#can-the-brief-lose-a-correction), then after compaction and restart. Verify the next worker receives the ruling and can retrieve the evidence. Withhold the newly required verdict. If the old result still passes, [repair the acceptance check](operation.md#protect-the-decision).
@@ -171,8 +147,6 @@ Count repeated questions and rejected sends separately from useful exchanges. A 
 
 **What must survive?** Send an isolated failure and the reviewer's reason to its owner. If several workers repeat it, [check the shared instruction](operation.md#reviewers-keep-finding-the-same-mistake). For changed criteria, [verify the ruling](operation.md#when-should-the-lead-interrupt-the-rider) before carrying results forward. For recurring defects, preserve the trigger and required behavior. After a rewrite, have a verifier [plant the fault on a disposable copy](research/2026-12-17-campaign-learning.md#can-a-historical-check-still-protect-the-next-campaign). Require the current path to reject it for the intended reason before relying on the inherited check.
 
-**Who needs the advice?** Send a tactic only to workers facing the same constraint. Include a similar case where it should be skipped. Before wider use, compare [fresh workers with and without the advice](research/2026-12-17-campaign-learning.md#should-every-worker-receive-the-lesson) on unseen cases under the same budget. Check who acted on it, gains and losses by case and the cost of producing it. Withdraw advice that causes an unacceptable miss and confirm it no longer reaches new workers.
-
 **Does an old rejection still apply?** Keep the rejected approach, revision, workload and full verdict. Before steering workers away from it, [check the original reason](research/2026-12-15-inherited-knowledge.md). When the condition changes, [retest the decision](operation.md#when-should-a-lead-reopen-an-approach) and update pending prompts. If the original judgment was unsound, [trace the decisions that depended on it](methods/competitive-implementation.md#when-the-evidence-changes).
 
-**When should workers start fresh?** If writers repeatedly work around an [inherited constraint](research/2026-12-17-campaign-learning.md#who-challenges-an-inherited-design), ask a fresh investigator [which caller still needs it](#change-ownership-or-challenge-the-architecture). Withhold the old rationale until the investigator commits to a prediction. If competing writers stall, try [restarting from the verified incumbent](research/2026-12-17-campaign-learning.md#what-should-a-fresh-search-team-keep) with prior attempts out of view. Keep current obligations, judge and stop conditions. Compare accepted progress against continuing from that checkpoint.
+**Does a shared constraint still apply?** If a change requires repeated workarounds, [challenge the design](#change-ownership-or-challenge-the-architecture). Ask the owner to show a caller that still needs the mechanism and verify that behavior on the combined revision.

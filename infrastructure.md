@@ -19,7 +19,7 @@ If workers duplicate repairs, check whether [separate claims describe the same d
 
 ### 2. Structured local orchestration
 
-**The lead keeps reconstructing what is ready.** [Move live assignments](#moving-live-work-out-of-markdown) where the launcher can query blockers and outcomes. If one dispatcher can [recover from an existing tracker and workspaces](research/2026-12-16-swarm-infrastructure.md#what-can-stay-local), use those. A single search controller may need only candidate history and artifact references.
+**The lead keeps reconstructing what is ready.** [Move live assignments](#moving-live-work-out-of-markdown) where the launcher can query blockers and outcomes. For one search controller, [candidate history and artifact references](research/2026-12-16-swarm-infrastructure.md#what-can-stay-local) may suffice.
 
 For workers taking ready tasks, [claim before starting a model session](research/2026-12-14-git-history.md#3-nanocode-assigns-work-before-spending-inference). Pass the worker its task and claim. Renew while it runs. If the process exits without a verdict, check for surviving jobs before [releasing unresolved work](research/2026-12-16-swarm-infrastructure.md#one-task-protocol-across-machines). Verify the artifact independently.
 

@@ -2,7 +2,7 @@
 
 A swarm can reproduce a stall every time and still send it to the wrong owner. **Keep the production code that makes the disputed decision and give the verifier a way to distinguish competing causes.** If a fixed case settles the dispute, one owner can take it. Deterministic simulation testing (DST) earns its cost when agents need to discover which order of events exposes the failure and replay that history independently.
 
-This is Megaswarm's synthesis of [33 implementation studies and five related comparisons](README.md). All are complete. The choices and proposed controls are ours. The studies draw on pinned code, saved artifacts and team reports. We ran no upstream code.
+This is Megaswarm's synthesis of [33 implementation studies and four related comparisons](README.md). All are complete. The choices and proposed controls are ours. The studies draw on pinned code, saved artifacts and team reports. We ran no upstream code.
 
 ## Can two agents investigate the same stall independently?
 
@@ -63,8 +63,6 @@ For a search controller, even a timed-out writer may leave useful work. [Nanoevo
 ## Which checks can decide acceptance?
 
 **When a failure is expected, require its cause.** [Commonware's progress checker](commonware.md#dst-27--commonwares-false-stall-and-planted-stall) could count delivery during its own queries and then wait for another. Pair normal receipt with withholding the same owed delivery. A fixed history can test the verdict. Scheduling the actor alongside the checker exposes the observation race. The retained test withholds deliveries and checks the alarm name alone. A verifier still needs to show which delivery triggered it.
-
-Letting an explorer change the judge can improve detection. It also changes the comparison. In [Antithesis's rqlite report](comparisons.md#dst-29--antithesis-as-an-external-execution-environment), one new internal check failed while both original external checks kept passing. The team reports falsifying 11 of 13 inferred properties on deliberately faulty builds, three only after changing drivers or checks. Our recount found 39 distinct displayed run IDs for 46 reported runs. Preserve the old judge, compare both on the same histories and reserve a second case before crediting broader detection.
 
 **Which checks should writers run?** [Nanocode's focused checks](nanocode.md#dst-03--how-the-simulator-becomes-a-development-gate) reduce planned batches, yet some scheduled names would fail before simulation and an unrelated failure can count as a catch. Give writers a focused regression once it distinguishes the old behavior from the repair. For a known case a direct assertion is cheaper than collecting reports. [Reth's Bedrock examples](reth.md#dst-25--assertions-for-bedrock) let execution continue after a false observation and can silently omit it. We found no Reth workload using them. If later events matter, budget for a verifier to match the required observations to each attempt and reject missing evidence.
 

@@ -38,13 +38,7 @@ Promote only when the required checks and gain hold for the intended use. A narr
 
 ### Is another wave justified?
 
-**Is the queue short of ideas or verdicts?** If [promising candidates are waiting for confirmation](../research/2026-12-17-swarm-convergence.md#which-role-would-unblock-a-stalled-search), pause new starts. Give one owner the surviving jobs, the exact candidates and a way to resume when capacity returns. If fast checks no longer predict the deciding test, have a verifier compare both on known cases before discarding more ideas.
-
-**What stopped improving?** Compare the last accepted build, the current leader and the integrated revision on the same cases. If the [score has reached its ceiling](../research/2026-12-17-swarm-convergence.md#can-the-judge-still-distinguish-useful-changes), stop ranking and ask whether that meets the objective. If gains vanish on independent inputs, [challenge the judge](#when-the-evidence-changes). If they vanish at integration, [give one owner the handoff](../research/2026-12-17-swarm-convergence.md#did-work-stall-or-did-the-tested-revision-move).
-
-**Would the next worker try something different?** [Check what actually ran](../research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize). Compare ancestry, mechanisms and failures. If [one early leader attracts most writers](../research/2026-12-17-swarm-convergence.md#has-the-search-narrowed-too-soon), leave any further refinement to one owner after review. Give a fresh challenger the evidence and constraints without the leading solution. Before funding a change of model, strategy or context, require a different prediction and a test that could refute it. [Reopen a rejected option](../research/2026-12-16-competing-architectures.md#when-should-the-lead-reopen-a-rejected-option) when a change to its limiting resource could reverse the decision.
-
-**Would a win matter?** Have someone outside the leading approach check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value). If eliminating it would still miss the minimum useful gain, retire that assignment. If all contenders depend on the same disputed mechanism, [challenge that constraint](../coordination.md#change-ownership-or-challenge-the-architecture). After a redesign, locate the new bottleneck before [reassigning the team](../coordination.md#which-assignments-survive-the-change). Stop if no worthwhile comparison and confirmation fit the budget.
+**Would another improvement matter?** Check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value) on the integrated revision. If another writer removed the bottleneck, retire the assignment. If the work moved, [reassign it](../coordination.md#which-assignments-survive-the-change) only after confirming what still limits the result. [Reopen a rejected option](../research/2026-12-16-competing-architectures.md#when-should-the-lead-reopen-a-rejected-option) when a change to its limiting resource could reverse the decision. Honor controller stops.
 
 ### Can the controller enforce the comparison?
 
@@ -67,7 +61,6 @@ Withdraw affected verdicts. Preserve attempts, patches and spend. Cancel obsolet
 - **Rescore** complete observations tied to the exact run if only the judge changed. A wrong baseline score can invalidate every gain while leaving individual measurements useful.
 - **Rejudge affected pairs.** Keep human labels only for the same question, criteria and answers shown. Exclude late replies to obsolete surveys and refit the ranking.
 - **Rerun** affected comparisons in full if observations are missing or a faulty input, simulator or binary could have changed the work done. Move promising edits onto a verified base if necessary.
-- **Redesign** a task that can pass without the behavior being tested. One author can implement three matching interfaces. Testing coordination requires seeing who had to agree.
 
 **Can agents use a parent again?** Independently confirm and review the whole candidate against the incumbent under the corrected rules. A descendant can qualify without rerunning every ancestor. Crediting its last edit requires a valid comparison with its parent. Count work guided by withdrawn lessons as an informed attempt. Use fresh workers and prompts if the comparison requires independence.
 

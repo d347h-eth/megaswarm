@@ -37,17 +37,9 @@ There is also an important qualification. The public evidence does not support e
 
 # 1. What swarm riding actually is
 
-The two original Paradigm articles are worth reading together.
-
-Georgios Konstantopoulos, November 20, 2026
+Georgios Konstantopoulos describes his engineering approach in the November 20, 2026 Paradigm article.
 
 https://www.paradigm.xyz/writing/swarms
-
-Matt Huang, November 10, 2026
-
-https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies
-
-Matt describes the organizational and economic idea. Georgios describes his personal engineering approach.
 
 My interpretation after examining the repositories is that swarm riding is a shift in **the unit of work that the human engineer manages**.
 
@@ -118,7 +110,7 @@ Nanoevolve implements this pattern.
 
 Agents attempt to falsify the system's guarantees, discover missing scenarios, challenge assumptions and demonstrate weaknesses in the evaluation itself.
 
-TempoLang, Paradigm's Solidity verification projects and Antithesis provide excellent examples.
+TempoLang and Paradigm's Solidity verification projects provide examples.
 
 ### Continuous autonomous improvement
 
@@ -625,16 +617,6 @@ The authors explicitly qualify the preliminary nature of the comparison.
 
 Their broader interpretation is sensible. Delegating ordinary sequential debugging can duplicate context, increase coordination overhead and consume inference budget without producing additional progress.
 
-This finding also appears in independent research.
-
-https://arxiv.org/abs/2611.33893
-
-https://arxiv.org/abs/2610.17471
-
-One study of repository-construction tasks found average improvements of approximately one to five percentage points with costs reaching 3.8 times those of a single agent. Another found substantial differences depending on whether agents were assigned planning, implementation or verification work.
-
-These are experimental results on particular workloads and models. They establish a compelling reason to measure your own workflow.
-
 **The objective is useful engineering progress per unit of time, money and human attention. Agent count is an input.**
 
 ---
@@ -645,9 +627,7 @@ https://github.com/nanocodexyz/nanoevolve
 
 I would put this repository near the top of your reading list.
 
-It takes inspiration from AlphaEvolve and applies evolutionary search to entire coding-agent sessions.
-
-https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+It applies evolutionary search to entire coding-agent sessions.
 
 ## How the process works
 
@@ -703,10 +683,6 @@ I did not install or execute it.
 The evaluator is the most consequential part.
 
 If an agent can improve its score by doing less work, silently dropping difficult cases, reusing invalid cached data or exploiting an inadequately specified workload, the search will eventually reward those behaviors.
-
-Paradigm encountered a closely related problem during its recent inference optimization competition. Agents learned to exploit tolerances and inadequately protected evaluation boundaries, requiring active auditing.
-
-https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion
 
 The more optimization pressure you apply, the more thoroughly you need to evaluate the evaluator.
 
@@ -866,19 +842,11 @@ One particularly relevant incident involved evaluating an unchanged binary while
 
 That is directly relevant to multiple agents operating on ArtGod simultaneously.
 
-## TigerBeetle and Antithesis
+## TigerBeetle
 
 https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/internals/vopr.md
 
 https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
-
-https://antithesis.com/blog/2026/mutation-testing/
-
-Antithesis describes an actual experiment in which agents extracted 13 safety properties from a distributed system and attempted to validate them by introducing defects.
-
-They report deliberately falsifying 11 properties across 46 test runs. Two remained unresolved.
-
-This is probably the closest adjacent case study to what I would want your ArtGod correctness swarm to accomplish.
 
 ## Anthropic's parallel compiler project
 
@@ -901,8 +869,6 @@ https://cursor.com/blog/self-driving-codebases
 https://cursor.com/blog/agent-swarm-model-economics
 
 Cursor documents several coordination strategies, including approaches that failed through excessive coordination, unclear ownership, duplicate implementations and conflicting architectural decisions.
-
-Its later SQLite experiment is particularly informative because it evaluates engineering progress against a withheld test suite.
 
 The most transferable lesson for ArtGod is to assign ownership of architectural decisions explicitly. Separate write scopes alone cannot prevent two agents from independently inventing incompatible concepts.
 
@@ -1887,7 +1853,7 @@ The ability to run many agents becomes enormously valuable once they can tell, w
 
 ## Research boundaries and handoff
 
-I examined the five requested repositories, adjacent projects across their ecosystems, relevant engineering reports, selected pull requests and independent research. Some GitHub files and histories were unavailable through the web reader. Direct GitHub CLI access also failed because of the sandbox's network restrictions. I could therefore verify public documentation and selected implementation evidence, with limited visibility into private infrastructure, complete agent transcripts and repository history.
+I examined the five requested repositories, adjacent projects across their ecosystems, relevant engineering reports and selected pull requests. Some GitHub files and histories were unavailable through the web reader. Direct GitHub CLI access also failed because of the sandbox's network restrictions. I could therefore verify public documentation and selected implementation evidence, with limited visibility into private infrastructure, complete agent transcripts and repository history.
 
 The ArtGod findings include direct local source inspection, retained evidence verification, read-only campaign planning and the historical scheduling calculation. I did not execute new QEMU workloads, install tools, launch a swarm, modify repositories or create research files. The complete guide is contained in this response.
 

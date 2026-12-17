@@ -62,4 +62,4 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 ## What evidence supports using more agents?
 
-Tempo reports [integration conflicts across five sets of checks](2026-12-16-invariant-coverage.md#can-the-checks-be-written-in-parallel). Different rules still touched the same reader and registry. The report identifies no agent assignments. Asymmetric Research describes [agents proposing checks and engineers reviewing discrepancies](2026-12-14-commonware.md#keep-exploration-cheap-and-reproduction-precise). The division of labor in the guide is our recommendation. These accounts do not establish a single deployed workflow combining every technique, or a gain over one agent at equal spend.
+Tempo reports [integration conflicts across five sets of checks](2026-12-16-invariant-coverage.md#can-the-checks-be-written-in-parallel). Different rules still touched the same reader and registry. The report identifies no agent assignments. The division of labor in the guide is our recommendation. This evidence establishes no gain over one agent at equal spend.

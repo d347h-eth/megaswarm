@@ -43,7 +43,7 @@ Two concrete examples explain why I would avoid treating PR volume as a measure 
   https://github.com/commonwarexyz/monorepo/pull/6243
   https://github.com/commonwarexyz/monorepo/pull/6244
 
-The evidence supports substantial agent-assisted development and deliberate distribution of work. I could not verify a team-wide swarm launch date, a standard agent count, or use of Nanocode's board or Nanoevolve as the controller. The clearest descriptions of what agents actually do come from Commonware's testing partner and the experimental source below.
+The evidence supports substantial agent-assisted development and deliberate distribution of work. I could not verify a team-wide swarm launch date, a standard agent count, or use of Nanocode's board or Nanoevolve as the controller.
 
 For a small team, I would borrow the review structure. Let independent workers investigate the contract, the measurements and the alternative explanation in parallel. Once two changes depend on the same new interface, put the interface first and have the next change name its exact base. Check the combined behavior after integration.
 
@@ -68,12 +68,6 @@ https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096e
 https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/consensus/fuzz/README.md#L39-L57
 
 https://github.com/commonwarexyz/monorepo/pull/5774
-
-A wider campaign serves a different purpose. Asymmetric Research's Denis Kolegov reported in June 2026 that its internal platform continuously exercised 90 targets, including validated agent-generated ones. He describes agents reconciling specifications with Rust code and proposing checks. A reproducible discrepancy goes to engineering review. In one example, review established that the input lay outside the function's contract. The team clarified the precondition and used it in later tests.
-
-The partner explicitly classified broader requirement-guided and model-guided experiments as research. The 90-target figure is a historical count of test workloads. It tells us nothing about concurrent agent sessions.
-
-https://asymmetric.com/blog/under-the-hood/
 
 ### Make different questions use different execution assumptions
 
@@ -216,7 +210,7 @@ https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096e
 
 https://github.com/commonwarexyz/monorepo/blob/c4cfe2a21a5281be721069f987417096edc3dc4a/.github/workflows/slow.yml
 
-At the sampled revision, Fast had 95 successful jobs and one skipped cooldown job. Slow had 80 successful jobs, 34 of them fuzz jobs. These jobs can each run several targets. They do not correspond one-to-one to the testing partner's continuous workloads.
+At the sampled revision, Fast had 95 successful jobs and one skipped cooldown job. Slow had 80 successful jobs, 34 of them fuzz jobs. These jobs can each run several targets.
 
 https://github.com/commonwarexyz/monorepo/actions/runs/49353335305
 
@@ -248,4 +242,4 @@ I fetched the public monorepo over SSH with full history, all advertised branche
 
 The accompanying JSON stores the period definitions, PR numbers, co-author detection rule, observed branch settings, selected PR revisions, CI run IDs and benchmark values. I omitted private session addresses and raw discussion text. The sample includes closed, open and draft requests. Public PR descriptions are editable. Neither their attribution nor a co-author trailer is a complete record of work performed.
 
-An additional high-level check covered the public Alto, Constantinople and benchmarks repositories. The detailed findings above are from the monorepo, linked PRs, GitHub Actions evidence and the partner's published account. I did not run upstream software, contact external project members or change ArtGod.
+An additional high-level check covered the public Alto, Constantinople and benchmarks repositories. The detailed findings above are from the monorepo, linked PRs and GitHub Actions evidence. I did not run upstream software, contact external project members or change ArtGod.

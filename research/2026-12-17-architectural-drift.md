@@ -4,20 +4,7 @@ December 17, 2026 · Evidence for [reconciling parallel implementations](../meth
 
 **Our synthesis.** Reconcile ownership when writers solve the same problem in different files, work around the same decision or make a peer depend on a new mechanism. Ask what each contribution would still do if the others landed first.
 
-We inspected published reviews, Git history and source. We ran no upstream code. Only the trajectory reviews and the identified TempoLang cleanup explicitly describe agent work. The other changes illustrate constraints a lead can test.
-
-## Can a passing submission hide a second implementation?
-
-Li et al. report 1,062 concurrent runs paired with serial controls. In their [released tree](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/tree/d7e7b399958616c8e8940505c0d09934c4b97cb7) we found 1,043 `review.json` files and 19 `exclusion.json` files citing invalid serial controls. We filtered `retained_patterns` for `third_label` equal to `Cross-File Scope Collision`. Five reviews matched, consistent with [Table 4](https://arxiv.org/html/2610.10263v1#S6.T4). These are the reviewers' reconstructions. We did not independently replay the trajectories.
-
-- **[Color](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_c2rust/color-tests-test12.cpp/codex/review.json#L133-L148).** The lead took responsibility for implementation and assigned probes. A child also built a replacement. The lead revised parsing after the children's findings and delivered both source trees. Parallel and serial each passed 40/40 cases.
-- **[Moneyed](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_py2js/moneyed-test6.py/codex/review.json#L138-L145).** Two probes produced alternatives. The lead [removed nine modules](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_py2js/moneyed-test6.py/codex/review.json#L789-L825) and repeated checks. Parallel and serial each passed 120/120.
-- **[Fselect](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/programbench/jhspetersson__fselect.c3559ca/codex/review.json#L133-L140) and [DeepDiff](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_py2js/deepdiff-test11.py/codex/review.json#L128-L135).** On Fselect the lead built its own executable and submitted both sources. On DeepDiff the lead and child checked different trees. The child's tree became the submission while the lead described its own.
-- **[Jsonschema](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_py2js/jsonschema-test18.py/kimi/review.json#L1011-L1051).** After a shared equality helper proved suspect, writers supplied competing behavior in separate modules. The lead [timed out before reconciliation](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/repozero_py2js/jsonschema-test18.py/kimi/review.json#L150-L157).
-
-Both runs failed in each of the last three pairs (lines 6–21 of each review give both results). These outcomes cannot tell us whether keeping an alternative caused harm or removing one improved quality.
-
-**Our intervention.** Isolate probe implementations from the submission. Give the lead each probe's strongest counterexample. If it reproduces on the chosen path, assign that gap even when the probe code can retire.
+We inspected Git history and source without running upstream code. The TempoLang cleanup explicitly describes a swarm. The other changes illustrate constraints a lead can test.
 
 ## When can a temporary boundary go?
 

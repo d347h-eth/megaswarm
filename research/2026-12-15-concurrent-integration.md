@@ -46,14 +46,14 @@ Cursor's February browser report describes removing a bottleneck where every cha
 
 https://cursor.com/blog/self-driving-codebases (Removing the integrator and Commit correctness)
 
-Cursor's July report describes a neutral agent resolving merge conflicts and a reconciler combining conflicting design documents. When workers flagged an overgrown file, the system blocked new commits while another agent split it. In the Grok 4.5 SQLite runs, the most contested file saw 7,771 conflicts under the old harness and 47 under the new one. The runs differed in duration and several mechanisms changed together. These counts cannot isolate the effect of pausing writers.
+Cursor's July report describes a neutral agent resolving merge conflicts and a reconciler combining conflicting design documents. When workers flagged an overgrown file, the system blocked new commits while another agent split it.
 
-https://cursor.com/blog/agent-swarm-model-economics (Failure modes and A deep dive into the runs)
+https://cursor.com/blog/agent-swarm-model-economics (Failure modes)
 
 ## What the history established
 
 The earlier comparison in `research/2026-12-14-git-history.md` §3 found that Nanocode's `175237f0` changed 17 paths. The correction at `9411da76` described stale whole-file overwrites and restored the exact prior tree. The actor remains unknown.
 
-Bun's review story points to the subject of `90111846` for a fix in `parse_color_mix`. The diff changes six other files. The comparison in `methods/parallel-investigation.md` locates the repair two commits earlier in `b6024405`. Only the story credits the reviewer.
+Bun's review story points to the subject of `90111846` for a fix in `parse_color_mix`. The diff changes six other files. The [comparison of the commits](2026-12-16-swarm-topologies.md#independent-review-and-validation) locates the repair two commits earlier in `b6024405`. Only the story credits the reviewer.
 
 We relied on those archived comparisons. The local shallow snapshots lack the incident history. We inspected source and reports without running upstream code.

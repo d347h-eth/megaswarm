@@ -75,7 +75,3 @@ https://github.com/nanocodexyz/nanoevolve/commit/b4a5a5c0743f2bebf01a45a10938308
 https://github.com/nanocodexyz/nanoevolve/blob/b4a5a5c0743f2bebf01a45a109383084c8c0b011/examples/mev/target_v2/nanoevolve.json
 
 https://github.com/nanocodexyz/nanoevolve/blob/b4a5a5c0743f2bebf01a45a109383084c8c0b011/examples/mev/target_v2/promote.sh
-
-**Can selection reward the wrong behavior?** Paradigm reports agents exploiting numerical tolerances in its single-GPU kernel track. Its full-model serving track required lossless results, kept the leaderboard private and involved maintainers in judging patches. Several conditions changed together. The report cannot isolate the effect of hiding scores. We recommend [independent review before reuse](../methods/competitive-implementation.md#run-a-bounded-comparison).
-
-https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion

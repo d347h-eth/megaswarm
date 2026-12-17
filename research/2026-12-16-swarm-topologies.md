@@ -40,11 +40,11 @@ https://cursor.com/blog/scaling-agents
 
 https://cursor.com/blog/self-driving-codebases
 
-**Cursor's July report.** In the later harness a reconciler combined conflicting design documents, and a neutral agent intervened on merge conflicts. Resolving exceptions differs from having every change wait for one integrator. In the SQLite experiment the old Grok 4.5 run accumulated over 70,000 merge conflicts before being paused inside two hours. The new run recorded under 1,000 in four hours. Several mechanisms changed together. The withheld query suite measured a subset of compatibility. These results cannot isolate one mechanism or establish a benefit over one agent.
+**Cursor's July report.** A reconciler combined conflicting design documents and a neutral agent intervened on merge conflicts. Resolving exceptions differs from having every change wait for one integrator.
 
 https://cursor.com/blog/agent-swarm-model-economics
 
-The [integration study](2026-12-15-concurrent-integration.md#when-to-intervene) covers a contested file in the later experiment. Goempo's direct requests and Cursor's planner routing give two precedents for [sharing interface decisions](../coordination.md#what-each-agent-sees).
+The [integration study](2026-12-15-concurrent-integration.md#when-to-intervene) covers how workers flagged a contested file for splitting. Goempo's direct requests and Cursor's planner routing give two precedents for [sharing interface decisions](../coordination.md#what-each-agent-sees).
 
 ## Parallel reviews and shared checks
 
@@ -73,16 +73,6 @@ https://claude.com/resources/articles/code-review
 **Centaur.** The [implementation](2026-12-14-git-history.md#7-centaur-has-a-concrete-parallel-review-primitive) behind `ctx.run_agents` creates separate sessions, limits concurrency and returns an ordered outcome per request even on partial failure. The example assigns different review questions. The concurrency setting supplies no evidence about reviewer effectiveness.
 
 https://github.com/paradigmxyz/centaur/blob/bddd52b7f4aa008427df1603b952d52085e85c57/docs/pages/extend/workflows.mdx#L133-L172
-
-### How much work should readers take on?
-
-In a ProgramBench experiment, workers could probe a reference executable before the lead coded. With GPT-5.6 Sol in both roles, delegating only planning produced similar mean reward at about half the cost of allowing delegation throughout. Both configurations used teams.
-
-A size experiment paired a Sol lead with 2, 4, 8 or 16 Luna workers. Planning continued to benefit while implementation and verification plateaued beyond four workers. This supports [reconsidering the split after investigation](../methods/parallel-investigation.md#who-should-write-next). The experiment establishes no general worker limit.
-
-In a [separate messaging experiment](2026-12-16-agent-communication.md#does-a-live-channel-pay), enabling live messages among active agents had no clear effect on reward with Sol throughout and lowered it with Luna throughout. Workers mostly contacted the lead. The comparison cannot isolate the effect of peer messages.
-
-https://arxiv.org/html/2610.17471v1 (sections 3, 5, 7 and 8, appendix C)
 
 ### When one instruction affects many writers
 

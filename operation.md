@@ -66,8 +66,8 @@ Name the decision that is waiting and the last revision that earned acceptance. 
 
 - **No visible result.** [Check the worker and the collector](research/2026-12-16-swarm-diagnosis.md#did-the-worker-finish-without-reaching-the-lead) before retrying. Compare completion time with [when the observer last looked](research/2026-12-16-swarm-diagnosis.md#is-the-observer-falling-behind). If a return is missing but the artifact survives, [recover the attempt](#claims-interruptions-and-recovery) and check the artifact. A batch can be waiting for just one child.
 - **Everyone is busy, but one decision is stuck.** Ask each blocked owner which result would let it proceed. If they all name the same missing input, give it one owner and pause dependent starts. If the input exists, find [what still holds the slots](research/2026-12-16-swarm-diagnosis.md#what-is-delaying-the-next-launch). A reviewer or publishing step can be blocking collection after writers finish.
-- **Completed work changes nothing.** Match each return to the current requirement, its consumer and the decision it changed. [Check for a finding nobody acted on](research/2026-12-16-swarm-diagnosis.md#what-actually-timed-out) before commissioning the same work. If the original need disappeared, close the assignment, cancel queued copies and keep stale results out of acceptance.
-- **The checks pass but the handoff fails.** [Match each check to the changed revision](research/2026-12-16-swarm-diagnosis.md#is-the-lead-actually-checking-the-work) and an input that would expose the old behavior. Compare the [last working pair of components](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work) with the current pair. Give one investigator the first failing interaction. A check near a return in time may have exercised unrelated work.
+- **Completed work changes nothing.** Match the result to the current requirement and its consumer. If the need disappeared, cancel queued copies. Otherwise have the owner [confirm the reported effect](research/2026-12-16-architecture-discovery.md#which-review-findings-deserve-a-writer) before commissioning another change.
+- **The checks pass but the handoff fails.** Confirm that the writer and consumer exercised the [same path](research/2026-12-16-swarm-architecture.md#can-each-writer-check-their-side). If the writers depend on conflicting decisions, [resolve the conflict](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work) before retrying.
 
 If the split caused the stall, [reconsider who owns the next result](coordination.md#when-should-the-lead-reorganize-the-swarm). Change one constraint where possible. Confirm that the blocked contribution now reaches its owner, passes the relevant check and stays accepted through the next integration. If the queue merely moves, trace the next wait. If the intervention adds cost without improving [accepted progress](#is-the-swarm-helping), undo it or shrink the wave.
 
@@ -77,7 +77,7 @@ If the split caused the stall, [reconsider who owns the next result](coordinatio
 
 **Is the swarm optimizing the wrong score?** Check the winner on [a workload users rely on](research/2026-12-16-swarm-rider.md#what-did-the-benchmark-leave-out). Reject violations of agreed requirements. If the score improves without helping the task, pause and propose measuring it directly. For an unresolved tradeoff, show both outcomes, ask which loss would be unacceptable and recheck both candidates under the ruling.
 
-**Is attention limiting throughput?** Compare [pending rulings](research/2026-12-16-swarm-rider.md#can-the-rider-take-on-more) with blocked assignments. Track time to decision, when work resumed and what passed review. Defer lower-priority work when rulings arrive too late to matter. If people repeatedly [relay information](research/2026-12-16-swarm-rider.md#why-were-agents-waiting), give agents direct access to that evidence within existing permissions.
+**Is attention limiting throughput?** Match [pending rulings](research/2026-12-16-swarm-rider.md#can-the-rider-take-on-more) to blocked work. [Group related cases](research/2026-12-16-swarm-rider.md#which-incidents-need-attention-first) and surface the evidence that would change the highest-impact decision.
 
 ### When should the lead interrupt the rider?
 
@@ -106,7 +106,7 @@ Pause only work that depends on the disputed rule. Have an independent reader co
 
 ### The swarm agrees on an unsupported interpretation
 
-Before adding reviewers, [trace what their answers depend on](methods/parallel-investigation.md#what-could-make-every-reader-wrong). Check whether a dissenting result reached the lead. [Give a fresh reader the original observations](methods/parallel-investigation.md#discovery-and-validation-need-different-context) and a way to challenge the shared assumption. Suspend dependent decisions if the judge [accepts a known violation](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior). Ask the owner to resolve ambiguity.
+If multiple findings rely on the same measurement, [check its source](methods/parallel-investigation.md#what-could-make-every-reader-wrong). [Give a fresh reader the original observations](methods/parallel-investigation.md#discovery-and-validation-need-different-context). Suspend dependent decisions if the judge [accepts a known violation](methods/adversarial-verification.md#would-the-protection-reject-the-wrong-behavior). Ask the owner to resolve ambiguity.
 
 ### Planners reverse one another or the lead falls behind
 
@@ -118,13 +118,11 @@ Compare time waiting for review with time spent checking and repairing. If finis
 
 ### Competing candidates plateau
 
-Stop ranking if the evaluator cannot distinguish candidates. Before [funding another wave](methods/competitive-implementation.md#is-another-wave-justified), check [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) and [what they inherited](methods/competitive-implementation.md#when-agents-should-build-on-each-other). If each repair revives an earlier failure, keep both cases. Check whether workers were changing each other's inputs. Pause overlapping writes, [locate surviving work](#claims-interruptions-and-recovery) and name one integrator. Have an independent verifier replay both cases on the submitted revision. Take conflicting requirements to their owner. Honor controller stops.
+Check [which alternatives actually ran](research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize) and [which proposals the current build still needs](methods/competitive-implementation.md#is-another-wave-justified). Hold selection if the evaluator cannot distinguish candidates. Honor controller stops. Preserve the last verified result and the condition that could justify reopening the search.
 
 ### Spending rises while accepted progress stalls
 
-- **Which contributions changed a decision?** Keep [parallel probes](methods/parallel-investigation.md#what-supports-this-division) with one writer when only discovery benefited. Try [one final critique](methods/generator-evaluator.md#what-teams-tried) if repeated reviews added little. Stop dispatching when even the strongest remaining result cannot be checked in time.
-- **Can a reviewer be dropped?** On the same revision, have the acceptance owner compare [added and missed findings](research/2026-12-15-abandoned-swarms.md#which-findings-disappeared). One missed blocker can outweigh several additions. Restore the check or reviewer that caught it.
-- **Can one agent finish?** Replay the [failure that justified the handoff](research/2026-12-15-abandoned-swarms.md#could-the-writer-also-find-the-fault). Retire the handoff on similar work when a [broader comparison](#is-the-swarm-helping) confirms savings without losing required coverage. Keep acceptance independent.
+Identify [which decision changed](#what-activity-counts-miss) because of the last worker's contribution. If the reviewer and writer keep reopening the same issue, [stop the loop](methods/generator-evaluator.md#adapt-the-loop) and return the disputed case to its owner. Stop dispatching when even the strongest remaining result cannot be checked in time.
 
 ## Claims, interruptions and recovery
 
@@ -159,31 +157,25 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 **What does a retry establish?** Distinguish wrong results, timeouts and missing evidence. Retain first attempts and all costs. Compare strategies under the same budget and retry rules. To replace a score with new executions, [repeat the full set on one build](research/2026-12-15-independent-evaluation.md#what-to-check-in-other-runners).
 
-**Who can change the criteria?** Workers can propose revisions. The authorized owner adopts them. Suspend affected selection and [review changes to the judge separately](research/2026-12-16-swarm-qualification.md#changes-to-the-judge). Repeat the controls. For subjective outcomes, [calibrate the critic](methods/generator-evaluator.md#adapt-the-loop) with the owner and reserve disputed choices for them.
+**Who can change the criteria?** Workers can propose revisions. The authorized owner adopts them. Suspend affected selection and [review changes to the judge separately](research/2026-12-16-swarm-qualification.md#changes-to-the-judge). Repeat the controls. Leave [disputed judgments](methods/generator-evaluator.md#first-establish-who-can-judge) with their owner.
 
 ## Is the swarm helping?
 
-**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision. If the team keeps repeating the same handoff, [ask what would eliminate it](coordination.md#change-ownership-or-challenge-the-architecture).
+Name a result the extra worker should change or a wait it should remove. Trace one contribution through [the decision it changed](research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) and verification on the combined revision. If the same handoff keeps consuming work, [challenge the shared design](coordination.md#change-ownership-or-challenge-the-architecture).
 
-- **A better answer.** If a writer and its tests assume the same disputed behavior, [probe it independently](research/2026-12-17-swarm-advantages.md#did-a-second-agent-change-the-answer). If the probe settles the question, return the case to one writer for repair and an independent verifier for confirmation. Try the same probe with one agent on comparable work.
-- **A competing design.** Ask the lead [which part of the alternative survived](research/2026-12-17-swarm-advantages.md#which-part-of-a-rival-design-survived). If one component settled the dispute, narrow the next comparison to that decision and recheck the combined result.
-- **Earlier delivery.** Look for [required contributions that can overlap](research/2026-12-17-swarm-advantages.md#could-the-lead-still-use-the-return). If the owner would have no time for repairs after the last worker returns, route decisive findings early or narrow the batch. Record when the combined result passes its required review, even if workers continue running.
-
-Compare with a capable solo agent using the same cases, evidence, tools, judge and acceptance authority. Give it access to the same cheap probes and [fresh starts](coordination.md#keep-the-session-fork-it-or-start-fresh). To judge a policy that allows delegation, [count all assigned cases](research/2026-12-17-swarm-advantages.md#which-comparisons-count), including runs that stayed solo. To credit concurrency, show which work overlapped and how the lead used it.
-
-Count distinct accepted results, missed obligations and later reversals at [equal spend and, separately, equal time](#what-the-cost-comparisons-measure). Include planning, coordination, failed attempts, waiting, confirmation and integration. Compare [time to acceptance](research/2026-12-17-swarm-advantages.md#which-budget-matters) where both succeeded. Report tasks solved only by each side, reviewer time and spend. If nothing qualified, report zero wins.
+Compare with a capable solo agent on the same workload, tools, budget and acceptance criteria. Include the cost of coordination, failed attempts, review and integration. Report distinct accepted results, elapsed time, later reversals and human intervention. If nothing passed, report the spend and the unresolved work.
 
 ### Should we keep a change to the swarm?
 
-Identify [which role could change the outcome](coordination.md#which-role-needs-a-different-model). Set the minimum worthwhile gain and the regressions that rule it out.
+Identify the role or handoff that could change the outcome. Set the minimum worthwhile gain and the regressions that rule it out.
 
-Start both setups from the same revision on the same cases. Vary one factor where possible. Check the actual role, model, effort, prompt and harness against the requested settings. Count [overrides and fallbacks](research/2026-12-15-model-evaluation.md) with the policy that allowed them. Record unknowns and judge bundled changes together.
+Start both setups from the same revision on the same cases. Verify [which model and harness actually ran](coordination.md#did-the-requested-model-actually-run). If several things changed together, judge the combination.
 
 Compare wins and losses by task. Repeat close comparisons and confirm on unseen cases. Adopt a change only for work where the gain survives review and repair. Keep the current setup if the evidence is inconclusive. Reverse a rollout if required checks regress or the gain disappears.
 
 ### What the cost comparisons measure
 
-A larger final gain can disappear at a common spending limit. Compare the same tasks at the same cutoff and check which attempts contributed to each total. A score on shared tasks and a cost estimate across a different set cannot establish the cost of that gain. [See the study comparisons and their limits](research/2026-12-16-swarm-economics.md#what-the-cost-comparisons-measure).
+Match costs to the tasks used for the verdict. A result on shared tasks and a cost estimate across different runs cannot establish the cost of that gain. See [Nanocode's comparison and its limits](research/2026-12-16-swarm-economics.md#what-the-cost-comparisons-measure).
 
 ### What activity counts miss
 

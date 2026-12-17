@@ -61,7 +61,7 @@ Agree on which checks can block acceptance. Keep the cases, observations and ver
 2. **Known violation.** In a disposable build, mark the upload ready on the store's reply. Require premature `ready` and a failed client read for the same key. An unrelated crash or timeout earns no detection credit.
 3. **Missing evidence.** Remove a required result. Require acceptance to stop. [Match planned cases to actual invocations](../research/dst/reth.md#when-a-false-record-makes-a-test-pass), observations and verdicts on the submitted build through [the last event that can change the outcome](../research/dst/nanoevolve.md#how-could-incomplete-work-score-higher).
 
-If the judge changes, [compare both versions on the same histories](../research/dst/comparisons.md#what-changed-during-the-rqlite-campaign). Reserve another defect before crediting wider protection. [Revisit decisions](competitive-implementation.md#when-the-evidence-changes) that relied on a broken check.
+If the judge changes, [revisit decisions that relied on the old check](competitive-implementation.md#when-the-evidence-changes).
 
 ## Who gets the next assignment?
 

@@ -42,10 +42,6 @@ https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec
 
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/db.rs#L213-L219
 
-**Existing tracker.** OpenAI's Symphony draft keeps prompt and runtime policy in the repository's `WORKFLOW.md`. Sections 7.4 and 8 specify one authority for dispatch, reconciliation before launch, and restart from tracker and filesystem state. A separate persistent scheduler database is optional. The spec gives no basis for running two independent dispatchers over the same issue pool without coordinating their claims.
-
-https://openai.com/index/open-source-codex-orchestration-symphony/
-
 ## One task protocol across machines
 
 **Nanocode source.** The same board logic reads directory events or a PostgreSQL log. The CLI selects one store using `NC_BOARD_DIR` or `NC_BOARD_SQL`. The PostgreSQL startup migration prepares tables. We found no transfer of existing directory assignments in that path. The SQL client can wake on notifications and reread on a timer. The [launcher history](2026-12-14-git-history.md#3-nanocode-assigns-work-before-spending-inference) shows the move to claiming before starting a command. The [hosted dispatcher](2026-12-15-distributed-execution.md#which-claim-does-the-replacement-hold) can reserve a launch before the worker acquires the task.
@@ -70,15 +66,13 @@ https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665
 
 ## What survives moving an agent?
 
-**Session versus workspace.** Nanocode's GateLog journals a session on SQLite, PostgreSQL or Cloudflare Durable Objects. Its release account describes keeping the model loop apart from native tool execution on remote machines called Hands. Nanocode reports production use in Paradigm's Centaur and Tempo's private Pyramid. The public design for moving Pyramid thread functions from OneLog to GateLog concerns session recovery. It does not document a task board migration or identify Pyramid's full deployment.
+**Session versus workspace.** Nanocode's GateLog journals a session on SQLite, PostgreSQL or Cloudflare Durable Objects. Its release account describes keeping the model loop apart from native tool execution on remote machines called Hands. Nanocode reports production use in Paradigm's Centaur and Tempo's private Pyramid. The [thread recovery design](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md#L1-L22) leaves the deployed storage and task board in Pyramid unverified.
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/README.md#L11
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/README.md#L47-L72
 
 https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/README.md#L84-L101
-
-https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md#L1-L22
 
 **Nanocloud on December 11.** The Kubernetes service uses PostgreSQL to assign partitions to replicas. Sessions on a scope's hosted Hand share its workspace. A native Hand serves its chosen directory. A turn can request a change of Hand while no turn is queued or started. The switch increments the session epoch and changes routing. The API documents an unknown outcome for a dispatched call whose result cannot be recovered after a disconnect.
 

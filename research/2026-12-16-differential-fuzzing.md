@@ -54,7 +54,7 @@ https://github.com/tempoxyz/tempo/commit/848046fb980cfcb150f380a90c1045a68de682c
 
 ## Which observations overlap?
 
-**Tuner as documented.** TempoLang describes a shared library translating binary inputs into driver requests. It names Rift as the campaign runner. In the documented alternative, `tl-campaign` retains inputs reaching new edges in the first harness and saves `input.bin` and `reason.txt` per divergence signature. The first harness's edge count cannot establish what the second exercised. We could not inspect Tuner's runner, adapter or comparison rules. The example command supplies no campaign result.
+**Tuner as documented.** TempoLang describes a shared library translating binary inputs into driver requests. In the documented alternative, `tl-campaign` retains inputs reaching new edges in the first harness and saves `input.bin` and `reason.txt` per divergence signature. The first harness's edge count cannot establish what the second exercised. We could not inspect Tuner's runner, adapter or comparison rules. The example command supplies no campaign result.
 
 https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md#L3-L70
 

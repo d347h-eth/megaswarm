@@ -20,7 +20,7 @@ Use the project's integration policy. Where authorized, let owners combine routi
 
 Pick two edits that repeatedly block each other. For a single handoff, try a recorded input or give one writer both sides.
 
-- **A hidden dependency.** Trace calls [in both directions](../research/2026-12-16-swarm-architecture.md#which-paths-still-connect-the-writers). Before tightening a shared check, collect valid inputs from the other writers and replay them through the change.
+- **A hidden dependency.** Check which implementation each worker exercised. A [local test can take a fallback](../research/2026-12-16-swarm-architecture.md#can-each-writer-check-their-side) while the deployed caller takes another path. Require the verifier to exercise the actual handoff.
 - **A peer that cannot run yet.** Substitute only the operations the caller needs. Give both implementations [the same behavioral test with all permitted outcomes](../research/2026-12-16-swarm-architecture.md#can-each-writer-check-their-side). In a disposable build, break the real handoff and require the combined check to catch it.
 - **A rule every writer copies.** [Consolidate ownership](../research/2026-12-16-swarm-architecture.md#which-rule-should-have-one-owner) and keep the verifier's expectation independent. Let agents [vary a narrower choice](../research/2026-12-16-swarm-architecture.md#how-much-freedom-can-the-checker-give-writers), such as batch order. Require rejection of a known unsafe swap and test accepted orders through the real caller.
 - **One change delays unrelated writers.** [Isolate the expensive step](../research/2026-12-16-swarm-architecture.md#which-edits-inherit-a-shared-cost) they keep invalidating. If startup risk forces broad review, try deferring one optional feature. Demonstrate recovery from its failure before asking the owner to narrow review.
@@ -66,7 +66,7 @@ Ask each writer **which wait or cost will disappear, where the work goes and whi
 
 ### Did two writers take on the same behavior?
 
-Ask each writer **which implementation the next agent should extend** and which caller uses it. Compare their answers with the delivered build. Include [alternatives written by investigators](../research/2026-12-17-architectural-drift.md#can-a-passing-submission-hide-a-second-implementation). Separate files and passing tests can hide competing answers.
+Ask which implementation the next worker should extend. Check the active callers on the combined revision. A [path retained for verification](../research/2026-12-16-architecture-evolution.md#who-started-depending-on-the-old-path) may have consumers that the first inventory missed.
 
 - **Two implementations.** Give one writer responsibility for the chosen path. Preserve counterexamples from discarded work. Keep another implementation if a caller still needs it, a verifier [uses it as a reference](../research/2026-12-16-architecture-evolution.md#who-started-depending-on-the-old-path) or it merits a [bounded comparison](competitive-implementation.md#run-a-bounded-comparison). Otherwise leave it out and verify the exact artifact that remains.
 - **Several workarounds.** Assign the disputed rule to one owner. Ask each peer for the input that justified its exception. If a temporary adapter survives the wave, name who will retry that input when the shared implementation changes. [Retire the adapter](../research/2026-12-17-architectural-drift.md#when-can-a-temporary-boundary-go) once its caller passes directly. Keep differences the callers still require.
