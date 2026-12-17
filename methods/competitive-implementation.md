@@ -38,11 +38,13 @@ Promote only when the required checks and gain hold for the intended use. A narr
 
 ### Is another wave justified?
 
+**Is the queue short of ideas or verdicts?** If [promising candidates are waiting for confirmation](../research/2026-12-17-swarm-convergence.md#which-role-would-unblock-a-stalled-search), pause new starts. Give one owner the surviving jobs, the exact candidates and a way to resume when capacity returns. If fast checks no longer predict the deciding test, have a verifier compare both on known cases before discarding more ideas.
+
 **What stopped improving?** Compare the last accepted build, the current leader and the integrated revision on the same cases. If the [score has reached its ceiling](../research/2026-12-17-swarm-convergence.md#can-the-judge-still-distinguish-useful-changes), stop ranking and ask whether that meets the objective. If gains vanish on independent inputs, [challenge the judge](#when-the-evidence-changes). If they vanish at integration, [give one owner the handoff](../research/2026-12-17-swarm-convergence.md#did-work-stall-or-did-the-tested-revision-move).
 
 **Would the next worker try something different?** [Check what actually ran](../research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize). Compare ancestry, mechanisms and failures. If [one early leader attracts most writers](../research/2026-12-17-swarm-convergence.md#has-the-search-narrowed-too-soon), leave any further refinement to one owner after review. Give a fresh challenger the evidence and constraints without the leading solution. Before funding a change of model, strategy or context, require a different prediction and a test that could refute it. [Reopen a rejected option](../research/2026-12-16-competing-architectures.md#when-should-the-lead-reopen-a-rejected-option) when a change to its limiting resource could reverse the decision.
 
-**Would a win matter?** Have someone outside the leading approach check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value). If eliminating it would still miss the minimum useful gain, retire that assignment. Redirect workers only to a bottleneck that survives integration. Stop if no worthwhile comparison and confirmation fit the budget.
+**Would a win matter?** Have someone outside the leading approach check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value). If eliminating it would still miss the minimum useful gain, retire that assignment. After a redesign, give one investigator the integrated build to locate the new bottleneck before reassigning the old team. Stop if no worthwhile comparison and confirmation fit the budget.
 
 ### Can the controller enforce the comparison?
 
