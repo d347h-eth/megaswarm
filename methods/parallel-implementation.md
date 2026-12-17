@@ -63,6 +63,14 @@ Ask each writer **which wait or cost will disappear, where the work goes and whi
 - **Test the interaction.** If either change could ship alone, [compare each separately on that base](../research/2026-12-16-system-wide-optimization.md#can-a-change-help-in-isolation-and-hurt-in-combination) as well. Check whether a gain during startup becomes a loss under sustained load. If only the combination can ship, use separate runs when they could explain a failure or redirect work.
 - **Check where the delay went.** Compare work arriving and finishing in each affected phase. A producer that stalls can [leave downstream processes idle](../research/2026-12-16-system-wide-optimization.md#who-gets-the-displaced-wait). Have one investigator trace the shared delay. [Redirect the next assignment](../operation.md#choose-the-next-assignment-from-measurements) to the constraint that survives integration.
 
+### Did two writers take on the same behavior?
+
+Ask each writer **which implementation the next agent should extend** and which caller uses it. Compare their answers with the delivered build. Include [alternatives written by investigators](../research/2026-12-17-architectural-drift.md#can-a-passing-submission-hide-a-second-implementation). Separate files and passing tests can hide competing answers.
+
+- **Two implementations.** Give one writer responsibility for the chosen path. Preserve counterexamples from discarded work. Keep another implementation if a caller still needs it, a verifier [uses it as a reference](../research/2026-12-16-architecture-evolution.md#who-started-depending-on-the-old-path) or it merits a [bounded comparison](competitive-implementation.md#run-a-bounded-comparison). Otherwise leave it out and verify the exact artifact that remains.
+- **Several workarounds.** Assign the disputed rule to one owner. Ask each peer for the input that justified its exception. [Retire each temporary adapter](../research/2026-12-17-architectural-drift.md#when-can-a-temporary-boundary-go) once its caller passes that case directly. Keep differences the callers still require.
+- **A proposed abstraction.** Ask which repeated handoff or duplicate change it would eliminate. Defer it if the benefit depends on a hypothetical caller. If sharing changes [what a peer builds or observes](../research/2026-12-17-architectural-drift.md#what-follows-the-code-into-a-shared-dependency), have that peer repeat a decisive check. Keep the paths separate if sharing would hide a failure or invalidate a measurement.
+
 ## Differential execution
 
 Use a trusted implementation to turn the first disagreement into the next assignment. This playbook adapts [Goempo's reference corrections](../research/2026-12-16-swarm-topologies.md#designated-owners-and-direct-requests) and [Anthropic's compiler experiment](../research/2026-12-16-swarm-topologies.md#claims-and-duplicate-work).
