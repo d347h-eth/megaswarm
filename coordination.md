@@ -102,6 +102,12 @@ Share the objective, current rulings, starting revision, permitted inputs and ed
 - **Competing ideas.** Withhold sibling solutions for independent starts. For refinement, disclose an audited parent, its limitations and selected attempts. Record shared ancestry.
 - **Critique and repair.** Give the [critic](methods/generator-evaluator.md#adapt-the-loop) the artifact and criteria without the writer's defense. Return a failed criterion and witness to the writer. Give a [scenario author](methods/adversarial-verification.md#did-the-agent-produce-the-intended-state) the last stage reached. Keep the verdict logic and withheld cases with the verifier. Once a case informs a repair, count it as known.
 
+### Which implementation rules reach each role?
+
+When the [same review objection recurs](research/2026-12-17-implementation-instructions.md#which-review-comments-should-change-future-assignments), ask the [rule owner](methods/parallel-implementation.md#which-rules-belong-in-every-assignment) for a violation and a similar case to allow. State when the rule applies. Point writers, reviewers and fixers to the same approved version, including [guides outside the edited directory](research/2026-12-17-implementation-instructions.md#can-each-worker-find-the-governing-instructions). Limit [temporary exceptions](research/2026-12-17-implementation-instructions.md#where-does-a-temporary-exception-end) to the experiment that needs them.
+
+Before extending the rule to more workers, have a writer and a reviewer judge both cases independently. Compare each answer with the owner's ruling. If either misses a case, check the instructions each received. A [custom brief](research/2026-12-17-implementation-instructions.md#what-happens-when-a-lead-customizes-several-roles) can replace one role's defaults and extend another's. Supply missing instructions and take unresolved conflicts to the owner. If a correction affects acceptance, confirm [a new review ran](research/2026-12-17-implementation-instructions.md#did-the-corrected-review-run) with the revised rule.
+
 ### Which messages cannot wait?
 
 Send a [live update](research/2026-12-16-agent-communication.md#does-a-live-channel-pay) if another worker could use it now to avoid invalid work or unblock a decision. Keep routine progress for the handoff.
