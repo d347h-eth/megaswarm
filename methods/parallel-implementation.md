@@ -30,9 +30,15 @@ Consider [removing the dependency](../discovery.md#would-removing-a-mechanism-he
 
 Give affected writers the assumptions peers rely on, why they matter and who can change them. Point each writer to the rules specific to its component.
 
+**What can each writer choose?** Ask which outcome peers require and whether the project mandates a particular implementation. [Projects adapting TigerStyle](../research/2026-12-17-tigerstyle-adaptation.md#can-a-writer-replace-fixed-storage-with-bounded-growth) differ on allocation. A buffer that grows to a fixed cap respects a size limit but can violate a ban on allocation after startup. If only the cap matters, let the writer choose how to meet it. If both matter, verify allocation separately.
+
+**What can a peer rely on?** Give adjacent owners a case they might judge differently. Ask where a limit takes effect and what the caller sees next. A [queue warning](../research/2026-12-17-tigerstyle-adaptation.md#can-another-writer-rely-on-the-stated-limit) can leave the sender free to continue. Settle disagreements before dispatch. Exercise the last allowed case and the next attempt through the actual handoff.
+
+**What may workers reuse?** A [test dependency](../research/2026-12-17-tigerstyle-adaptation.md#should-the-lead-commission-a-dependency-rewrite) may be forbidden in production. An approved [fallback](../research/2026-12-17-tigerstyle-adaptation.md#can-a-fallback-satisfy-a-rewrite) can unblock peers while the replacement remains unfinished. Ask the verifier which implementation produced the result before closing the writer's assignment.
+
 **When is a check worth adding?** A single unusual case may need only direct review. If a violation can recur and a cheap check can decide it, run it before integration. Verify it loads the agreed rules and covers the batch. If two implementations can obey a rule yet affect a peer differently, test that peer on a case that distinguishes the outcomes.
 
-**Who handles a rejection?** Writers can correct local errors. For [a change to the shared rule](../research/2026-12-15-shared-rules.md), give the rule owner the smallest proposed exception, its reason and the affected assignments. Update instructions and checks. Verify the ruling on one case before [resuming dependent work](#when-the-base-moves).
+**Who handles a rejection?** Writers can correct local errors. For [a change to the shared rule](../research/2026-12-15-shared-rules.md), propose the narrowest exception to its owner. Explain where it applies, why and which assignments depend on it. Update instructions and checks. Verify the ruling on one case before [resuming dependent work](#when-the-base-moves).
 
 ### When the base moves
 
