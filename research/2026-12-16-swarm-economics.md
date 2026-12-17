@@ -58,14 +58,6 @@ Submit two such requests at once through the shared launcher with a mock provide
 
 Evidence for [comparing a swarm with one agent](../operation.md#is-the-swarm-helping).
 
-**Repository construction.** Across four comparisons using the same model for solo and team runs, teams finished 1.2–4.7 percentage points ahead on hidden tests at 2.6–3.8× the estimated inference cost. Solo agents led at the $3 checkpoint in all four comparisons.
-
-The authors tested GPT-5.6 Sol on 30 random NL2Repo tasks and three Sol generations on 30 random ProgramBench tasks. They compared mean test scores when agents stopped and scored snapshots at common spending levels, pricing all generations at GPT-5.6 Sol rates. They reconstructed some snapshots from recorded edits.
-
-On 10 of 30 ProgramBench tasks the gain changed sign across two GPT-5.6 Sol comparisons. Worker reasoning effort also changed on 15 tasks. On harder tasks, prompting one agent to probe the reference recovered much of the gain with GPT-5.6 Sol, with little benefit on the later models. In extended runs, restarting solo sessions from the same code helped early. Of three selected hard cases, the clearest late team advantage at equal cost came on `delta`, chosen in part for its large earlier gain.
-
-https://arxiv.org/html/2611.33893v1 (sections 2–5, tables 3–5, appendices A.2, C and E.1)
-
 **Nanocode, December 4, 2026, preliminary.** The team reports 66.2% with subagents off versus 64.1% stock on 49 common Terminal-Bench CPU tasks with GPT-6.2 Sol at max effort. The reported $1.73 versus $3.18 per pass are figures for the respective runs. The article gives no cost comparison restricted to those 49 tasks. The disabled run had reached 181 of 260 trials.
 
 https://nanocode.xyz/experiments/measuring-the-harness (Subagents and Effort)

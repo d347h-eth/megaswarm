@@ -47,7 +47,7 @@ https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee
 
 ### What changed during the rqlite campaign?
 
-**Antithesis report, September 25, 2026.** An agent inferred properties, configured three voters and a read replica, tracked acknowledged writes and checked reads. Antithesis scheduled workloads under network faults and crashes and offered logs and replay. The agent revised planted defects, workloads, checks and fault settings.
+**Antithesis report, September 25, 2026.** Antithesis tested its verification workflow on deliberately modified builds of rqlite. The report describes Antithesis’s work and establishes no adoption by the rqlite team. An agent inferred properties, configured three voters and a read replica, tracked acknowledged writes and checked reads. Antithesis scheduled workloads under network faults and crashes and offered logs and replay. The agent revised planted defects, workloads, checks and fault settings.
 
 The authors report 19 injections over 46 runs of 15–60 minutes each, about 24 cumulative hours against a 100-run ceiling. They count 11 of 13 properties falsified, three only after changes to drivers or checks.
 

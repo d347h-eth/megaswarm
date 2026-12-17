@@ -28,15 +28,7 @@ https://www.dolthub.com/blog/2026-05-05-agents-need-tests-doltlite/ (May 5, 2026
 
 https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans (March 30, 2026, “Starting with unattended agents”, “Building LLM-friendly profiles” and “The iterative loop”)
 
-## Why were agents waiting?
-
-**Field record.** Two authors operated agents while building yoars. They report 148 hours spent waiting for coordinator checks across 45 release sequences. For release 0.99.0 the agent could not read its own CI results. A coordinator in a human session relayed failures, spotted a cancelled run and confirmed all 47 jobs passed on rerun.
-
-The operators added feature coordinators and a direct route to development deployments. Humans approved every production release. A simpler intervention clarified that dates were deadlines. Five of sixteen responding agents moved ready work forward within ten minutes.
-
-One model classified the team's field records without human cross-checks. The waits measure elapsed time. Human effort and the effect of each remedy remain unknown.
-
-https://arxiv.org/html/2611.00689v1 (Granitzer et al., October 31, 2026, §§7.1–7.6, figure 8b and §10)
+## Which incidents need attention first?
 
 **Reported workflow.** When agents found more than engineers could read, OpenAI's Performance Factory began linking related incidents, grouping them by metric and ranking them by estimated impact. Engineers could inspect traces and CPU profiles alongside a fix. The team evaluated diagnoses and summaries separately. Automatic release of low-risk fixes remained a proposal.
 
@@ -51,15 +43,3 @@ https://www.paradigm.xyz/writing/swarms (November 20, 2026, “Experiment with n
 **Separate implementation.** In Beads, `bd gate create --type=human` sets the wait type and supplies no `human` label. Even `bd human list --status=all` requires that label. The list can miss an unlabeled gate. We inspected the December 15 source without running it. Sehn used an earlier version.
 
 https://github.com/gastownhall/beads/tree/4c21ddec803fe9c9c36e23d4605b0eade98af753 (`cmd/bd/gate.go:588–603,647–672`, `cmd/bd/human.go:182–196`, `cmd/bd/human_test.go:212–222`, `internal/storage/sqlbuild/filter.go:192–197`)
-
-**Workplace observations.** Across eleven developers, checking agent replies occupied 6.6% to 59.4% of recorded time. Participants described setting timers to revisit tasks and keeping notes to restore context. Meeting-free windows of about 90 minutes reveal little about a full workday or depth of review.
-
-https://arxiv.org/html/2610.33588v1 (Chou et al., October 24, 2026, §§3.4, 4.1–4.2, P6 and P9)
-
-**Tool comparison.** In a counterbalanced trial, 16 participants averaged 5.69 of six tickets implemented with ParallelPilot and 4.19 without. The tool combined planning, isolation and monitoring. Participants reported finding it easier to notice when agents needed them. The study found no significant improvement in perceived success redirecting agents. The 20-minute blocks required no code review or merge.
-
-https://arxiv.org/html/2609.33113v1 (Long et al., September 27, 2026, §§6.2–6.4, 7.1–7.3 and 9)
-
-**Session comparison.** With five coding sessions available, 24 participants averaged 399.4 points for passing milestones and 0.96 fully completed tasks per block. With ten, they averaged 400.2 points and 0.46 completions. The 12-minute blocks used different Python tasks. More sessions offered more points, and people had to relay requirements. The comparison cannot establish a sustainable number of campaigns per rider.
-
-https://arxiv.org/html/2612.16094v1 (Savelieva et al., December 10, 2026, §§IV-B–C, V-A, VI-B and table III)

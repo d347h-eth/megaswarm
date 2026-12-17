@@ -20,12 +20,6 @@ https://github.com/tempoxyz/tempolang/tree/2bf936ba925554f72f92a017c396aa3cfaeee
 
 **Narrow the withdrawal.** The team traced an apparent 8% regression to polling inside the timer. Under one harness the two node revisions differed by 0.04% (three runs per arm). The team retained comparisons made within one harness (`docs/EXEC_ENGINE.md:73,119–121`).
 
-## When rescoring cannot answer the question
-
-In the yoars study, 32 of 36 runs earned credit for agreement on a field that only one module named. Requiring two naming modules erased all 32 successes. Rescoring could not make the storage field cross an interface. The team withdrew its interpretation and forced six fields across boundaries in a new task. Of seven apparent successes in 24 runs, four had one author. The study found no significant effect of shared versus separate repositories in that comparison.
-
-https://arxiv.org/html/2611.00689v1 (§§6.3.3–4 and 6.6)
-
 ## What Nanoevolve carries forward
 
 https://github.com/nanocodexyz/nanoevolve/tree/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864

@@ -4,7 +4,7 @@ December 16, 2026 · [Choosing a topology](../coordination.md#choose-a-topology)
 
 **Our synthesis.** Send a live message when a peer can act on it before the next handoff or would otherwise keep working under an obsolete assumption. Send a reproducible discrepancy to its owner. Take conflicting assumptions to the planner responsible for both sides. Publish the ruling once, notify affected workers and check its effect. Leave routine status to the completion report.
 
-We checked team accounts, Git history, source, fixtures and published run records. We ran no upstream code.
+We checked team accounts, Git history, source and fixtures. We ran no upstream code.
 
 ## When can a worker go directly to a peer?
 
@@ -27,37 +27,6 @@ https://github.com/gakonst/goempo/blob/a4aa4e65a79a26bea808f4d1043f3b9decf09d27/
 Under `internal/tempo/precompiles/` at `dd8b16ec` see `validator_config.go:370–374` and `replay_test.go:185–213,251–257`.
 
 **Our split.** Keep the end-to-end comparison with the finder. Give the owner the failing input, revision, expected and actual effects and the next check waiting on it. If the repair would change what peers may assume, escalate that decision before changing callers.
-
-## Does a live channel pay?
-
-**Samway et al.** In asynchronous ProgramBench teams, the lead already received terminal outputs. The experiment added messaging among active agents, including the lead. With delegation across planning, implementation and verification and a cap of five workers, the authors report these differences from the same teams without the tool (200 tasks, three trials, paired 95% intervals in reward points).
-
-- With GPT-5.6 Sol throughout, reward changed by +0.4 ± 1.2. Workers sent the lead 14.2 messages per task and one another 0.7.
-- With GPT-5.6 Luna throughout, reward changed by −7.1 ± 2.3. Those counts were 10.4 and 0.3. The harness rejected 50% of worker calls to the tool against 1% for Sol, often for argument or addressing errors.
-
-This comparison cannot isolate peer messages or blame the loss on rejections. A frequent question asked where to find the reference after a build overwrote the working copy. We would supply the location at launch. On matched tasks, compare rejected sends, avoided rework, time to acceptance and total spend with and without live messaging.
-
-https://arxiv.org/html/2610.17471v1 (§§3, 8, C.10 Table 6, D.3)
-
-## When does writing once help?
-
-**Our recount of Destefanis and Aste.** On two synthetic Python tasks with Claude Sonnet 4.6, requiring shared files by instruction had opposite effects. With eight agents, mean output tokens fell from 288,735 to 167,834 (−41.9%) for a specification split among agents. They rose from 220,011 to 241,366 (+9.7%) for a chain of steps already producing files.
-
-We filtered `agent_count=8` and averaged `total_output_tokens` by `artefact_policy` (`allowed` versus `mandatory`), pooling all splits and team structures, 90 runs per arm per task in `data/{family-1-full,family-2-full}/master/runs.csv`. The tasks had only four parts. The main collection allowed reads outside the workspace, including other agents' prompts. These counts describe generated tokens. They establish no billing or quality advantage.
-
-https://arxiv.org/html/2608.16801v1 (§§3–6, 9–10)
-
-https://github.com/giuseppedestefanis/when-agents-coordinate/tree/2dd7e8db9f7ef2231df7a7a2b637b9c022d3f0b8/data
-
-**Did a broadcast reach anyone?** In a separate sixteen-step chain with files allowed, we joined `runs.csv` to `edges.csv` by run ID under `data/h8-16agent/master/`. Across 20 runs each at eight and sixteen agents, message events stayed nearly flat (939 and 936). Broadcast labels rose from 247 to 679. Twelve sixteen-agent runs had no messages classified as addressed to a specific agent. Ten had only broadcast labels. All twenty show a workspace read after a peer write to that path. For example, in `a16-peer-allowed-r02` agent 4 created `resolve_customer.py` and agent 5 read it later (edges 210 and 217 by CSV line).
-
-**Source check.** Section 4 describes twelve runs as coordinating by broadcast alone. Its parser normalizes labels such as `team` to `*` and counts sends. The released server says a message was delivered even when the store flagged an unknown recipient. Polling requires an exact match with the agent's ID. Under that code a send to `team` would reach no ordinary `agent-N` inbox. We cannot confirm the historical runtime or exclude other channels. The graph records attempts. Likewise, the paper's “introductions” are first contacts inferred without message content.
-
-https://github.com/giuseppedestefanis/when-agents-coordinate/blob/2dd7e8db9f7ef2231df7a7a2b637b9c022d3f0b8/agent_comms/message_protocol/store.py#L116-L163
-
-At the same revision under `agent_comms/` see `runner/workspace.py:59–77,128–151,268–295`, `task_generator/instance.py:170–177`, `message_protocol/server.py:51–76`, `parser/build.py:146–181` and `parser/addressing.py:70–75,104–117`.
-
-**Our decision.** Publish a shared fact once if many peers are restating it. Where the deliverable already carries the handoff, test whether a second record changes anything. For a critical broadcast, match each intended recipient to the action or check it changed. Count repeated sends separately from first contacts and check how much work recipients had to redo.
 
 ## Which workers must apply a shared ruling?
 

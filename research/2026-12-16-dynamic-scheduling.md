@@ -28,14 +28,6 @@ See also the retrospective at lines 24–26, 132–151 and 156–162. The commit
 
 ## Where should the lead split or merge work?
 
-**Experiment.** Yang et al.'s Co-Coder works from a generated description of interfaces and dependencies. It groups related files, separates highly connected files and can split independent consumers of one input. An agent can start a file when its dependencies are complete. After testing, the lead sends repairs to implicated groups. If nearly every file depends on every other file, the authors describe the work collapsing into a single group.
-
-https://arxiv.org/html/2606.00953v1 (§§3–6, Appendix A, Tables 2 and 4)
-
-**Our recount.** For the 18 CodeProjectEval tasks (three runs per method, GPT-5-mini), we divided each task's reported mean pass count by its suite size and averaged those fractions. Co-Coder achieved 34.1%, one writer per file 23.3%, one agent 20.1%. Mean API costs were $0.67, $1.65 and $1.03. Co-Coder beat the file split on mean pass count on 16 tasks. Both passed zero on the other two. Co-Coder finished sooner than the file split on 15 of 18, excluding test time. The tasks concern Python repository generation. We cannot isolate the effect of scheduling from how the agents were grouped or how repairs were routed.
-
-**Can dependency density choose the split?** For the 16 tasks with nonzero results, we correlated Table 4's printed edge density with the difference in mean tests passed between Co-Coder and solo in Table 2. We get Pearson `r ≈ 0.65`, matching the authors. Dividing each gain by its suite size gives `r ≈ −0.08`. Including the two tasks where both passed zero tests (`flask` and `portalocker`) gives `0.34` and `−0.25` respectively. Large suites can contribute more to the raw count. Before paying for another agent, identify the exact input it needs and a result it can check without its siblings.
-
 **Who settles a shared decision?** Cursor reports that planners delegated the same design question twice. It changed the prompt to keep that choice with the planner. Several [other mechanisms](2026-12-16-swarm-topologies.md#planning-and-reconciliation) changed too. When writers make incompatible choices, give their shared decision to one owner. Continue independent probes and split the edits again after that owner demonstrates the agreed behavior.
 
 https://cursor.com/blog/agent-swarm-model-economics#split-brain-design
@@ -90,19 +82,3 @@ See also `core/dispatch/src/lib.rs:400–436` under `crates/` and `bin/nanocode-
 Under `crates/core/board-fold/src/` see `lib.rs:504–542,1016–1058,1137–1164`, `tasks.rs:19–46,257–279,470–484,487–507,603–611` and `stage.rs:34–46,76–86`. The separate simulator tries reopening before cancellation (`bin/nanocode-sim/src/board_tasks.rs:17–19,374–399`).
 
 **Our intervention.** Give one owner the shared blocker. Before releasing dependents, verify that owner delivered the promised result on the current revision. Confirm workers received the new work before [funding more starts](../infrastructure.md#can-we-fund-the-next-wave).
-
-## Which result unlocks the next test?
-
-**December 17 follow-up.** Geng and Neubig instructed a manager to group tightly coupled or cyclic files, prioritize work that unlocks tests or upstream inputs and reconsider available assignments after each merge. Their asynchronous harness allows an engineer to sit idle. This is a scheduling precedent. The prompts alone cannot show whether each assignment followed the policy.
-
-The authors compare two runs on the same library. In one the manager left a component needed by many tests unassigned. The other gave it an owner. The reported pass rates were 8.7% and 34.3%. The trajectories also differed elsewhere, so the contrast cannot isolate the effect of the assignment. We would trace a blocked test to its missing input before spending more on parallel starts.
-
-https://arxiv.org/html/2603.21489v2 (§§2.2, 2.4, 4.2–3 and Figure 4)
-
-## When should an idle slot stay empty?
-
-Chang et al. compared consecutive requests on one task with the same requests interleaved with four unfinished tasks from the same repository. Each task kept its own checkout. Across 200 focus tasks, completion fell by 6 to 15 percentage points for the seven tested model and harness combinations. We subtracted the two overall columns of Table 1. The study measures interruption within one session. It does not compare reusing a finished agent with launching a fresh worker.
-
-Our choice is to preserve a productive session if a detour would interrupt its pending check. When deciding whether a spare assignment is worth taking, include the time to reconstruct the interrupted task and any repeated verification.
-
-https://arxiv.org/html/2611.02017v1 (§§3.1, 4.1–3 and Table 1)

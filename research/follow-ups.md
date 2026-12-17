@@ -1,6 +1,6 @@
 # Swarm studies and follow-up checks
 
-The December 15, 2026 review traced gaps in the original research to the decisions they affect. Fifteen studies and checks are complete. [SW-14](#sw-14--a-real-assignment-with-a-solo-comparison) remains deferred. The [DST studies](dst/README.md) have a separate index.
+The December 15, 2026 review traced gaps in the original research to the decisions they affect. The surviving studies keep their original IDs. [SW-14](#sw-14--a-real-assignment-with-a-solo-comparison) remains deferred. The [DST studies](dst/README.md) have a separate index.
 
 ## Measurement and verification
 
@@ -52,23 +52,17 @@ https://nanocode.xyz/experiments/code-mode-is-necessary
 
 https://www.paradigm.xyz/writing/swarms
 
-### SW-10 — Choosing models and testing changes to the swarm
+### SW-10 — Verifying worker assignments and testing changes to the swarm
 
-[Decide whether to keep a change](../operation.md#should-we-keep-a-change-to-the-swarm) for the role and workload tested. [The evidence](2026-12-15-model-evaluation.md) traces a lead overriding the worker default and a harness assignment that can change on session reuse. We checked published comparisons and source without running upstream code or verifying provider records.
+[Check a change to the swarm](../operation.md#should-we-keep-a-change-to-the-swarm) against the effective assignment. [The evidence](2026-12-15-model-evaluation.md) covers session reuse, routing and candidate selection. We inspected source and fixtures without running upstream code or verifying provider records.
 
 ### SW-11 — Enforcing shared rules across independent writers
 
 [Decide which rules to give writers](../methods/parallel-implementation.md#which-rules-belong-in-every-assignment) and when a repair needs the rule owner's approval. [The evidence](2026-12-15-shared-rules.md) traces Goempo's import check, Nanocode's counted exceptions and Commonware's maintainer decision. We predicted the import rejection from source. We found no record of that rejection or who could grant an exception.
 
-## Product judgment and abandoned swarms
+### SW-13 — Did the team stop using a swarm?
 
-### SW-12 — Product decisions under weak automated checks
-
-[Would another critic help?](../methods/generator-evaluator.md#would-another-critic-help) covers when to return a decision to the owner and what to check next. [Three firsthand reports](2026-12-15-product-judgment.md) trace a human override of two reviewers, changes to agent assignments after late product objections and a combined design approved for release. None measures user preference or compares equivalent solo work.
-
-### SW-13 — When teams abandoned a swarm
-
-Before [shrinking a swarm](../operation.md#spending-rises-while-accepted-progress-stalls), check whether the smaller team still catches the failure that justified the split. [Three team reports](2026-12-15-abandoned-swarms.md) cover Sonar replacing a two-agent repair workflow, HoneyBook reducing parallel review and Gitar retiring agents for comment filtering. The effect of agent count alone remains unresolved.
+[Cursor removed one integration role](2026-12-16-swarm-topologies.md#planning-and-reconciliation) while planners kept assigning work. [Commonware’s draft](https://github.com/commonwarexyz/monorepo/blob/634fb1e2056725f79bc465ef0d922d787bd50378/sandblaster/README.md#L42-L53) dropped an optimizer and canceled proposed pilots. [Nanocodex RLM](2026-12-15-evidence-reduction.md#when-the-records-need-judgment) missed its calibration target and the [runner still offered both strategies](https://github.com/gakonst/nanocodex-rlm/blob/36be57b5eeacbb57ef5c8b226043abf50f3df3a9/src/strategies/mod.rs#L12-L17). None of these records establishes that a team abandoned swarming.
 
 ## Follow-up checks
 

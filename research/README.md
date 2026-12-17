@@ -17,47 +17,24 @@ Thanks to the teams and authors who shared their code, experiments and results. 
 - **wevm** — [Uphill](https://github.com/wevm/uphill) and its [TigerStyle pack](https://github.com/wevm/uphill/tree/2ac5afb68086f0914aebdd49d352b7fcaad64dc0/packs/tigerstyle)
 - **TigerBeetle** — [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle), [TigerStyle](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and [VOPR](https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/)
 - **kapetan-io** — [Tiger](https://github.com/kapetan-io/tiger), the Go checker [used by Goempo](https://github.com/gakonst/goempo/tree/1e6bc8be2d4563e5fb9f62d864d6fc1d85dad794/vendor/github.com/kapetan-io/tiger)
-- **Antithesis** — [Antithesis Skills](https://github.com/antithesishq/antithesis-skills) and the [rqlite experiment](https://antithesis.com/blog/2026/mutation-testing/)
+- **Antithesis** — [Agent instructions](https://github.com/antithesishq/antithesis-skills), [hosted mutation testing](https://antithesis.com/blog/2026/mutation-testing/), Tempo’s [Reth state-root checks](dst/tempo.md#dst-14--antithesis-and-reth-state-root-checks) and [multi-node workloads](dst/tempo.md#dst-15--antithesis-and-multi-node-zones)
 - **OSS Garage** — [Bedrock](https://github.com/oss-garage/bedrock)
 
 ### Engineering reports and integrations
 
-These projects informed the guides through reports, specifications or integrations in other repositories. Where an implementation was unavailable, the link goes to the published account.
+First-party reports, specifications and project integrations support different claims. A team’s engineering work can inform the guides even where it predates its use of agents.
 
 - **Paradigm** — [Matt Huang on swarm-native companies](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies), [Georgios Konstantopoulos on swarm riding](https://www.paradigm.xyz/writing/swarms), [Muse Spark Open Kernel Challenge](https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion)
 - **Tempo** — [Pyramid integration notes](https://github.com/nanocodexyz/nanocode/blob/7cf552eee843cf9b06a1258b0f3ab511665b9c13/docs/thread-scope-on-gatelog.md), [Tuner and Rift through TempoLang](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/FUZZ.md)
 - **OpenAI** — [Symphony](https://github.com/openai/symphony), [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/), [harness engineering](https://openai.com/index/harness-engineering/)
-- **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/), [long-running harnesses](https://www.anthropic.com/research/harness-design-long-running-apps)
+- **Anthropic** — [Claude Code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [Claude Docs](https://claude.dev/blog/chaos-loop-claude-docs-launch/), [claude.ai performance work](https://claude.dev/blog/how-we-made-claude-ai-faster/), [long-running harnesses](https://www.anthropic.com/research/harness-design-long-running-apps), [Anthropic's Lean proof experiment](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
 - **Cursor** — [Scaling agents](https://cursor.com/blog/scaling-agents), [self-driving codebases](https://cursor.com/blog/self-driving-codebases), [swarm economics](https://cursor.com/blog/agent-swarm-model-economics)
 - **Google DeepMind** — [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
 - **Microsoft** — [Compose](https://github.com/microsoft/compose) and the [multi-repository migration study](https://arxiv.org/html/2612.06202v1)
-- **Planning and reassignment** — [Steve Glen's parallel migration](https://steve-glen.com/case-studies/unfork-case-study/report/), [Polylane's investigation handoffs](https://polylane.com/blog/sub-agents-are-just-wrong/) and [Anthropic's Lean proof experiment](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)
 - **DoltHub** — Tim Sehn's [Gas Town](https://github.com/gastownhall/gastown) campaign on [DoltLite](https://github.com/dolthub/doltlite), from [initial build](https://www.dolthub.com/blog/2026-03-24-a-week-in-gas-town/) to [follow-up testing](https://www.dolthub.com/blog/2026-05-05-agents-need-tests-doltlite/)
 - **Ramp and Modal** — [Inspect](https://builders.ramp.com/post/why-we-built-our-background-agent) and [its execution environment](https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal)
 - **Vercel** — [Turborepo](https://github.com/vercel/turborepo) and [Anthony Shew's optimization campaign](https://vercel.com/blog/making-turborepo-ninety-six-percent-faster-with-agents-sandboxes-and-humans)
-- **Testing and simulation** — [Asymmetric Research](https://asymmetric.com/blog/under-the-hood/), [Unmesh Joshi on DST](https://martinfowler.com/articles/deterministic-simulation-testing.html), [Shuttle](https://github.com/awslabs/shuttle), [rqlite](https://github.com/rqlite/rqlite), [Foundry](https://github.com/foundry-rs/foundry), [proptest](https://github.com/proptest-rs/proptest), [LibAFL](https://github.com/AFLplusplus/LibAFL)
-- **Repair and review** — [AutoCodeRover](https://github.com/AutoCodeRoverSG/auto-code-rover) and its [original study](https://arxiv.org/html/2404.05427v1), [Sonar Foundation Agent](https://www.sonarsource.com/blog/introducing-sonar-foundation-agent/), [Gitar](https://www.sonarsource.com/blog/guardrails-for-a-multi-agent-system/), [HoneyBook](https://honeybook.engineering/we-accidentally-built-an-ai-code-reviewer-that-thinks-like-us-411f7c083629)
-- **Independent review** — [Shopify's Helix](https://shopify.engineering/helix) and [Kodus on review recall](https://kodus.io/en/ai-code-review-recall/)
-- **Product decisions** — [Atlassian](https://www.atlassian.com/blog/jira/ai-built-prototype-to-production), [Flowtivity](https://flowtivity.ai/blog/rebuilt-design-system-claude-opus/), [Denis Stetskov](https://techtrenches.dev/p/shipping-ai-written-code)
-
-### Empirical studies
-
-- [Samway et al. on scaling inference with coding teams](https://arxiv.org/html/2610.17471v1) and [Lyu, Yin and Zhang on parallel subagents](https://arxiv.org/html/2611.33893v1) ([study code](https://github.com/cogito233/subagent-study), [released data](https://huggingface.co/datasets/cogito233/subagent-study-data))
-- [Shiyi Cao et al. on Evolving Agent Teams](https://arxiv.org/pdf/2610.36848v1) ([harness](https://github.com/caoshiyi/EAT), [campaign records](https://huggingface.co/datasets/eva98/eat-evolution-traces))
-- [Saad, Rahman and Sharma on bounded delegation](https://arxiv.org/html/2612.02273v1) and [Ganz et al. on model switches](https://arxiv.org/html/2608.24358v1)
-- [KC and Budathoki on interrupted tasks](https://arxiv.org/html/2606.02875v2) and [Di Yang on recovery after failure](https://ioet-y.github.io/blog/failure-complementarity/) ([pilot data](https://github.com/IoET-y/failure-complementarity))
-- [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
-- [Destefanis and Aste on coordination in coding teams](https://arxiv.org/html/2608.16801v1) ([run data and code](https://github.com/giuseppedestefanis/when-agents-coordinate))
-- [Wang et al. on sharing skills](https://arxiv.org/html/2612.07455v1) ([S-Code](https://github.com/sai-foundation/s-code)), [Tan et al. on forgetting](https://arxiv.org/pdf/2610.20563v1), [Cai et al. on resetting context](https://arxiv.org/html/2610.07447v1) and [Farahbakhsh et al. on AgentDiscover](https://arxiv.org/html/2610.05334v2)
-- [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
-- [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
-- [Kang et al. on Paper2Frame](https://arxiv.org/html/2612.04688v1) and [Mediratta et al. on ParallACT](https://arxiv.org/html/2611.00314v1) ([paired tasks and grader](https://github.com/rm206/ParallACT_data_and_code))
-- [Geng and Neubig on asynchronous delegation](https://arxiv.org/html/2603.21489v2) and [Chang et al. on task switching](https://arxiv.org/html/2611.02017v1) ([Switch-SWE](https://github.com/Miraclecsc/Switch-SWE))
-- [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
-- [Nogueira et al. on failure independence](https://arxiv.org/html/2607.02808v1), [Konstantinou, Tambon and Papadakis on test generation](https://arxiv.org/html/2607.05139v1) and [Xiang et al. on cross-model code review](https://arxiv.org/html/2607.21656v1)
-- [Zhang et al. on checking cross-agent dependencies](https://arxiv.org/html/2609.32662v1) ([AsynCodeBench](https://github.com/KaituoZhang/AsynCodeBench))
-- [Li et al. on dynamic concurrency failures](https://arxiv.org/html/2610.10263v1) ([annotated runs](https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact))
-- [Xiaoyang Cao et al. on search visibility](https://arxiv.org/html/2612.10221v1), [Paradigm 3 on swarm performance](https://www.paradigm3.org/research/swarms/) and [Sun et al. on NOVA](https://arxiv.org/html/2612.08441v1)
+- **Testing and simulation** — [Shuttle](https://github.com/awslabs/shuttle) in [Reth](dst/reth.md#dst-24--introducing-shuttle-into-existing-concurrency-code), [Foundry](https://github.com/foundry-rs/foundry) in [Tempo’s Specs workflow](2026-12-16-stateful-properties.md#which-coverage-claims-transfer), [proptest](https://github.com/proptest-rs/proptest) in [Tempo’s storage tests](2026-12-16-stateful-properties.md#can-the-model-predict-the-disputed-value) and [LibAFL](https://github.com/AFLplusplus/LibAFL) in [TempoLang](2026-12-16-coverage-guided-fuzzing.md#what-does-the-runner-reward). These integrations leave agent use unverified.
 
 ## Using the studies
 
@@ -130,7 +107,7 @@ The rubric covered the contract, recovery conditions, delivery history, detector
 
 The review started from `58df41b` and corrected the guidance in place. We checked selection and operating claims against the cited reports, source revisions, Git history and selected run records. Three independent agents reviewed the study comparisons and team accounts. We recounted the published Nanocode Sol attempts and recalculated the four Goempo timing comparisons. We did not rerun upstream campaigns or observe private agent sessions.
 
-Two qualifications matter when reusing the archive. In `research/2026-12-14-git-history.md` §1 the wave reset is an engine option. The pinned TempoLang target leaves it disabled. See “Before borrowing TempoLang's target” in `methods/competitive-implementation.md`. For the cost findings in `research/2026-12-14-swarm-riding.md` §6.5, see “What the cost comparisons measure” in `operation.md` before comparing scores at different budgets.
+Two qualifications matter when reusing the archive. In `research/2026-12-14-git-history.md` §1 the wave reset is an engine option. The pinned TempoLang target leaves it disabled. See [the target configuration](2026-12-16-campaign-invalidation.md#before-borrowing-tempolangs-target). For the cost findings in `research/2026-12-14-swarm-riding.md` §6.5, see [what the cost comparisons measure](../operation.md#what-the-cost-comparisons-measure) before comparing scores at different budgets.
 
 ## Retrieval check on December 16, 2026
 
@@ -138,7 +115,7 @@ Four fresh read-only agents each handled one hypothetical assignment during cons
 
 ## Updating a recommendation
 
-Change the shortest relevant guide when new evidence changes a swarm decision. Pin the source, revision or dated run, what agents actually did, who evaluated them, the comparison and its limits. Distinguish instructions, enforced behavior, reported outcomes and our synthesis. Keep previous results attached to their original workloads and preserve negative evidence. When sources disagree, compare revisions, branches and task conditions before declaring a practice superseded.
+Apply the [source and direct-use rules](../AGENTS.md) first. Change the shortest relevant guide when new evidence changes a swarm decision. Pin the source, revision or dated run, what agents actually did, who evaluated them, the comparison and its limits. Distinguish instructions, enforced behavior, reported outcomes and our synthesis. Keep previous results attached to their original workloads and preserve negative evidence. When sources disagree, compare revisions, branches and task conditions before declaring a practice superseded.
 
 Revisit on changes to the controller, model, evaluator or integration policy, or when a fresh agent misapplies the guidance. Try a new read-only assignment without the author's context and require a source-backed choice against one agent. Retain only findings that change swarm selection or operation. Add a dated investigation only if the evidence needed to audit the decision would overwhelm its guide.
 

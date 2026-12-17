@@ -2,19 +2,11 @@
 
 December 16, 2026 · Supports [Keep the session, fork it or start fresh?](../coordination.md#keep-the-session-fork-it-or-start-fresh)
 
-**Our synthesis.** A faithful summary can preserve misplaced priorities. Exact replay can omit an acknowledged ruling. Preserve the requirements and let a fresh investigator reconsider priorities.
+**Our synthesis.** Check the instructions and evidence the worker actually receives. A replay can omit an acknowledged ruling, and a fresh session can inherit a proposed solution.
 
-## When did a restart help?
+## When can the same worker take a follow-up?
 
-**Reported comparison.** On three selected ProgramBench tasks with two Sol generations, researchers resumed a solo agent with automatic compaction or started a chain of fresh sessions from the same code, clearing the conversation every three hours. All six comparisons favored fresh sessions after one hour. Five ended close.
-
-The exception was GPT-6.1 Sol on `delta`. In one hour the resumed agent replayed syntax highlighting in 52 of 55 comparisons and passed no additional hidden tests. Two fresh sessions read the notes and manual, checked more features and passed 19 and 48 more tests. The focus had narrowed before compaction. At $153 total estimated cost using GPT-5.6 Sol rates, the fresh chains scored 91.7% and 89.3% against 82.5% for the continuation.
-
-**What went missing?** Restoring only the workspace omitted a reference copy saved elsewhere. In four of eleven takeovers of solo work, a build overwrote the remaining reference. The authors restored the copy and verified it survived the reruns.
-
-https://arxiv.org/html/2611.33893v1 (§§5.1 and 8, appendices B, E.3 and G.2)
-
-**A narrower use for retention.** Nanocodex RLM keeps successful workers. Its instructions reserve follow-ups for malformed or inconsistent reports. The tool accepts another task by ID. Classification case `17000206` still failed with bounded inputs. The team reports success after clarifying the classification rules. The [full calibration](2026-12-15-evidence-reduction.md#when-the-records-need-judgment) missed its target. No comparison isolated retention.
+**Retaining a worker.** Nanocodex RLM keeps successful workers. Its instructions reserve follow-ups for malformed or inconsistent reports. The tool accepts another task by ID. Classification case `17000206` still failed with bounded inputs. The team reports success after clarifying the classification rules. The [full calibration](2026-12-15-evidence-reduction.md#when-the-records-need-judgment) missed its target. No comparison isolated retention.
 
 https://github.com/gakonst/nanocodex-rlm/tree/36be57b5eeacbb57ef5c8b226043abf50f3df3a9
 

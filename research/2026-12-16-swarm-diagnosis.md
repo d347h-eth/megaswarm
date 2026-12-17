@@ -4,21 +4,7 @@ December 16, 2026 · Evidence for [when to intervene](../operation.md#when-to-in
 
 **Our synthesis.** Pick one decision the swarm is waiting to make. Trace a required contribution from assignment to execution, return, independent check and acceptance on the combined revision. Compare it with one that got through. Find the first difference before adding workers. When possible, change one constraint and check whether the blocked contribution now reaches the decision owner.
 
-We inspected published data, source and fixtures. We ran no upstream workloads. The interventions below are our proposals unless attributed.
-
-## Is the lead actually checking the work?
-
-**Our recount of Lyu, Yin and Zhang.** In 12 Multi-Extended runs on ProgramBench we counted 562 messages returned to the lead following product edits by a child or its descendants. Interim messages count too. The authors’ detector identifies a lead check against the reference program within ten minutes after 546 returns (97%) and within ten minutes before 507 (90%). **502 returns had checks on both sides.** The authors report routine checks every one to five minutes.
-
-We also counted checks up to the earliest of the next lead dispatch, a lead edit touching a file outside the returned set and a two-hour cap. Only 138 returns (25%) had a check by then. Dispatch includes sending a message. One run, `delta`, supplied 425 returns. Of the other 137 returns, 135 had a check within ten minutes after, 121 before and 27 by the alternate cutoff. Windows can overlap. Neither timing rule identifies the revision checked or establishes that the lead acted on the message.
-
-https://arxiv.org/html/2611.33893v1#A5.T17
-
-https://huggingface.co/datasets/cogito233/subagent-study-data/tree/ec9bc182dbd5b2b6e0974082a76b33934dd1756d
-
-In `tier2-derived-trajectories.tar.zst`, under `trajectories_derived/out/acceptance_1001/`, take `acceptance.json` and filter each run's `handbacks` to `kind == "code"`. Count nonempty `main_w10`, `main_pre10`, their intersection and `main_next`. See `tier1-reproduce.tar.zst`, `figures/scripts/traj/pb/acceptance_1001/acceptance.py:38–40,111–167,185–241`. Final messages alone use a different population.
-
-**Before adding reviewers**, pick one returned change. Match its revision to a check whose input distinguishes the old behavior. If completed changes await that check, move capacity from writing to verification. If reviews already finish but miss the interaction, change the check. Count how many handoffs pass on the combined revision and still pass after the next integration.
+We inspected engineering reports, source and fixtures. We ran no upstream workloads. The interventions below are our proposals unless attributed.
 
 ## Did the worker finish without reaching the lead?
 
@@ -64,26 +50,10 @@ See also lines 17–24, 309–315 and 332–334 at this pin. The [recovery study
 
 https://cursor.com/blog/agent-swarm-model-economics (Contention between planners and Ossification)
 
-**AsynCodeBench.** Among 190 model–task outcomes with a manager allowed bounded repairs, 14.2% passed at least 80% of test points while satisfying none of the declared dependencies. That also happened in 10.0% of solo outcomes. The mismatch alone cannot identify a coordination failure. Producer and consumer checks help locate the gap. Only the integrated check determines whether the dependency holds. Time to first success uses logical checkpoints and can miss later regressions.
+## Do both readings depend on the same check?
 
-https://arxiv.org/html/2609.32662v1#A5.T6 (also §§3.2–3.4 and Appendix B)
+**December 17 follow-up.** In TempoLang a [decode change](https://github.com/tempoxyz/tempolang/commit/45b7866f9557d17a55ebdc439f60c95f0cc4f9fb) appeared to break three of nine comparisons. The [partial revert](https://github.com/tempoxyz/tempolang/commit/5a1664df50aa87e7457b0a62c4a98565979ab4b7) reports matching roots and a gas discrepancy. At that point a lead could ask an investigator to trace the two observations before ruling out the design.
 
-**Our check.** Compare the last accepted build, the first passing handoff and the current build on the same case. If both owners' isolated checks pass but the pair fails, assign one investigator the interaction. If the pair keeps passing while unrelated work remains, leave its owners free to move on.
+The team [instrumented the builder](https://github.com/tempoxyz/tempolang/commit/59b27e36c200ab8c15b54a858e855b5e67fb8bd3) and reported agreement with Rust on all nine under either design. Both sides of the driver's comparison applied the same conversion twice and read stale values. The repair distinguishes the input types. A [regression test](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/tests/bugrev/hdr_inner_twice.rev#L1-L15) restores the duplicate conversion. See `src-tl/node/import.tl:533–540` and `src-tl/drivers/node_valrpc.tl:209–222,254–257`.
 
-## What actually timed out?
-
-**December 17 follow-up.** We counted 1,043 `review.json` and 19 `exclusion.json` files at `d7e7b399` in Li et al.'s trajectory release. Across the review files, 650 have nonempty `retained_patterns`, with 804 entries, matching the paper's Table 4. Of those 650, `outcome_relation` is `both_pass` in 161 and `parallel_only_pass` in 15. An annotated coordination problem can cost time without preventing the evaluated result.
-
-https://arxiv.org/html/2610.10263v1 (§§3, 6)
-
-**Three contrasting records.** In each of these NL2Repo cases the parallel run's `parallel/cell.json` lines 9–37 show a timeout and completed evaluation. We followed the cited events in `parallel_evidence`. The consequences are the annotators' interpretations. We did not rerun the jobs.
-
-- **Result available.** On `docopt-ng` the parent issued a blocking wait, received a timeout and waited on the same task again (parent log lines 263–265). The evaluated solution passed. Recover the artifact and check which required reviews are still missing before restarting.
-- **Result unused.** On `unidecode` two verifier results identified the same defect (journal lines 11 and 23). The review records no resolution of that finding before closure. The solution failed. Ask who accepted or rejected the finding and why. Its presence alone cannot explain the final failure.
-- **Check superseded.** On `pylama` the parent edited code after the recorded test result. The trace ends with cancellation (main log lines 145, 225–230). The solution failed. Ask for verification of the actual final revision before attributing the failure to the edit.
-
-https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/docopt-ng/claude/review.json#L1047-L1095
-
-https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/unidecode/claude/review.json#L1134-L1174
-
-https://github.com/schwerli/Concurrency-Failures-Trajectory-Artifact/blob/d7e7b399958616c8e8940505c0d09934c4b97cb7/nl2repo/pylama/kimi/review.json#L814-L850
+Even after that repair, the [isolated speed comparison](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/docs/PERF.md#L406-L407) remained inconclusive. The [later source comment](https://github.com/tempoxyz/tempolang/blob/2bf936ba925554f72f92a017c396aa3cfaeee8b7/src-tl/node/propose.tl#L1070-L1075) still attributes the discrepancy to decoding. Give the next lead the corrected comparison and separate performance verdict. The history establishes a shared observation error. Assigning a separate challenger is our proposal.

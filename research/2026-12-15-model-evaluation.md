@@ -1,32 +1,10 @@
-# When should we switch worker models?
+# Which worker and harness actually ran?
 
 December 15, 2026 · SW-10 · Supports [“Is the swarm helping?”](../operation.md#is-the-swarm-helping).
 
-**Our synthesis.** Try cheaper investigators when the writer can check their findings quickly. Give them separate behaviors to probe and ask for inputs and observed outputs the writer can replay. Count the writer's rework when comparing the team with one agent doing the whole job.
+**Our synthesis.** Record which worker and harness actually ran, including any fallback or retained session. Check what the selector counts before attributing an outcome to a model.
 
-We checked two published studies and inspected source and test fixtures. We did not run upstream code or verify provider records.
-
-## What did changing the default worker model buy?
-
-**Reported setup.** Lyu, Yin and Zhang compared two worker defaults on ten ProgramBench tasks, once each. Both used Claude Code 2.1.283 at high effort with an Opus 5.5 lead free to delegate. The authors report the session setting. Individual worker effort remains unverified.
-
-**What ran on `solar`?** The Opus team started 12 workers and passed 85.5% of hidden tests at $107. With Haiku 4.5 as default, the lead still chose Opus for 5 of 14 workers. This run needed continuation after the lead stopped with workers active. It scored 81.5% at $99. Solo scored 72.9% at $41. The authors priced logged usage at list rates, excluding unlogged auxiliary calls.
-
-**Our count from table 18.** In eight fully scored pairs, the team with Haiku as default scored higher three times, lower three times and tied twice. The Opus team was cut short on `delta`, and the Haiku configuration cost $160 on `lightningcss` without a score. Summing all ten displayed costs gives $534 with the Haiku default and $777 with Opus. The reported means of 95.6 and 95.5 cover different sets of scores.
-
-https://arxiv.org/html/2611.33893v1 (section 2.2 and appendix F.1, table 18 and “Validity”)
-
-**Our decision.** Test the cheaper default with overrides allowed if the cost difference matters. Keep the incumbent pending confirmation. Requiring every worker to use Haiku would need a separate trial. Check effort too. In the paper's NL2Repo comparison under Codex 0.147, GPT-5.6 Sol workers used `xhigh` and Luna workers used `medium` (table 3 and appendix A.1).
-
-## What if we change only the planning workers?
-
-**A different comparison.** Samway and colleagues used a custom harness on 200 ProgramBench tasks, three runs per configuration, with GPT-5.6 at medium effort throughout these comparisons. The Sol lead could work while its agents probed a reference executable. With planning instructions, teams averaged 3.6 workers under either model. Mean reward and inference cost per task went from 0.636 and $1.24 with Sol workers to 0.605 and $0.50 with Luna workers.
-
-**Check the role.** The same lead with Luna workers assigned implementation averaged 0.563 at $0.45. A solo Sol agent instructed to plan, implement and verify averaged 0.577 at $0.38. The lead chose how many workers to use and the study did not equalize spending. On Commit0-Lite, where workers saw stubs and tests, implementation led among single-stage instructions in eight of ten settings. That comparison covered just 16 libraries and one run per setting.
-
-https://arxiv.org/html/2610.17471v1 (sections 2–3 and 5–6, tables 2–4 and appendix C.13)
-
-Those results warrant testing the [division of work](../methods/parallel-investigation.md#what-supports-this-division) where discovering behavior is expensive. Neither study establishes how often an independent reviewer would accept a change to an existing project.
+We inspected implementation paths, instructions and test fixtures. We did not run upstream code or verify provider records.
 
 ## How could the recorded choice differ from execution?
 

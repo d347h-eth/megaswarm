@@ -6,14 +6,6 @@ December 16, 2026 · Supports [Should the software change before adding writers?
 
 We inspected source, Goempo history and published results. We ran no upstream code. These comparisons leave the effect of restructuring alone unmeasured.
 
-## Which paths still connect the writers?
-
-Lyu, Yin and Zhang found more modules and shorter functions in extended team runs. They traced 22 team regressions and 27 solo regressions to specific causes. In 15 of each, a shared path rejected valid inputs from other features. In 14 of those 15 team cases, the agent ran checks that missed the newly excluded inputs. On `solar`, the lead rejected strings followed by a newline. All 27 subsequent checks used single-line programs.
-
-**Who provides the callback?** In a separate Lua comparison the lead built the core and delegated nine libraries. Of the 76 tests that only the solo version passed, 69 needed access to the evaluator's call stack. Nobody built that interface. This was one GPT-5.6 Sol run per setup, two hours for the team and four for the solo agent.
-
-https://arxiv.org/html/2611.33893v1 (§5.2, tables 6–7 and appendix G.3, figure 10)
-
 ## Can each writer check their side?
 
 **Commonware tests in-memory, Tokio and io_uring storage with one suite.** One case removes and recreates a blob under the same name. The new blob must start empty. After a write to it, the old handle must still read the old contents.

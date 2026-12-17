@@ -118,7 +118,7 @@ Nanoevolve implements this pattern.
 
 Agents attempt to falsify the system's guarantees, discover missing scenarios, challenge assumptions and demonstrate weaknesses in the evaluation itself.
 
-TempoLang, Paradigm's Solidity verification projects and Antithesis provide excellent examples.
+TempoLang, Paradigm's Solidity verification projects and Antithesis provide examples.
 
 ### Continuous autonomous improvement
 
@@ -625,16 +625,6 @@ The authors explicitly qualify the preliminary nature of the comparison.
 
 Their broader interpretation is sensible. Delegating ordinary sequential debugging can duplicate context, increase coordination overhead and consume inference budget without producing additional progress.
 
-This finding also appears in independent research.
-
-https://arxiv.org/abs/2611.33893
-
-https://arxiv.org/abs/2610.17471
-
-One study of repository-construction tasks found average improvements of approximately one to five percentage points with costs reaching 3.8 times those of a single agent. Another found substantial differences depending on whether agents were assigned planning, implementation or verification work.
-
-These are experimental results on particular workloads and models. They establish a compelling reason to measure your own workflow.
-
 **The objective is useful engineering progress per unit of time, money and human attention. Agent count is an input.**
 
 ---
@@ -874,11 +864,7 @@ https://tigerbeetle.com/blog/2023-07-06-simulation-testing-for-liveness/
 
 https://antithesis.com/blog/2026/mutation-testing/
 
-Antithesis describes an actual experiment in which agents extracted 13 safety properties from a distributed system and attempted to validate them by introducing defects.
-
-They report deliberately falsifying 11 properties across 46 test runs. Two remained unresolved.
-
-This is probably the closest adjacent case study to what I would want your ArtGod correctness swarm to accomplish.
+Antithesis reports an agent inferring 13 safety properties and challenging them on deliberately faulty builds. The team reports falsifying 11 across 46 runs. Two remained unresolved. The [later comparison](dst/comparisons.md#dst-29--antithesis-as-an-external-execution-environment) separates changes to the driver and checks from the effect of running more trials.
 
 ## Anthropic's parallel compiler project
 
@@ -1887,7 +1873,7 @@ The ability to run many agents becomes enormously valuable once they can tell, w
 
 ## Research boundaries and handoff
 
-I examined the five requested repositories, adjacent projects across their ecosystems, relevant engineering reports, selected pull requests and independent research. Some GitHub files and histories were unavailable through the web reader. Direct GitHub CLI access also failed because of the sandbox's network restrictions. I could therefore verify public documentation and selected implementation evidence, with limited visibility into private infrastructure, complete agent transcripts and repository history.
+I examined the five requested repositories, adjacent projects across their ecosystems, relevant engineering reports and selected pull requests. Some GitHub files and histories were unavailable through the web reader. Direct GitHub CLI access also failed because of the sandbox's network restrictions. I could therefore verify public documentation and selected implementation evidence, with limited visibility into private infrastructure, complete agent transcripts and repository history.
 
 The ArtGod findings include direct local source inspection, retained evidence verification, read-only campaign planning and the historical scheduling calculation. I did not execute new QEMU workloads, install tools, launch a swarm, modify repositories or create research files. The complete guide is contained in this response.
 

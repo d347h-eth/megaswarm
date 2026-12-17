@@ -74,16 +74,6 @@ https://claude.com/resources/articles/code-review
 
 https://github.com/paradigmxyz/centaur/blob/bddd52b7f4aa008427df1603b952d52085e85c57/docs/pages/extend/workflows.mdx#L133-L172
 
-### How much work should readers take on?
-
-In a ProgramBench experiment, workers could probe a reference executable before the lead coded. With GPT-5.6 Sol in both roles, delegating only planning produced similar mean reward at about half the cost of allowing delegation throughout. Both configurations used teams.
-
-A size experiment paired a Sol lead with 2, 4, 8 or 16 Luna workers. Planning continued to benefit while implementation and verification plateaued beyond four workers. This supports [reconsidering the split after investigation](../methods/parallel-investigation.md#who-should-write-next). The experiment establishes no general worker limit.
-
-In a [separate messaging experiment](2026-12-16-agent-communication.md#does-a-live-channel-pay), enabling live messages among active agents had no clear effect on reward with Sol throughout and lowered it with Luna throughout. Workers mostly contacted the lead. The comparison cannot isolate the effect of peer messages.
-
-https://arxiv.org/html/2610.17471v1 (sections 3, 5, 7 and 8, appendix C)
-
 ### When one instruction affects many writers
 
 **Bun** reports interference between workers, then four worktrees with 16 agents each and restrictions on shared operations. Workers grouped diagnostics by file within each crate.

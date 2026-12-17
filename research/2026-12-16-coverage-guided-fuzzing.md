@@ -42,8 +42,6 @@ https://github.com/tempoxyz/tempolang/commit/3d4cf5c3f164b57d59c7d9d54773797bf7d
 
 **Count completed checks.** In a separate test on `tests/gen0/fp.tl`, TempoLang reports 5,460 successful comparisons of final state in 30,000 trials. It filters operation pairs by declared storage accesses and requires both orders to succeed on a stub. The script flags a zero comparison count. By inspection, seeds 2 and 3 both initialize this generator to 3 (`docs/HILLCLIMB.md:1296–1308`, `tests/gen0/fz.tl:1–16,32–39,292–341`, `tests/gen0/fp.sh:46–61`).
 
-**Reported agent work elsewhere.** In [Asymmetric Research's June account](2026-12-14-commonware.md#keep-exploration-cheap-and-reproduction-precise), agents proposed checks from specifications and Rust code. Engineers traced one reproducible discrepancy to an input outside the function's contract. They clarified the precondition for future tests.
-
 **Megaswarm's recommendation.** Reserve replay and review time before [extending the search](../operation.md#choose-the-next-assignment-from-measurements).
 
 - Add cores while new cases exercise distinct parts of an unresolved rule. Cap total time. Each client gets its own iteration budget, and one iteration can run many mutations (`fuzz/libafl/README.md:25–36`, driver 131–149,467–491,501–521).

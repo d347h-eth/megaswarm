@@ -54,6 +54,6 @@ https://cursor.com/blog/agent-swarm-model-economics (Failure modes and A deep di
 
 The earlier comparison in `research/2026-12-14-git-history.md` §3 found that Nanocode's `175237f0` changed 17 paths. The correction at `9411da76` described stale whole-file overwrites and restored the exact prior tree. The actor remains unknown.
 
-Bun's review story points to the subject of `90111846` for a fix in `parse_color_mix`. The diff changes six other files. The comparison in `methods/parallel-investigation.md` locates the repair two commits earlier in `b6024405`. Only the story credits the reviewer.
+Bun's review story points to the subject of `90111846` for a fix in `parse_color_mix`. The diff changes six other files. The [comparison of the commits](2026-12-16-swarm-topologies.md#independent-review-and-validation) locates the repair two commits earlier in `b6024405`. Only the story credits the reviewer.
 
 We relied on those archived comparisons. The local shallow snapshots lack the incident history. We inspected source and reports without running upstream code.

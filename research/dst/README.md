@@ -2,15 +2,13 @@
 
 The [framework guide](../../methods/deterministic-simulation.md) draws on [33 implementation studies and five related comparisons](synthesis.md). The review concluded on December 15, 2026. The original study IDs are preserved, including the gap at DST-30.
 
-Each finding links to its evidence and limits. Source paths refer to the upstream revisions below. The studies distinguish reported outcomes from predictions based on source, proposed controls and measured runs. No simulator was run for this inventory.
+These studies cover how teams hardened their systems and how agents could use those checks. Each finding links to its evidence and limits. Source paths refer to the upstream revisions below. The studies distinguish reported outcomes from predictions based on source, proposed controls and measured runs. No simulator was run for this inventory.
 
 ## References
 
 https://www.paradigm.xyz/writing/swarms
 
 https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies
-
-https://martinfowler.com/articles/deterministic-simulation-testing.html
 
 ## Nanocode
 
