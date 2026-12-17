@@ -43,6 +43,7 @@ These projects informed the guides through reports, specifications or integratio
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
 - [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
+- [Geng and Neubig on asynchronous delegation](https://arxiv.org/html/2603.21489v2) and [Chang et al. on task switching](https://arxiv.org/html/2611.02017v1) ([Switch-SWE](https://github.com/Miraclecsc/Switch-SWE))
 - [Rizk, Khatoonabadi and Shihab on multi-agent frontend generation](https://2026.msrconf.org/details/msr-2026-technical-papers/38/Bridging-Design-and-Implementation-A-Study-of-Multi-Agent-LLM-Architectures-for-Auto)
 
 ## Using the studies

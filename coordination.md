@@ -24,17 +24,23 @@ Split by what workers can establish independently. Two readers can study the sam
 
 ### Which work is ready now?
 
-After each result, [check dependencies again](research/2026-12-16-dynamic-scheduling.md#how-many-workers-could-make-progress-now), including prerequisites outside the batch. Release independent work as its inputs pass verification. Retire tasks the result made obsolete. If each writer needs the others' unfinished work, [give one owner the shared decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work). Split again when each writer can demonstrate its part.
+Replan when a result arrives, a required input changes or a task stalls. Ask each waiting owner **what exact result would let them start, who can supply it and which check will become possible**. Include dependencies outside the current batch. A parent task can be waiting for a child that is free to run.
 
-**Which task gets the next slot?** If a prerequisite failed, decide whether to retry it or withdraw its dependents. [Changing priority](research/2026-12-16-dynamic-scheduling.md#what-can-changing-priority-fix) can help ready work fit a shared limit. Reserve capacity for a task that unblocks several others, even if cheaper tasks keep arriving.
+- **Split** once each worker can return a checkable result without the other's unfinished edits. [Release ready work](research/2026-12-16-dynamic-scheduling.md#how-many-workers-could-make-progress-now) as inputs pass verification. A slow unrelated worker need not hold up the next assignments.
+- **Merge** investigations that reproduce the same cause. When writers keep changing each other's assumptions, give [one owner the contested decision](research/2026-12-16-dynamic-scheduling.md#where-should-the-lead-split-or-merge-work). Keep distinct failing cases. Split again after a working handoff demonstrates the shared rule.
+- **Retire** work whose result can no longer change the decision. Confirm the original problem disappeared on the integrated revision. Stop or redirect pending attempts, account for [surviving work](operation.md#claims-interruptions-and-recovery) and notify downstream owners. If a prerequisite failed, decide whether to repair it, replace it or withdraw dependent work.
 
-**Can an idle worker take it?** The dispatcher may count a worker [still assigned to its previous task](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent). Confirm a claim and receipt of the new brief before counting work as underway.
+**Is there a real cycle?** Follow the waits and check who can actually claim work. If a worker can produce the missing input, let it proceed. If the chain loops back with nobody able to start, settle the disputed decision or supply an agreed input so one side can demonstrate its behavior. If the work is inseparable, [give one writer the coupled part](research/2026-12-16-dynamic-scheduling.md#which-result-unlocks-the-next-test). Verify the real interaction before closing the dependency.
 
-If an agent can [explore ahead of a milestone](research/2026-12-16-dynamic-scheduling.md#when-can-work-move-ahead-of-the-milestone), agree on the input and budget. Keep the milestone open until its required comparison passes.
+**Which task gets the next slot?** Prefer work that makes a consequential test possible or releases blocked owners who can act on the result. When a required task repeatedly loses to cheaper starts, identify what would slip if it waited another round. If that would block acceptance, [reserve the next slot it can use](research/2026-12-16-dynamic-scheduling.md#what-can-changing-priority-fix). Check that the allocation actually advances a waiting task. If review is full, fund verification first.
+
+**Reuse or start fresh?** [Retain the worker](#keep-the-session-fork-it-or-start-fresh) for a related follow-up that can use its trace. Give an unrelated investigation or blind challenge a clean session. Avoid [interrupting unfinished work](research/2026-12-16-dynamic-scheduling.md#when-should-an-idle-slot-stay-empty) just to fill a slot. Confirm that the worker claimed the new task and received its brief. A dispatcher can count an [idle agent still assigned elsewhere](research/2026-12-16-dynamic-scheduling.md#should-the-dispatcher-reuse-an-idle-agent).
+
+Ask whether a milestone restricts starting work or only accepting it. [Explore early](research/2026-12-16-dynamic-scheduling.md#when-can-work-move-ahead-of-the-milestone) only where permitted, with a fixed input and budget. Keep the milestone open until its required check passes.
 
 ## Choose a topology
 
-Choose who assigns work, who resolves disagreements and who can accept the combined result. Mix topologies where the handoff is clear. A [designated owner](#lead-and-designated-owners) can distribute independent failures from a shared queue while the lead retains the integration decision.
+Choose who assigns work, who resolves disagreements and who can accept the combined result. Mix topologies where the handoff is clear. A [designated owner](#lead-and-designated-owners) can distribute independent failures from a shared queue while the lead retains the integration decision. [Revisit the split](#which-work-is-ready-now) as results arrive.
 
 ### Lead and designated owners
 
