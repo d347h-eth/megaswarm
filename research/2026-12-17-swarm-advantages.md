@@ -67,3 +67,5 @@ The 62 retained cases cover complementary work (41), independent checks (11) and
 - Both modes failed in 36 pairs, including nine of ten with competing attempts.
 - All 15 exclusive concurrent solves used more recorded tokens. Five had `process_ok=false` on the concurrent side, including three with `protocol_ok=false`.
 - Both modes passed in eleven pairs. All eleven were faster with concurrency and labeled complementary work. Kimi accounted for nine pairs. Eight teams used fewer recorded tokens. One serial run timed out.
+
+**How much does selection matter?** Take all 289 pairs among the 871 where both artifacts passed. The concurrent run took fewer `cell_seconds` in 66 pairs and also used fewer `usage.token_total` in 24 of those. The median of the concurrent to serial time ratios was 1.28, versus 0.64 for the eleven retained double passes. These are recorded run times, including timeouts. We cannot tell when each artifact first became acceptable. Track that event separately when deciding whether to keep a parallel workflow for speed.

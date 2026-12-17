@@ -41,6 +41,7 @@ These projects informed the guides through reports, specifications or integratio
 ### Empirical studies
 
 - [Samway et al. on scaling inference with coding teams](https://arxiv.org/html/2610.17471v1) and [Lyu, Yin and Zhang on parallel subagents](https://arxiv.org/html/2611.33893v1) ([study code](https://github.com/cogito233/subagent-study), [released data](https://huggingface.co/datasets/cogito233/subagent-study-data))
+- [Shiyi Cao et al. on Evolving Agent Teams](https://arxiv.org/pdf/2610.36848v1) ([harness](https://github.com/caoshiyi/EAT), [campaign records](https://huggingface.co/datasets/eva98/eat-evolution-traces))
 - [Saad, Rahman and Sharma on bounded delegation](https://arxiv.org/html/2612.02273v1) and [Ganz et al. on model switches](https://arxiv.org/html/2608.24358v1)
 - [KC and Budathoki on interrupted tasks](https://arxiv.org/html/2606.02875v2) and [Di Yang on recovery after failure](https://ioet-y.github.io/blog/failure-complementarity/) ([pilot data](https://github.com/IoET-y/failure-complementarity))
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
