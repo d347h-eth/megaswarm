@@ -44,7 +44,7 @@ Choose who assigns work, who resolves disagreements and who can accept the combi
 
 ### Lead and designated owners
 
-Use stable ownership when interfaces are known and the work crosses few boundaries. Give each writer exclusive authority over its edits. Let owners [request changes from peers directly](research/2026-12-16-swarm-topologies.md#designated-owners-and-direct-requests) within the agreed contract. Escalate changes to the contract itself. Reassign workers as prerequisites clear.
+Use stable ownership when interfaces are known and the work crosses few boundaries. Give each writer exclusive authority over its edits. Let owners [request changes from peers directly](research/2026-12-16-swarm-topologies.md#designated-owners-and-direct-requests) within the agreed contract. [Route a change to the contract](#which-messages-cannot-wait) to the owner who can settle it for both sides.
 
 ### Self-assignment from a pool of ready work
 
@@ -78,12 +78,24 @@ See [how delegated authority reaches the result consumer](research/2026-12-15-de
 
 ## What each agent sees
 
-Share the objective, current rulings, starting revision, permitted inputs and edits, judge, budget and [required handoff](operation.md#assignments-and-handoffs). Check the actual prompt, files, notes and history. Separate sessions can still inherit the same answer.
+Share the objective, current rulings, starting revision, permitted inputs and edits, judge, budget and [required handoff](operation.md#assignments-and-handoffs). Decide which conclusions must remain independent. Check actual visibility through prompts, files, inherited history and [the agent directory](research/2026-12-16-agent-communication.md#can-quiet-reviewers-still-see-one-anothers-answers). For independent judgments, collect each answer before sharing proposals. If a reader already saw a peer's answer, count it as informed review or rerun blind where independence matters.
 
 - **Independent discovery.** Give readers original evidence and a question. Withhold suspected answers and peer conclusions. For [validation](methods/parallel-investigation.md#discovery-and-validation-need-different-context), reveal the specific claim and ask a fresh reader to disprove it.
 - **Complementary work.** Share confirmed facts, interfaces and coverage boundaries. Notify affected workers immediately when a decision invalidates their assignment.
 - **Competing ideas.** Withhold sibling solutions for independent starts. For refinement, disclose an audited parent, its limitations and selected attempts. Record shared ancestry.
 - **Critique and repair.** Give the [critic](methods/generator-evaluator.md#adapt-the-loop) the artifact and criteria without the writer's defense. Return a failed criterion and witness to the writer. Give a [scenario author](methods/adversarial-verification.md#did-the-agent-produce-the-intended-state) the last stage reached. Keep the verdict logic and withheld cases with the verifier. Once a case informs a repair, count it as known.
+
+### Which messages cannot wait?
+
+Send a [live update](research/2026-12-16-agent-communication.md#does-a-live-channel-pay) if another worker could use it now to avoid invalid work or unblock a decision. Keep routine progress for the handoff.
+
+- **One peer can act within the agreed rules.** [Send the owner](research/2026-12-16-agent-communication.md#when-can-a-worker-go-directly-to-a-peer) the revision, failing input, expected and observed effects, and the blocked check. The owner verifies the local change. The finder repeats the wider comparison. For planner-routed work, return both results to the assigning planner.
+- **Findings overlap or conflict.** Compare the first differing observation under the same assumptions. Keep one repair owner for duplicates and preserve distinct witnesses. For incompatible interpretations, send both cases and the affected work to the nearest lead authorized to decide. Pause only the dependent edits.
+- **A ruling changes several assignments.** Publish the decision once, name what it replaces and notify every affected writer and verifier. Share the corrected requirement with independent investigators while withholding proposed solutions. Check [queued follow-ups](research/2026-12-16-agent-communication.md#can-an-urgent-change-leave-an-older-task-queued). An urgent correction can arrive first and an older task can still start later. [Check that affected workers applied the ruling](operation.md#when-should-the-lead-interrupt-the-rider) before accepting dependent work.
+
+**What changes as the swarm grows?** If each of `n` workers sends one update to every peer, that round costs `n × (n − 1)` deliveries. If several agents keep requesting the same fact, [put it in the shared brief](research/2026-12-16-agent-communication.md#when-does-writing-once-help). When one output already supplies the next worker's input, try dropping the extra report. If the lead spends its time forwarding routine requests, let the two owners talk directly within their authority.
+
+Count repeated questions and rejected sends separately from useful exchanges. A single broadcast can still demand a read from every worker. Verify who received it before relying on it. Keep the change if comparable assignments show less waiting or rework without more missed corrections or higher total cost. Restore direct contact if decisions arrive late. There is no established team-size threshold for switching channels.
 
 ### Keep the session, fork it or start fresh?
 
@@ -96,6 +108,6 @@ Share the objective, current rulings, starting revision, permitted inputs and ed
 
 ### What should the next round inherit?
 
-Send an isolated failure and the reviewer's reason to its owner. For a change in shared criteria, [verify the ruling](operation.md#when-should-the-lead-interrupt-the-rider) and pass it to every affected worker, including independent investigators.
+Send an isolated failure and the reviewer's reason to its owner. For changed criteria, [verify the ruling](operation.md#when-should-the-lead-interrupt-the-rider) before carrying affected results into the next round.
 
 Keep the revision, workload and full verdict behind a rejected approach. Before steering workers away from it, [check whether the reason still holds](research/2026-12-15-inherited-knowledge.md). When the condition changes, [retest the decision](operation.md#when-should-a-lead-reopen-an-approach) and update pending prompts. If the original judgment was unsound, [trace the decisions that depended on it](methods/competitive-implementation.md#when-the-evidence-changes).

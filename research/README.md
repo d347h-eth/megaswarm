@@ -41,6 +41,7 @@ These projects informed the guides through reports, specifications or integratio
 
 - [Samway et al. on scaling inference with coding teams](https://arxiv.org/html/2610.17471v1) and [Lyu, Yin and Zhang on parallel subagents](https://arxiv.org/html/2611.33893v1) ([study code](https://github.com/cogito233/subagent-study))
 - [Granitzer et al. on yoars](https://arxiv.org/html/2611.00689v1) and [Chou et al. on supervising agents at work](https://arxiv.org/html/2610.33588v1)
+- [Destefanis and Aste on coordination in coding teams](https://arxiv.org/html/2608.16801v1) ([run data and code](https://github.com/giuseppedestefanis/when-agents-coordinate))
 - [Long et al. on ParallelPilot](https://arxiv.org/html/2609.33113v1) and [Savelieva et al. on UNAGI](https://arxiv.org/html/2612.16094v1)
 - [Yang et al. on grouping interdependent work](https://arxiv.org/html/2606.00953v1) ([Co-Coder](https://github.com/Flitternie/CoCoder))
 - [Geng and Neubig on asynchronous delegation](https://arxiv.org/html/2603.21489v2) and [Chang et al. on task switching](https://arxiv.org/html/2611.02017v1) ([Switch-SWE](https://github.com/Miraclecsc/Switch-SWE))
