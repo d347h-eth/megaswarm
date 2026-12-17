@@ -27,7 +27,7 @@
 
 - Writers keep blocking each other. [Identify the shared dependency](methods/parallel-implementation.md#should-the-software-change-before-adding-writers).
 - A worker disappears. [Locate surviving work before retrying](operation.md#claims-interruptions-and-recovery).
-- An agent repeats one approach or loses context. [Decide whether to resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh).
+- A worker stalls. [Resume, fork or restart](coordination.md#keep-the-session-fork-it-or-start-fresh) or [change the model or owner](coordination.md#which-role-needs-a-different-model).
 - Evidence proves unreliable. [Withdraw affected verdicts and trace dependent work](methods/competitive-implementation.md#when-the-evidence-changes).
 - Campaigns compete for attention. [Identify decisions for the rider](operation.md#which-work-deserves-the-riders-attention).
 - Results arrive. [Verify the combined result](operation.md#is-the-result-ready-for-acceptance) and [compare accepted progress with solo work](operation.md#is-the-swarm-helping).

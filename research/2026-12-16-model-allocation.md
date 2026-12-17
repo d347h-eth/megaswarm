@@ -6,7 +6,7 @@ December 16, 2026 · [Choosing what to delegate](../coordination.md#decompose-th
 
 ## Who should get the next attempt?
 
-These are our proposed interventions. The comparisons below vary roles and team configurations. They leave open whether switching models after a specific failure beats keeping the original worker with the same new evidence.
+These are our proposed interventions. The [December 17 follow-up](#what-should-the-replacement-inherit) distinguishes scheduled handoffs from observed failures. We have no general evidence for a failure count at which a stronger worker should take over.
 
 - **Missing evidence.** Retain a worker that can fill a specific gap in its evidence. If every worker lacks the same tool, reference or ruling, assign that prerequisite once.
 - **A repeatable miss.** Give an independent verifier the smallest failing case, expected behavior and a neighboring case that must still work. If the worker keeps missing a clear obligation under a trusted check, try another model on that same case and starting revision. Record any extra hints. If the replacement saw the failure, credit the handoff. To compare models, give both workers the same hints.
@@ -64,3 +64,29 @@ https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec
 https://github.com/nanocodexyz/nanoevolve/blob/008d6df3d7333a3adafb9ef68c57fb6ec7e0e864/src/engine.rs#L617-L645
 
 Under `src/` see `config.rs:37–64,217–242`, `swarm.rs:19–33,134–142`, `engine.rs:171–206,238–247,323–341,540–564,583–604,745–764`, `run.rs:47–63,99–110`, `db.rs:150–153,229–236,242–251`, `select.rs:22–88` and `util.rs:58–75`. We inspected sources and released records. We ran no upstream workloads.
+
+## What should the replacement inherit?
+
+**December 17 follow-up.** Decide separately whether to keep the working tree, share the previous worker's reasoning and change models. The studies below changed different parts of the handoff.
+
+**Interrupting unfinished work.** KC and Budathoki took 181 checkpoints from 75 SWE-bench Verified tasks with the same predecessor model. Three successor models resumed from each checkpoint. Compared with a task description and files alone, providing the prior event trace reduced median event counts by 57–59% and improved resolution by 6.1–14.9 percentage points across successors. Of the checkpoints, 61 already contained a solution. Preserving solved work and rescuing a failure are different jobs.
+
+https://arxiv.org/html/2606.02875v2 (§§3–5, Tables 1–2)
+
+**Switching at a scheduled point.** Ganz et al. kept edits fixed at handoff and varied the history supplied. Across seven switch points on SWE-bench Verified, omitting the trace instead of passing it in full raised the pass rate by 3.1 points for Haiku to Opus and 12.2 for Luna to Sol. In the reverse directions omitting it lost 4.7 and 5.6 points. They compared tasks reaching the switch under all four history treatments at each point. Timing was set in advance. The experiment does not tell a lead when a struggling worker has exhausted its options.
+
+https://arxiv.org/html/2608.24358v1 (§§3–4, Appendix A.3 Table 8)
+
+**After an actual failure.** In [Di Yang's exploratory pilot](https://ioet-y.github.io/blog/failure-complementarity/), both recovery attempts used fresh sessions. Devstral Small 2 and GLM-4.7-Flash were selected for similar performance. Each failed workspace went to the same model again and to the other model, with three repeats of each condition. Most initial runs submitted an answer. This is weak evidence for handling live stalls.
+
+**Our recount.** In `results/data/branches.csv`, take the 60 tasks of `pilot_v2`. Group the 87 failed initial workspaces by task and initial model. Match `recovery_A_to_B` outcomes across that experiment and `pilot_v2_r2` and `pilot_v2_r3`, without the optional note. Switching resolved 35 of 261 attempts versus 31 for same-model retries. Across the three repeats, switching won on 12 workspaces, lost on 14 and tied on 61. Resampling the 50 distinct tasks with failures together with all their comparisons reproduces the reported 95% interval of −4.2 to +7.1 percentage points around the pooled difference of +1.5. Neither worker continued the original session. This leaves the benefit of a capability upgrade open.
+
+https://github.com/IoET-y/failure-complementarity/blob/10658ed24aa667b13e6566c934a6a1e87ba81f6f/results/data/branches.csv
+
+https://github.com/IoET-y/failure-complementarity/blob/10658ed24aa667b13e6566c934a6a1e87ba81f6f/scripts/analyze_from_csv.py#L99-L175 (also lines 20 and 39–54)
+
+## When did read-only delegation lower total cost?
+
+Saad, Rahman and Sharma let the lead keep write access and optionally delegate bounded read-only tasks. On 100 paired SWE-Bench Pro issues with a Haiku 4.5 lead, median API cost fell from $1.53 to $1.32. Both setups solved 23 issues, delegation alone solved eight and solo alone seven. There was one run per condition per issue. Similar totals hid different misses. The study establishes neither equivalent quality nor lower latency. Unlike the [repository-building comparison](#does-the-cheaper-team-beat-doing-it-solo), this tests whether a lead can offload investigation while retaining implementation.
+
+https://arxiv.org/html/2612.02273v1 (§§II–IV, Tables III–VI and §VII)
