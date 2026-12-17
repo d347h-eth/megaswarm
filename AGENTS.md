@@ -1,24 +1,18 @@
 # Megaswarm research rules
 
-These rules apply immediately to new work, including delegated investigations, examples, comparisons, citations and synthesis. Leave existing material in place unless the user requests a retrospective review.
-
 ## Strict allowlist
 
-Only study or accept material from the teams, projects and researchers explicitly named in **Projects and teams** in `research/README.md` at commit `d2c5066c92113ea8d1cfe2d634cf07d0265ae9da`. Check that exact revision before investigating a source.
+Use the current [Projects and teams](research/README.md#projects-and-teams) section of `research/README.md` as the sole allowlist. Read it before investigating, delegating, citing or reusing a source. The list ends at **Using the studies**.
 
-```sh
-git show d2c5066c92113ea8d1cfe2d634cf07d0265ae9da:research/README.md | sed -n '/^## Projects and teams$/,/^## Using the studies$/p'
-```
+Only the user can expand the allowlist. Earlier revisions, archived citations, linked dependencies, test subjects and local checkouts do not extend it. A third party using an approved model or tool does not qualify. Restrict discovery to approved sources’ own records. Do not search the open web for additional teams or examples.
 
-The list ends before **Using the studies**. Only the user can expand it explicitly. Later credits, existing citations, links from an approved source and the contents of local research checkouts do not expand it.
+## Match each claim to its evidence
 
-## Require direct use
+Preserve first-party work from approved teams and projects, including engineering practices developed outside a swarm. A team’s use of deterministic simulation testing to harden its system can inform how a project prepares for agents even if the team never ran a swarm.
 
-For every technique, require primary evidence that an allowlisted team **used it directly** to build, run, verify or improve a coding swarm. Identify the team, what its agents or operators did and the record that demonstrates it. Cite the relevant commit, campaign log, run artifact or first-hand engineering report. Limit the claim to the use shown.
-
-- Restrict discovery to the allowlisted sources' own records. Do not search the open web for additional teams or examples.
-- A proposal, available feature, dependency, endorsement or citation alone cannot establish use. An outsider using an allowlisted model, tool or repository does not qualify.
+- Identify the team and cite its source, revision, campaign log, run artifact or first-hand report. Preserve limitations, contradictions and negative findings.
+- Distinguish a proposal, an instruction, implemented behavior and an observed result. A feature, dependency, endorsement or citation alone cannot establish use.
 - Research-only evidence must come from an allowlisted frontier AI lab that ran the experiment itself. Label the experiment and its limits. University research or theory alone does not qualify.
-- Apply both requirements before reusing an archived claim in new guidance. Label Megaswarm's inferences separately from observed practice.
+- Label Megaswarm’s recommendations separately. Explain which finding motivates a proposed assignment, check or handoff. Require direct evidence for claims about how a team used agents or what it gained.
 
-If eligibility or direct use cannot be verified, omit the claim and leave the question open.
+Apply the same checks to archived claims. Narrow or omit unsupported conclusions and keep the supported findings. Leave existing material in place unless the user requests a retrospective review.
