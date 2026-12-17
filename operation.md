@@ -69,7 +69,7 @@ Name the decision that is waiting and the last revision that earned acceptance. 
 - **Completed work changes nothing.** Match each return to the current requirement, its consumer and the decision it changed. [Check for a finding nobody acted on](research/2026-12-16-swarm-diagnosis.md#what-actually-timed-out) before commissioning the same work. If the original need disappeared, close the assignment, cancel queued copies and keep stale results out of acceptance.
 - **The checks pass but the handoff fails.** [Match each check to the changed revision](research/2026-12-16-swarm-diagnosis.md#is-the-lead-actually-checking-the-work) and an input that would expose the old behavior. Compare the [last working pair of components](research/2026-12-16-swarm-diagnosis.md#are-the-writers-converging-or-undoing-work) with the current pair. Give one investigator the first failing interaction. A check near a return in time may have exercised unrelated work.
 
-Change one constraint where possible. Confirm that the blocked contribution now reaches its owner, passes the relevant check and stays accepted through the next integration. If the queue merely moves, trace the next wait. If the intervention adds cost without improving [accepted progress](#is-the-swarm-helping), undo it or shrink the wave.
+If the split caused the stall, [reconsider who owns the next result](coordination.md#when-should-the-lead-reorganize-the-swarm). Change one constraint where possible. Confirm that the blocked contribution now reaches its owner, passes the relevant check and stays accepted through the next integration. If the queue merely moves, trace the next wait. If the intervention adds cost without improving [accepted progress](#is-the-swarm-helping), undo it or shrink the wave.
 
 ### Which work deserves the rider's attention?
 
@@ -163,7 +163,7 @@ Match [recovered outputs](research/2026-12-15-distributed-execution.md) to [acce
 
 ## Is the swarm helping?
 
-**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision.
+**What would another worker change?** Name an obligation one agent might miss or a delay the swarm could shorten. Decide what the lead can do concurrently and how soon a result must arrive to affect the decision. If the team keeps repeating the same handoff, [ask what would eliminate it](coordination.md#change-ownership-or-challenge-the-architecture).
 
 - **A better answer.** If a writer and its tests assume the same disputed behavior, [probe it independently](research/2026-12-17-swarm-advantages.md#did-a-second-agent-change-the-answer). If the probe settles the question, return the case to one writer for repair and an independent verifier for confirmation. Try the same probe with one agent on comparable work.
 - **A competing design.** Ask the lead [which part of the alternative survived](research/2026-12-17-swarm-advantages.md#which-part-of-a-rival-design-survived). If one component settled the dispute, narrow the next comparison to that decision and recheck the combined result.

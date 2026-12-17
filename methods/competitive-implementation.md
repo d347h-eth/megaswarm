@@ -28,7 +28,7 @@ A lead can run one wave manually. This is Megaswarm's adaptation of [Nanoevolve'
 
 **Can the lead combine winners?** Treat the [assembled changes as a new candidate](parallel-implementation.md#can-two-optimizations-land-together). [Separate trials](../research/2026-12-16-system-wide-optimization.md#what-did-two-accepted-changes-buy-together) can have different baselines even when the intermediate code is identical. Measure the combination directly before claiming a cumulative gain.
 
-Promote only when the required checks and gain hold for the intended use. A narrower win can justify [retaining the implementation without enabling it](../operation.md#when-should-a-lead-reopen-an-approach). Hand the lead [the remaining constraint and the decision it could change](../operation.md#choose-the-next-assignment-from-measurements).
+Promote only when the required checks and gain hold for the intended use. A narrower win can justify [retaining the implementation without enabling it](../operation.md#when-should-a-lead-reopen-an-approach). Hand the lead [the remaining constraint and the decision it could change](../operation.md#choose-the-next-assignment-from-measurements). If the choice is settled, [shift from competing designs to shared implementation](../coordination.md#when-should-the-lead-reorganize-the-swarm).
 
 ## When agents should build on each other
 
@@ -44,7 +44,7 @@ Promote only when the required checks and gain hold for the intended use. A narr
 
 **Would the next worker try something different?** [Check what actually ran](../research/2026-12-16-campaign-leadership.md#what-should-the-next-lead-authorize). Compare ancestry, mechanisms and failures. If [one early leader attracts most writers](../research/2026-12-17-swarm-convergence.md#has-the-search-narrowed-too-soon), leave any further refinement to one owner after review. Give a fresh challenger the evidence and constraints without the leading solution. Before funding a change of model, strategy or context, require a different prediction and a test that could refute it. [Reopen a rejected option](../research/2026-12-16-competing-architectures.md#when-should-the-lead-reopen-a-rejected-option) when a change to its limiting resource could reverse the decision.
 
-**Would a win matter?** Have someone outside the leading approach check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value). If eliminating it would still miss the minimum useful gain, retire that assignment. After a redesign, give one investigator the integrated build to locate the new bottleneck before reassigning the old team. Stop if no worthwhile comparison and confirmation fit the budget.
+**Would a win matter?** Have someone outside the leading approach check [how much of the original cost remains](../research/2026-12-17-swarm-convergence.md#which-assignment-has-run-out-of-value). If eliminating it would still miss the minimum useful gain, retire that assignment. If all contenders depend on the same disputed mechanism, [challenge that constraint](../coordination.md#change-ownership-or-challenge-the-architecture). After a redesign, locate the new bottleneck before [reassigning the team](../coordination.md#which-assignments-survive-the-change). Stop if no worthwhile comparison and confirmation fit the budget.
 
 ### Can the controller enforce the comparison?
 
