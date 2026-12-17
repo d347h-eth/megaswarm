@@ -51,7 +51,7 @@ Ask whether a milestone restricts starting work or only accepting it. [Explore e
 
 ## Choose a topology
 
-Choose who assigns work, who resolves disagreements and who can accept the combined result. Mix topologies where the handoff is clear. A [designated owner](#lead-and-designated-owners) can distribute independent failures from a shared queue while the lead retains the integration decision. [Revisit the split](#which-work-is-ready-now) as results arrive.
+Choose who assigns work, who resolves disagreements and who can accept the combined result. Mix topologies where the handoff is clear. A [designated owner](#lead-and-designated-owners) can distribute independent failures from a shared queue while the lead retains the integration decision. As results arrive, [recheck readiness](#which-work-is-ready-now) and [revisit ownership](#when-should-the-lead-reorganize-the-swarm).
 
 ### Lead and designated owners
 
@@ -76,6 +76,19 @@ Use separate roles when one mistaken rule could spread across a batch. Let revie
 ### Controller and competing populations
 
 Use a controller when a judge can rank candidates repeatedly and audited results can guide later attempts. The controller allocates experiments and selects parents. Each writer owns one candidate. Check [which parents the controller actually sends](research/2026-12-16-swarm-topologies.md#competing-populations) and keep unreviewed winners out of [later assignments](methods/competitive-implementation.md#when-agents-should-build-on-each-other). For one comparison, a lead can assign alternatives directly.
+
+## When should the lead reorganize the swarm?
+
+Name the next result needed for acceptance. **What changed since dispatch, and who can now deliver that result?** If work is ready but reviewers are busy, [finish checking it](operation.md#the-evaluator-or-reviewer-cannot-keep-up) before adding writers. Change only the assignments the new evidence affects.
+
+- **Several investigations point to one repair.** Give one writer the smallest failing input and the observation that isolates the cause. Keep every distinct case with an independent verifier. [Matching symptoms can hide separate causes](research/2026-12-17-swarm-reorganization.md#how-many-repairs-do-the-findings-justify). If the reports share a suspect measurement, check it first. Split repairs when failures reproduce independently.
+- **A comparison settles a design choice.** Once a contender meets the agreed criterion on the intended workload, give one owner the [selected interface](research/2026-12-17-swarm-reorganization.md#when-can-competitors-start-building-together). Move other writers onto complementary changes they can verify against it. Keep a rival where it still tests an open question or serves a distinct workload. Verify the combined result before adopting it.
+- **Everyone waits for the lead.** If unrelated work queues for assignment, [let workers claim ready cases](#self-assignment-from-a-pool-of-ready-work). Delegate routine decisions within existing authority. If workers keep reversing the same decision, [give it one owner](research/2026-12-17-swarm-reorganization.md#which-decisions-stay-central). A lead can set one shared priority while workers divide the work themselves.
+- **Every plan preserves the same disputed mechanism.** Ask a fresh reader [which caller still needs it](research/2026-12-17-campaign-learning.md#who-challenges-an-inherited-design). Have the current owner supply the strongest exception. If only that exception survives, narrow the work to it and retire the obsolete assignments.
+
+**When should the whole team stand down?** If no affordable check can change the decision, stop. After an interruption, recover work that still answers the question. If the goal or a shared premise changes, ask which pending results could still count. Preserve those assignments. If none survive, [rebuild around the new acceptance test](research/2026-12-17-swarm-reorganization.md#recover-the-team-or-replace-the-assignments). Give the next lead the last trusted revision, current rulings, counterexamples and remaining budget. Withdraw verdicts that relied on a faulty premise. Start with the smallest team that can demonstrate the new result.
+
+**Transfer control explicitly.** Retire superseded requests, [locate surviving jobs](operation.md#claims-interruptions-and-recovery) and confirm the previous owner can no longer change the work being transferred. Tell affected workers and verifiers what changed. Check whether the missing result reached its consumer, survived integration and justified the time and cost of switching. If the delay merely moved or rework grew, [reconsider the change](operation.md#should-we-keep-a-change-to-the-swarm).
 
 ## Which role needs a different model?
 

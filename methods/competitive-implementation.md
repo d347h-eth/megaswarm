@@ -28,7 +28,7 @@ A lead can run one wave manually. This is Megaswarm's adaptation of [Nanoevolve'
 
 **Can the lead combine winners?** Treat the [assembled changes as a new candidate](parallel-implementation.md#can-two-optimizations-land-together). [Separate trials](../research/2026-12-16-system-wide-optimization.md#what-did-two-accepted-changes-buy-together) can have different baselines even when the intermediate code is identical. Measure the combination directly before claiming a cumulative gain.
 
-Promote only when the required checks and gain hold for the intended use. A narrower win can justify [retaining the implementation without enabling it](../operation.md#when-should-a-lead-reopen-an-approach). Hand the lead [the remaining constraint and the decision it could change](../operation.md#choose-the-next-assignment-from-measurements).
+Promote only when the required checks and gain hold for the intended use. A narrower win can justify [retaining the implementation without enabling it](../operation.md#when-should-a-lead-reopen-an-approach). Hand the lead [the remaining constraint and the decision it could change](../operation.md#choose-the-next-assignment-from-measurements). If the choice is settled, [shift from competing designs to shared implementation](../coordination.md#when-should-the-lead-reorganize-the-swarm).
 
 ## When agents should build on each other
 

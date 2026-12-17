@@ -21,7 +21,7 @@ Ask each reader **where the expected answer came from and what would change it**
 
 ## Who should write next?
 
-Decide how many writers the evidence justifies. Hand over the tested revision, the behavior that must survive, the smallest case that distinguishes the options and the name of the verifier.
+[Decide how many writers the evidence justifies](../coordination.md#when-should-the-lead-reorganize-the-swarm). Hand over the tested revision, the behavior that must survive, the smallest case that distinguishes the options and the name of the verifier.
 
 - **No writer yet.** Return missing intent to its owner. If the evidence depends on an unobserved event, [verify that the setup reached it](adversarial-verification.md#did-the-agent-produce-the-intended-state). Stop if no affordable probe could change the decision.
 - **One writer.** One repair addresses the findings or the verifier can [judge only one alternative](../coordination.md#when-the-evaluator-determines-the-split). Keep an independent check.
